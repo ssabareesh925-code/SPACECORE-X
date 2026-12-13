@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>Unit 02 | Differential Calculus — SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050b18;
+  --panel:#0b1629;
+  --panel2:#101f36;
+  --cyan:#52e5ff;
+  --blue:#658cff;
+  --violet:#a68aff;
+  --text:#eaf3ff;
+  --muted:#91a6c3;
+  --border:rgba(130,180,255,.17);
+  --gold:#eacb7a;
+  --green:#62e6ad;
+  --danger:#ff8194;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(62,103,190,.16),transparent 38%),
+    radial-gradient(ellipse at 10% 35%,rgba(60,200,255,.07),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.stars{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 100px 120px,#7edfff 99%,transparent),
+    radial-gradient(1px 1px at 220px 70px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 300px 180px,#a9baff 99%,transparent);
+  background-size:350px 250px;opacity:.35;
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(5,11,24,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1250px;margin:auto;padding:15px 5%;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.logo{font-family:Orbitron,sans-serif;font-size:17px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);font-size:12px;transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.container{max-width:1150px;margin:auto;padding:0 5%}
+.hero{padding:95px 0 65px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+h1{
+  font-family:Orbitron,sans-serif;font-size:clamp(34px,7vw,70px);
+  line-height:1.15;margin:20px 0;letter-spacing:-2px;
+}
+h1 span{
+  background:linear-gradient(100deg,var(--cyan),#a9baff,var(--violet));
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:720px;font-size:16px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{
+  border:1px solid var(--border);border-radius:30px;
+  padding:7px 13px;color:#c3d5f2;font-size:11px;
+  background:rgba(16,31,54,.65);
+}
+.section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.section-head small{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:10px}
+h2{font-family:Orbitron,sans-serif;font-size:clamp(23px,4vw,34px);margin:8px 0}
+h3{font-size:17px;margin-bottom:10px}
+p{color:#b4c4da;margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(16,31,54,.94),rgba(8,19,35,.95));
+  border:1px solid var(--border);border-radius:17px;
+  padding:23px;box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+.card p{font-size:13px}
+.formula{
+  background:#050d1b;border:1px solid rgba(82,229,255,.2);
+  color:var(--cyan);border-radius:10px;padding:15px;
+  margin:14px 0;overflow-x:auto;font-family:monospace;
+  font-size:14px;text-align:center;white-space:normal;
+}
+.note{
+  border-left:3px solid var(--cyan);background:rgba(82,229,255,.06);
+  padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0;
+}
+.note p{margin:0;font-size:13px}
+.gold{border-left-color:var(--gold);background:rgba(234,203,122,.06)}
+.green{border-left-color:var(--green);background:rgba(98,230,173,.06)}
+.example{
+  margin-top:15px;padding:15px;border-radius:12px;
+  background:rgba(5,13,27,.8);border:1px solid var(--border);
+}
+.example strong{color:var(--green)}
+ul{padding-left:20px;color:#b4c4da;font-size:13px}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:11px;text-align:center}
+th{color:var(--cyan);background:rgba(82,229,255,.05)}
+td{color:#c5d4e8}
+.btn{
+  border:0;border-radius:9px;padding:12px 18px;
+  background:linear-gradient(100deg,#27c8ed,#667fff);
+  color:#06101e;font-weight:800;font-size:12px;
+}
+.btn.secondary{background:#14243c;border:1px solid var(--border);color:var(--text)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.input-grid input,.input-grid select{
+  width:100%;min-width:0;padding:12px;border-radius:8px;
+  border:1px solid var(--border);background:#050d1b;color:white;
+}
+.result{
+  padding:15px;border-radius:10px;margin-top:15px;
+  background:rgba(98,230,173,.07);border:1px solid rgba(98,230,173,.2);
+  color:var(--green);min-height:50px;font-size:14px;
+}
+.result.error{color:var(--danger);border-color:rgba(255,129,148,.3);background:rgba(255,129,148,.06)}
+.plot-wrap{
+  background:#050d1b;border:1px solid var(--border);
+  border-radius:12px;padding:12px;margin-top:15px;
+}
+canvas{width:100%;height:230px;display:block}
+.progress{height:5px;background:#17243a;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.bottom-nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.bottom-nav a{border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--cyan)}
+footer{border-top:1px solid var(--border);margin-top:55px;padding:35px 5%;text-align:center}
+footer strong{font-family:Orbitron,sans-serif;letter-spacing:2px}
+footer p{font-size:11px}
+@media(max-width:700px){
+  .nav{align-items:flex-start;flex-direction:column}
+  .navlinks{gap:13px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:65px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+<nav class="nav">
+  <a class="logo" href="../index.html">SPACECORE <span>X</span></a>
+  <div class="navlinks">
+    <a href="../index.html">HOME</a>
+    <a href="../mathematics.html">MATHEMATICS</a>
+    <a href="../explorer.html">EXPLORER</a>
+    <a href="../calculators.html">CALCULATORS</a>
+    <a href="../team.html">TEAM</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero container">
+  <div class="eyebrow">MATHEMATICAL KNOWLEDGE ARCHIVE · 002</div>
+  <h1>THE SCIENCE<br>OF <span>CHANGE.</span></h1>
+  <p>
+    Explore differential calculus: the mathematical language of
+    changing quantities, instantaneous rates, motion, optimisation,
+    and the behaviour of functions.
+  </p>
+  <div class="hero-meta">
+    <span class="pill">UNIT 02</span>
+    <span class="pill">U23MA102</span>
+    <span class="pill">CALCULUS FOR ENGINEERS</span>
+    <span class="pill">OCTANE DEMONS</span>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>01 / FOUNDATIONS</small>
+    <h2>What is Differential Calculus?</h2>
+  </div>
+  <div class="card">
+    <p>
+      Differential calculus is the branch of mathematics concerned
+      with derivatives. A derivative describes how quickly a function
+      changes with respect to its independent variable.
+    </p>
+    <div class="formula">
+      f'(x) = dy/dx
+    </div>
+    <p>
+      It helps analyse instantaneous rates of change, slopes of curves,
+      motion, growth, and optimisation problems.
+    </p>
+    <div class="note">
+      <p><b>SPACE CONNECTION:</b> If the position of an object is
+      represented as a function of time, differentiation can describe
+      its instantaneous velocity.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>02 / LIMITS</small>
+    <h2>The Concept of a Limit</h2>
+  </div>
+  <div class="card">
+    <p>
+      A limit describes the value a function approaches as its
+      independent variable approaches a particular value.
+    </p>
+    <div class="formula">
+      lim (x → a) f(x) = L
+    </div>
+    <p>
+      This means that f(x) approaches L as x approaches a.
+    </p>
+    <h3>Example</h3>
+    <div class="example">
+      <strong>Evaluate the limit</strong>
+      <div class="formula">lim (x → 2) (x² + 3)</div>
+      <p>Substitute x = 2:</p>
+      <p>= 2² + 3</p>
+      <p>= 4 + 3</p>
+      <p><strong>Answer: 7</strong></p>
+    </div>
+    <div class="note gold">
+      <p>
+        Limits form the mathematical foundation of differentiation.
+        The derivative is defined using a limit.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>03 / DERIVATIVE</small>
+    <h2>Definition of a Derivative</h2>
+  </div>
+  <div class="card">
+    <p>
+      The derivative of a function measures its instantaneous rate
+      of change at a particular point.
+    </p>
+    <div class="formula">
+      f'(x) = lim (h → 0) [f(x+h) − f(x)] / h
+    </div>
+    <h3>Geometrical Meaning</h3>
+    <p>
+      The derivative at a point represents the slope of the tangent
+      line to the curve at that point.
+    </p>
+    <div class="formula">
+      Slope of tangent = dy/dx
+    </div>
+    <div class="note">
+      <p>
+        A positive derivative indicates an increasing function locally;
+        a negative derivative indicates a decreasing function locally.
+        A zero derivative indicates a horizontal tangent when the
+        derivative exists.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>04 / RULES</small>
+    <h2>Fundamental Rules of Differentiation</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Constant Rule</h3>
+      <p>The derivative of a constant is zero.</p>
+      <div class="formula">d/dx(c) = 0</div>
+    </article>
+    <article class="card">
+      <h3>Power Rule</h3>
+      <p>Multiply by the exponent and reduce the exponent by one.</p>
+      <div class="formula">d/dx(xⁿ) = nxⁿ⁻¹</div>
+    </article>
+    <article class="card">
+      <h3>Sum Rule</h3>
+      <p>Differentiate each term separately.</p>
+      <div class="formula">d/dx(u + v) = u' + v'</div>
+    </article>
+    <article class="card">
+      <h3>Product Rule</h3>
+      <p>For the product of two differentiable functions:</p>
+      <div class="formula">(uv)' = u'v + uv'</div>
+    </article>
+    <article class="card">
+      <h3>Quotient Rule</h3>
+      <p>For a quotient of differentiable functions, where v ≠ 0:</p>
+      <div class="formula">(u/v)' = (vu' − uv') / v²</div>
+    </article>
+    <article class="card">
+      <h3>Chain Rule</h3>
+      <p>Differentiate the outer function, then multiply by the derivative of the inner function.</p>
+      <div class="formula">dy/dx = (dy/du)(du/dx)</div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>05 / STANDARD DERIVATIVES</small>
+    <h2>Important Derivative Formulae</h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Function</th><th>Derivative</th></tr></thead>
+      <tbody>
+        <tr><td>xⁿ</td><td>nxⁿ⁻¹</td></tr>
+        <tr><td>sin x</td><td>cos x</td></tr>
+        <tr><td>cos x</td><td>−sin x</td></tr>
+        <tr><td>tan x</td><td>sec² x</td></tr>
+        <tr><td>eˣ</td><td>eˣ</td></tr>
+        <tr><td>ln x</td><td>1/x, x &gt; 0</td></tr>
+        <tr><td>aˣ</td><td>aˣ ln a, a &gt; 0</td></tr>
+      </tbody>
+    </table>
+    <div class="note gold">
+      <p>
+        Trigonometric derivative formulae assume angles are measured
+        in radians.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>06 / WORKED EXAMPLE</small>
+    <h2>Polynomial Differentiation</h2>
+  </div>
+  <div class="card">
+    <p>Differentiate the function:</p>
+    <div class="formula">y = 3x³ + 5x² − 4x + 7</div>
+    <div class="example">
+      <strong>Step 1 — Apply the sum rule</strong>
+      <p>Differentiate each term separately.</p>
+      <strong>Step 2 — Apply the power rule</strong>
+      <p>dy/dx = 9x² + 10x − 4 + 0</p>
+      <strong>Final Answer</strong>
+      <div class="formula">dy/dx = 9x² + 10x − 4</div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>07 / HIGHER DERIVATIVES</small>
+    <h2>Second and Higher Derivatives</h2>
+  </div>
+  <div class="card">
+    <p>
+      A second derivative is obtained by differentiating the first
+      derivative again. Higher derivatives describe further changes
+      in the behaviour of a function.
+    </p>
+    <div class="formula">
+      First derivative: dy/dx<br>
+      Second derivative: d²y/dx²<br>
+      Third derivative: d³y/dx³
+    </div>
+    <div class="example">
+      <strong>Example</strong>
+      <p>Let y = x⁴.</p>
+      <p>First derivative: dy/dx = 4x³</p>
+      <p>Second derivative: d²y/dx² = 12x²</p>
+      <p>Third derivative: d³y/dx³ = 24x</p>
+    </div>
+    <div class="note">
+      <p>
+        In one-dimensional motion, the first derivative of position
+        with respect to time gives velocity, while the second derivative
+        gives acceleration.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>08 / ENGINEERING APPLICATION</small>
+    <h2>Calculus of Motion</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Position</h3>
+      <p>Suppose the position of an object is represented by:</p>
+      <div class="formula">s(t) = 4t² + 3t</div>
+      <p>Here, s represents position and t represents time.</p>
+    </article>
+    <article class="card">
+      <h3>Velocity</h3>
+      <p>Velocity is the derivative of position with respect to time.</p>
+      <div class="formula">v(t) = ds/dt = 8t + 3</div>
+    </article>
+    <article class="card">
+      <h3>Acceleration</h3>
+      <p>Acceleration is the derivative of velocity with respect to time.</p>
+      <div class="formula">a(t) = dv/dt = 8</div>
+    </article>
+    <article class="card">
+      <h3>At a Given Time</h3>
+      <p>At t = 2 seconds:</p>
+      <div class="formula">v(2) = 8(2) + 3 = 19</div>
+      <p>If position is measured in metres, velocity is 19 m/s.</p>
+    </article>
+  </div>
+  <div class="note gold">
+    <p>
+      This is a simplified mathematical motion model. Real orbital
+      motion requires additional physical modelling and assumptions.
+    </p>
+  </div>
+</section>
+
+<section class="container section" id="calculator">
+  <div class="section-head">
+    <small>09 / INTERACTIVE LABORATORY</small>
+    <h2>Polynomial Derivative Calculator</h2>
+  </div>
+  <div class="card">
+    <p>
+      Calculate the derivative of a polynomial of the form:
+    </p>
+    <div class="formula">f(x) = ax³ + bx² + cx + d</div>
+
+    <div class="input-grid">
+      <input id="coefA" type="number" step="any" value="3" placeholder="Coefficient a" aria-label="Coefficient a">
+      <input id="coefB" type="number" step="any" value="5" placeholder="Coefficient b" aria-label="Coefficient b">
+      <input id="coefC" type="number" step="any" value="-4" placeholder="Coefficient c" aria-label="Coefficient c">
+      <input id="coefD" type="number" step="any" value="7" placeholder="Coefficient d" aria-label="Coefficient d">
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="differentiate()">DIFFERENTIATE</button>
+      <button class="btn secondary" onclick="resetCalculator()">RESET</button>
+    </div>
+    <div class="result" id="derivativeResult" aria-live="polite">
+      Your derivative will appear here.
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>10 / VISUAL LABORATORY</small>
+    <h2>Explore a Function's Slope</h2>
+  </div>
+  <div class="card">
+    <p>
+      Observe the curve y = x². Its derivative is 2x, which gives
+      the slope of the tangent at each point.
+    </p>
+    <div class="formula">y = x² &nbsp; | &nbsp; dy/dx = 2x</div>
+    <div class="input-grid">
+      <input id="pointX" type="number" step="0.1" value="2" min="-4" max="4" aria-label="Point x">
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="drawGraph()">UPDATE GRAPH</button>
+    </div>
+    <div class="plot-wrap">
+      <canvas id="graph" width="900" height="400"></canvas>
+    </div>
+    <div class="result" id="slopeResult" aria-live="polite">
+      Choose a point to inspect its slope.
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>11 / KNOWLEDGE CHECK</small>
+    <h2>Test Your Understanding</h2>
+  </div>
+  <div class="card">
+    <h3>What is the derivative of x³?</h3>
+    <div class="actions">
+      <button class="btn secondary" onclick="checkQuiz(1)">x²</button>
+      <button class="btn secondary" onclick="checkQuiz(2)">3x²</button>
+      <button class="btn secondary" onclick="checkQuiz(3)">3x</button>
+      <button class="btn secondary" onclick="checkQuiz(4)">x⁴</button>
+    </div>
+    <div class="result" id="quizResult" aria-live="polite">
+      Select an answer to check your understanding.
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>12 / UNIT NAVIGATION</small>
+    <h2>Continue Your Journey</h2>
+  </div>
+  <div class="progress"><span></span></div>
+  <div class="bottom-nav">
+    <a href="unit-1-matrices.html">← Unit 01: Matrices</a>
+    <a href="../mathematics.html">Mathematics Hub</a>
+    <a href="unit-3-multivariable-calculus.html">Next: Multivariable Calculus →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SPACECORE <span style="color:var(--cyan)">X</span></strong>
+  <p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE.</p>
+  <p>UNIT 02 · DIFFERENTIAL CALCULUS · OCTANE DEMONS · 2026</p>
+  <p>NEHRU INSTITUTE OF TECHNOLOGY · INFORMATION TECHNOLOGY</p>
+</footer>
+
+<script>
+function readNumber(id) {
+  const value = document.getElementById(id).value.trim();
+  if (value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function formatNumber(value) {
+  if (Math.abs(value) < 1e-10) value = 0;
+  return Number(value.toFixed(6)).toString();
+}
+
+function polynomialTerm(coefficient, variable, power) {
+  if (Math.abs(coefficient) < 1e-10) return "";
+  const sign = coefficient < 0 ? " − " : " + ";
+  const magnitude = Math.abs(coefficient);
+
+  let term = "";
+  if (power === 0) {
+    term = formatNumber(magnitude);
+  } else {
+    term = (magnitude === 1 ? "" : formatNumber(magnitude)) + variable;
+    if (power > 1) term += "^" + power;
+  }
+  return { sign, term };
+}
+
+function formatPolynomial(terms) {
+  let output = "";
+  terms.forEach((item, index) => {
+    if (!item) return;
+    output += index === 0
+      ? (item.sign.trim() === "−" ? "−" : "") + item.term
+      : item.sign + item.term;
+  });
+  return output || "0";
+}
+
+function differentiate() {
+  const a = readNumber("coefA");
+  const b = readNumber("coefB");
+  const c = readNumber("coefC");
+  const d = readNumber("coefD");
+  const output = document.getElementById("derivativeResult");
+
+  if ([a,b,c,d].some(value => value === null)) {
+    output.classList.add("error");
+    output.textContent = "Enter valid numerical coefficients in all fields.";
+    return;
+  }
+
+  const terms = [
+    polynomialTerm(3*a, "x", 2),
+    polynomialTerm(2*b, "x", 1),
+    polynomialTerm(c, "x", 0)
+  ];
+
+  const derivative = formatPolynomial(terms);
+  output.classList.remove("error");
+  output.innerHTML =
+    "<strong>Original function:</strong> f(x) = " +
+    formatPolynomial([
+      polynomialTerm(a,"x",3),
+      polynomialTerm(b,"x",2),
+      polynomialTerm(c,"x",1),
+      polynomialTerm(d,"x",0)
+    ]) +
+    "<br><strong>Derivative:</strong> f'(x) = " + derivative;
+}
+
+function resetCalculator() {
+  document.getElementById("coefA").value = 3;
+  document.getElementById("coefB").value = 5;
+  document.getElementById("coefC").value = -4;
+  document.getElementById("coefD").value = 7;
+  const output = document.getElementById("derivativeResult");
+  output.classList.remove("error");
+  output.textContent = "Values reset. Press DIFFERENTIATE.";
+}
+
+function checkQuiz(answer) {
+  const output = document.getElementById("quizResult");
+  if (answer === 2) {
+    output.classList.remove("error");
+    output.textContent = "Correct! By the power rule, d(x³)/dx = 3x².";
+  } else {
+    output.classList.add("error");
+    output.textContent = "Not quite. Use the power rule: nx^(n−1). Try again.";
+  }
+}
+
+function drawGraph() {
+  const canvas = document.getElementById("graph");
+  const ctx = canvas.getContext("2d");
+  const x0 = readNumber("pointX");
+  const output = document.getElementById("slopeResult");
+
+  if (x0 === null || x0 < -4 || x0 > 4) {
+    output.classList.add("error");
+    output.textContent = "Enter a valid x-coordinate between -4 and 4.";
+    return;
+  }
+
+  const w = canvas.width;
+  const h = canvas.height;
+  const scale = 85;
+  const centerX = w/2;
+  const centerY = h/2 + 35;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#050d1b";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle = "rgba(145,166,195,.15)";
+  ctx.lineWidth = 1;
+
+  for(let x=0;x<=w;x+=scale/2){
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
+  }
+  for(let y=0;y<=h;y+=scale/2){
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+  }
+
+  ctx.strokeStyle = "#8ca4c4";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0,centerY);
+  ctx.lineTo(w,centerY);
+  ctx.moveTo(centerX,0);
+  ctx.lineTo(centerX,h);
+  ctx.stroke();
+
+  function px(x){return centerX+x*scale}
+  function py(y){return centerY-y*scale}
+
+  // Plot y = x²
+  ctx.strokeStyle = "#52e5ff";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  for(let i=0;i<=w;i++){
+    const x=(i-centerX)/scale;
+    const y=x*x;
+    if(i===0)ctx.moveTo(i,py(y));
+    else ctx.lineTo(i,py(y));
+  }
+  ctx.stroke();
+
+  // Tangent at x0: y = 2*x0*(x-x0) + x0²
+  const y0=x0*x0;
+  const slope=2*x0;
+  ctx.strokeStyle="#a68aff";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  for(let i=0;i<=w;i++){
+    const x=(i-centerX)/scale;
+    const y=y0+slope*(x-x0);
+    if(i===0)ctx.moveTo(i,py(y));
+    else ctx.lineTo(i,py(y));
+  }
+  ctx.stroke();
+
+  // Mark selected point
+  ctx.fillStyle="#62e6ad";
+  ctx.beginPath();
+  ctx.arc(px(x0),py(y0),8,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle="#dceaff";
+  ctx.font="16px Inter";
+  ctx.fillText("y = x²",25,30);
+  ctx.fillStyle="#a68aff";
+  ctx.fillText("Tangent",25,55);
+
+  output.classList.remove("error");
+  output.innerHTML =
+    "<strong>Selected point:</strong> x = " + formatNumber(x0) +
+    "<br><strong>Function value:</strong> y = x² = " + formatNumber(y0) +
+    "<br><strong>Derivative:</strong> dy/dx = 2x" +
+    "<br><strong>Tangent slope:</strong> " + formatNumber(slope);
+}
+
+drawGraph();
+</script>
+</body>
+</html>
