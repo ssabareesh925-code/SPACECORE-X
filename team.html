@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Command Centre | SPACECORE X</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050711;
+ --panel:#0d162a;
+ --blue:#55b8ff;
+ --cyan:#6ce7ed;
+ --violet:#a78bfa;
+ --text:#edf4ff;
+ --muted:#98a8c2;
+ --line:rgba(130,170,220,.17);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+#stars{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-2;
+ pointer-events:none;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 15% 15%,rgba(45,105,200,.16),transparent 40%),
+ radial-gradient(ellipse at 85% 35%,rgba(120,65,190,.13),transparent 40%);
+}
+
+/* NAVIGATION */
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:20;
+ padding:16px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:rgba(5,7,17,.9);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
+}
+
+.logo{
+ font:800 19px Orbitron;
+ letter-spacing:2px;
+}
+
+.logo span{color:var(--blue)}
+
+.navlinks{
+ display:flex;
+ gap:17px;
+ align-items:center;
+}
+
+.navlinks a{
+ font-size:11px;
+ color:var(--muted);
+ transition:.2s;
+}
+
+.navlinks a:hover,
+.navlinks .active{color:var(--cyan)}
+
+.menu{
+ display:none;
+ background:none;
+ color:white;
+ border:1px solid var(--line);
+ padding:7px 12px;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+ min-height:590px;
+ padding:110px 8%;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero-content{
+ max-width:850px;
+ position:relative;
+ z-index:2;
+}
+
+.eyebrow{
+ font:600 11px Orbitron;
+ letter-spacing:4px;
+ color:var(--cyan);
+ margin-bottom:20px;
+}
+
+h1{
+ font:800 clamp(42px,8vw,86px)/1.08 Orbitron;
+ letter-spacing:-3px;
+ margin-bottom:24px;
+}
+
+h1 span{
+ background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+
+.hero p{
+ max-width:690px;
+ color:var(--muted);
+ font-size:15px;
+}
+
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+.btn{
+ padding:12px 20px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+ transition:.25s;
+}
+
+.btn.primary{
+ background:linear-gradient(100deg,#237acb,#6552c9);
+ border:0;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ border-color:var(--blue);
+}
+
+.hero-orbit{
+ position:absolute;
+ width:360px;
+ height:360px;
+ right:9%;
+ top:115px;
+ border:1px solid rgba(85,184,255,.28);
+ border-radius:50%;
+ box-shadow:0 0 80px rgba(85,184,255,.08);
+}
+
+.hero-orbit:before,
+.hero-orbit:after{
+ content:"";
+ position:absolute;
+ inset:35px;
+ border:1px solid rgba(167,139,250,.35);
+ border-radius:50%;
+ transform:rotate(-35deg) scaleX(1.5);
+}
+
+.hero-orbit:after{
+ inset:95px;
+ transform:rotate(35deg) scaleX(1.4);
+}
+
+.hero-core{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#d9f6ff,#4c8dce 30%,#242a65 70%,#080b19);
+ box-shadow:0 0 65px rgba(85,184,255,.35);
+}
+
+/* SECTIONS */
+
+.section{
+ max-width:1450px;
+ margin:auto;
+ padding:80px 8%;
+}
+
+.section-head{margin-bottom:35px}
+
+.kicker{
+ font:600 10px Orbitron;
+ letter-spacing:3px;
+ color:var(--cyan);
+ margin-bottom:12px;
+}
+
+h2{
+ font:700 clamp(25px,4vw,38px) Orbitron;
+ margin-bottom:10px;
+}
+
+.section-head p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:750px;
+}
+
+/* TEAM IDENTITY */
+
+.identity{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:20px;
+}
+
+.identity-main,
+.identity-side{
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:30px;
+ background:linear-gradient(145deg,#101b32,#090e1d);
+}
+
+.identity-main h3{
+ font:700 25px Orbitron;
+ margin-bottom:12px;
+}
+
+.identity-main h3 span{color:var(--cyan)}
+
+.identity-main p,
+.identity-side p{
+ font-size:13px;
+ color:var(--muted);
+}
+
+.identity-side{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:15px;
+}
+
+.identity-stat strong{
+ display:block;
+ font:700 26px Orbitron;
+ color:var(--cyan);
+}
+
+.identity-stat span{
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+/* TEAM GRID */
+
+.team-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.member{
+ position:relative;
+ padding:26px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:linear-gradient(145deg,rgba(17,29,52,.96),rgba(8,13,27,.98));
+ transition:.3s;
+ overflow:hidden;
+}
+
+.member:hover{
+ transform:translateY(-6px);
+ border-color:rgba(85,184,255,.6);
+ box-shadow:0 15px 45px rgba(20,90,160,.12);
+}
+
+.member.leader{
+ border-color:rgba(108,231,237,.42);
+}
+
+.member-number{
+ font:700 10px Orbitron;
+ letter-spacing:2px;
+ color:var(--blue);
+}
+
+.member-symbol{
+ width:65px;
+ height:65px;
+ margin:20px 0;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font:700 23px Orbitron;
+ color:var(--cyan);
+ background:linear-gradient(135deg,rgba(85,184,255,.18),rgba(167,139,250,.17));
+ border:1px solid rgba(85,184,255,.35);
+}
+
+.member h3{
+ font:600 16px Orbitron;
+ margin-bottom:7px;
+}
+
+.role{
+ display:inline-block;
+ color:var(--cyan);
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1px;
+ margin-bottom:15px;
+}
+
+.member p{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.member-tag{
+ display:inline-block;
+ margin-top:20px;
+ padding:6px 10px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+/* MISSION */
+
+.mission-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.mission-card{
+ padding:27px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:linear-gradient(145deg,#101b32,#090e1d);
+}
+
+.mission-icon{
+ font-size:27px;
+ margin-bottom:12px;
+}
+
+.mission-card h3{
+ font:600 15px Orbitron;
+ margin-bottom:10px;
+}
+
+.mission-card p{
+ font-size:13px;
+ color:var(--muted);
+}
+
+/* RESPONSIBILITIES */
+
+.work-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.work{
+ padding:20px;
+ background:rgba(13,22,42,.8);
+ border:1px solid var(--line);
+ border-radius:12px;
+}
+
+.work h3{
+ font:600 13px Orbitron;
+ color:var(--cyan);
+ margin-bottom:8px;
+}
+
+.work p{
+ font-size:12px;
+ color:var(--muted);
+}
+
+/* COLLEGE */
+
+.college{
+ padding:35px;
+ text-align:center;
+ border:1px solid rgba(85,184,255,.25);
+ border-radius:17px;
+ background:linear-gradient(145deg,#101b32,#090e1d);
+}
+
+.college .institution{
+ font:700 clamp(20px,4vw,30px) Orbitron;
+ margin-bottom:12px;
+}
+
+.college p{
+ font-size:13px;
+ color:var(--muted);
+}
+
+.credits{
+ margin-top:25px;
+ padding-top:20px;
+ border-top:1px solid var(--line);
+}
+
+.credits strong{
+ color:var(--cyan);
+ font-family:Orbitron;
+ font-size:12px;
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--line);
+ padding:35px 8%;
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+}
+
+footer strong{
+ font-family:Orbitron;
+ color:white;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(20px);
+ transition:.7s;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+ .hero-orbit{right:-130px;opacity:.5}
+ .team-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+ nav{padding:14px 5%}
+ .menu{display:block}
+
+ .navlinks{
+  display:none;
+  position:absolute;
+  top:59px;
+  left:0;
+  right:0;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:20px 7%;
+  background:#080d1b;
+  border-bottom:1px solid var(--line);
+ }
+
+ .navlinks.open{display:flex}
+ .hero{padding:85px 7%;min-height:520px}
+ .hero-orbit{right:-240px}
+ .section{padding:60px 6%}
+ .team-grid,.mission-grid,.identity,.work-grid{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+ <a href="index.html" class="logo">SPACECORE <span>X</span></a>
+
+ <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+ <div class="navlinks" id="navLinks">
+  <a href="index.html">Home</a>
+  <a href="explorer.html">Explorer</a>
+  <a href="mathematics.html">Mathematics</a>
+  <a href="satellites.html">Satellites</a>
+  <a href="astrophysics.html">Astrophysics</a>
+  <a href="missions.html">Missions</a>
+  <a href="research.html">Research</a>
+  <a href="calculators.html">Calculators</a>
+  <a href="team.html" class="active">Team</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">SPACECORE X / COMMAND CENTRE 09</div>
+
+  <h1>FIVE MINDS.<br><span>ONE UNIVERSE.</span></h1>
+
+  <p>
+   Behind every ambitious exploration stands a team driven by curiosity,
+   mathematics and technology. Meet OCTANE DEMONS — the minds behind
+   SPACECORE X, a mathematical gateway to space exploration.
+  </p>
+
+  <div class="hero-actions">
+   <a href="#team" class="btn primary">Meet the team ↗</a>
+   <a href="#mission" class="btn">Our mission</a>
+  </div>
+ </div>
+
+ <div class="hero-orbit">
+  <div class="hero-core"></div>
+ </div>
+</header>
+
+<main>
+
+<!-- TEAM IDENTITY -->
+
+<section class="section reveal">
+ <div class="section-head">
+  <div class="kicker">01 / TEAM IDENTITY</div>
+  <h2>OCTANE DEMONS</h2>
+  <p>
+   A collaborative engineering mathematics project team
+   exploring the connection between mathematical concepts and space science.
+  </p>
+ </div>
+
+ <div class="identity">
+
+  <div class="identity-main">
+   <h3>BEYOND THE <span>KNOWN.</span></h3>
+
+   <p>
+    OCTANE DEMONS is the development team behind SPACECORE X.
+    Our project brings together engineering mathematics, astronomical
+    knowledge, satellite technology, scientific computing and space exploration.
+   </p>
+
+   <p style="margin-top:15px">
+    Our objective is to transform mathematical principles into an
+    interactive experience that demonstrates their importance in
+    understanding the universe.
+   </p>
+  </div>
+
+  <div class="identity-side">
+   <div class="identity-stat">
+    <strong>05</strong>
+    <span>TEAM MEMBERS</span>
+   </div>
+
+   <div class="identity-stat">
+    <strong>01</strong>
+    <span>SHARED MISSION</span>
+   </div>
+
+   <div class="identity-stat">
+    <strong>∞</strong>
+    <span>POSSIBILITIES TO EXPLORE</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- TEAM MEMBERS -->
+
+<section class="section reveal" id="team">
+
+ <div class="section-head">
+  <div class="kicker">02 / PERSONNEL DIRECTORY</div>
+  <h2>Meet the Minds</h2>
+  <p>
+   Five contributors. Different responsibilities. One common objective:
+   building a mathematical universe.
+  </p>
+ </div>
+
+ <div class="team-grid">
+
+  <article class="member">
+   <div class="member-number">PERSONNEL 01</div>
+   <div class="member-symbol">RV</div>
+   <h3>Renuka Varshini V</h3>
+   <div class="role">DEVELOPMENT TEAM</div>
+   <p>
+    Contributes to project development, mathematical content
+    preparation, research and the organisation of learning modules.
+   </p>
+   <span class="member-tag">OCTANE DEMONS</span>
+  </article>
+
+  <article class="member leader">
+   <div class="member-number">PERSONNEL 02 / LEAD</div>
+   <div class="member-symbol">SP</div>
+   <h3>Sabarish P</h3>
+   <div class="role">PROJECT LEAD & LEAD DEVELOPER</div>
+   <p>
+    Leads project architecture, interface development, UI/UX,
+    mathematical integration, interactive calculators, simulations,
+    GitHub management and deployment.
+   </p>
+   <span class="member-tag">PROJECT COMMAND</span>
+  </article>
+
+  <article class="member">
+   <div class="member-number">PERSONNEL 03</div>
+   <div class="member-symbol">SS</div>
+   <h3>Sakthivel S</h3>
+   <div class="role">DEVELOPMENT TEAM</div>
+   <p>
+    Contributes to research, technical content development,
+    mathematical explanations and project implementation.
+   </p>
+   <span class="member-tag">OCTANE DEMONS</span>
+  </article>
+
+  <article class="member">
+   <div class="member-number">PERSONNEL 04</div>
+   <div class="member-symbol">SM</div>
+   <h3>Santhosh M</h3>
+   <div class="role">DEVELOPMENT TEAM</div>
+   <p>
+    Contributes to scientific research, space exploration content,
+    mathematical applications and project development.
+   </p>
+   <span class="member-tag">OCTANE DEMONS</span>
+  </article>
+
+  <article class="member">
+   <div class="member-number">PERSONNEL 05</div>
+   <div class="member-symbol">SB</div>
+   <h3>Shameera Banu SR</h3>
+   <div class="role">DEVELOPMENT TEAM</div>
+   <p>
+    Contributes to research organisation, educational content,
+    mathematical documentation and collaborative project development.
+   </p>
+   <span class="member-tag">OCTANE DEMONS</span>
+  </article>
+
+ </div>
+</section>
+
+<!-- MISSION -->
+
+<section class="section reveal" id="mission">
+
+ <div class="section-head">
+  <div class="kicker">03 / PROJECT DIRECTIVE</div>
+  <h2>Our Mission & Vision</h2>
+  <p>
+   Connecting the mathematics taught in engineering with
+   the scientific principles that explain our universe.
+  </p>
+ </div>
+
+ <div class="mission-grid">
+
+  <article class="mission-card">
+   <div class="mission-icon">🎯</div>
+   <h3>OUR MISSION</h3>
+   <p>
+    To develop an interactive digital platform that connects
+    U23MA102 Calculus for Engineers with real-world applications
+    in astronomy, orbital mechanics, satellites and space exploration.
+   </p>
+  </article>
+
+  <article class="mission-card">
+   <div class="mission-icon">🌌</div>
+   <h3>OUR VISION</h3>
+   <p>
+    To make mathematical learning more meaningful by exploring
+    the universe through scientific knowledge, computational
+    thinking and advanced mathematical applications.
+   </p>
+  </article>
+
+  <article class="mission-card">
+   <div class="mission-icon">∫</div>
+   <h3>MATHEMATICS MEETS SPACE</h3>
+   <p>
+    Demonstrate how matrices, differential calculus,
+    multivariable calculus, integral calculus and differential
+    equations connect with physical systems.
+   </p>
+  </article>
+
+  <article class="mission-card">
+   <div class="mission-icon">🚀</div>
+   <h3>INNOVATION</h3>
+   <p>
+    Combine web development, scientific research, interactive
+    simulations and mathematical computing into one unified
+    exploration platform.
+   </p>
+  </article>
+
+ </div>
+</section>
+
+<!-- RESPONSIBILITIES -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <div class="kicker">04 / OPERATIONAL DIVISIONS</div>
+  <h2>How We Build SPACECORE X</h2>
+  <p>
+   The project combines several areas of work into one integrated platform.
+  </p>
+ </div>
+
+ <div class="work-grid">
+
+  <div class="work">
+   <h3>01 — PLATFORM ENGINEERING</h3>
+   <p>
+    Website architecture, frontend development, responsive design,
+    navigation and deployment.
+   </p>
+  </div>
+
+  <div class="work">
+   <h3>02 — MATHEMATICAL INTEGRATION</h3>
+   <p>
+    Engineering mathematics concepts, equations, derivations
+    and real-world applications.
+   </p>
+  </div>
+
+  <div class="work">
+   <h3>03 — SPACE SCIENCE RESEARCH</h3>
+   <p>
+    Astronomy, astrophysics, planetary systems, satellites
+    and space exploration.
+   </p>
+  </div>
+
+  <div class="work">
+   <h3>04 — COMPUTATIONAL SYSTEMS</h3>
+   <p>
+    Interactive calculators, numerical analysis, scientific
+    models and educational simulations.
+   </p>
+  </div>
+
+  <div class="work">
+   <h3>05 — RESEARCH & DOCUMENTATION</h3>
+   <p>
+    Scientific references, mathematical explanations,
+    content organisation and academic documentation.
+   </p>
+  </div>
+
+  <div class="work">
+   <h3>06 — QUALITY & PRESENTATION</h3>
+   <p>
+    Testing, usability, content verification and
+    final project presentation.
+   </p>
+  </div>
+
+ </div>
+</section>
+
+<!-- INSTITUTION -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <div class="kicker">05 / INSTITUTIONAL RECOGNITION</div>
+  <h2>Academic Credits</h2>
+ </div>
+
+ <div class="college">
+
+  <div class="institution">
+   NEHRU INSTITUTE OF TECHNOLOGY
+  </div>
+
+  <p>Coimbatore, Tamil Nadu, India</p>
+  <p>Department of Information Technology</p>
+
+  <div style="margin-top:22px">
+   <p>PROJECT SUBJECT</p>
+   <strong style="color:var(--cyan);font-family:Orbitron">
+    U23MA102 — CALCULUS FOR ENGINEERS
+   </strong>
+  </div>
+
+  <div style="margin-top:20px">
+   <p>FACULTY GUIDE</p>
+   <strong style="color:var(--text)">
+    Dr. S. Amali Theresa
+   </strong>
+  </div>
+
+  <div class="credits">
+   <strong>SPACECORE X</strong>
+   <p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE.</p>
+   <p style="margin-top:12px">
+    Designed & Developed by Sabarish P
+   </p>
+   <p>Team OCTANE DEMONS · Academic Year 2026</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- NAVIGATION -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <div class="kicker">06 / RETURN TO EXPLORATION</div>
+  <h2>The Universe Awaits</h2>
+  <p>
+   Continue exploring the SPACECORE X research and learning environment.
+  </p>
+ </div>
+
+ <div class="work-grid">
+
+  <a href="index.html" class="work">
+   <h3>HOME ↗</h3>
+   <p>Return to the SPACECORE X gateway.</p>
+  </a>
+
+  <a href="explorer.html" class="work">
+   <h3>SPACE EXPLORER ↗</h3>
+   <p>Discover the universe and its celestial systems.</p>
+  </a>
+
+  <a href="mathematics.html" class="work">
+   <h3>MATHEMATICS ↗</h3>
+   <p>Explore mathematical concepts and applications.</p>
+  </a>
+
+  <a href="calculators.html" class="work">
+   <h3>COMPUTATIONAL LAB ↗</h3>
+   <p>Perform scientific and mathematical calculations.</p>
+  </a>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>SPACECORE X</strong>
+ <p>BEYOND THE LIMITS OF THE UNIVERSE.</p>
+ <p style="margin-top:10px">
+  FIVE MINDS. ONE MISSION. INFINITE POSSIBILITIES.
+ </p>
+ <p style="margin-top:15px">
+  Designed & Developed by Sabarish P · OCTANE DEMONS
+ </p>
+ <p>U23MA102 — Calculus for Engineers</p>
+ <p>Nehru Institute of Technology · 2026</p>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+ });
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+/* ANIMATED STARFIELD */
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+let stars=[];
+let width=0;
+let height=0;
+
+function resizeStars(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+
+ width=window.innerWidth;
+ height=window.innerHeight;
+
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ const count=Math.min(180,Math.floor(width*height/8500));
+
+ stars=Array.from({length:count},()=>({
+  x:Math.random()*width,
+  y:Math.random()*height,
+  radius:Math.random()*1.3+.2,
+  alpha:Math.random()*.65+.2,
+  speed:Math.random()*.17+.025
+ }));
+}
+
+function animateStars(){
+ ctx.clearRect(0,0,width,height);
+
+ stars.forEach(star=>{
+  star.alpha+=(Math.random()-.5)*.025;
+  star.alpha=Math.max(.15,Math.min(.9,star.alpha));
+
+  ctx.beginPath();
+  ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+  ctx.fillStyle=`rgba(190,220,255,${star.alpha})`;
+  ctx.fill();
+
+  star.y+=star.speed;
+
+  if(star.y>height){
+   star.y=0;
+   star.x=Math.random()*width;
+  }
+ });
+
+ requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("resize",resizeStars);
+
+resizeStars();
+animateStars();
+</script>
+
+</body>
+</html>
