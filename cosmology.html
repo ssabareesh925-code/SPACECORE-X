@@ -4,1282 +4,1106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03040a">
-<title>BLACK HOLE | SPACECORE X</title>
+<meta name="theme-color" content="#050914">
+<title>Cosmology | SPACECORE X</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --black:#03040a;
- --deep:#070a13;
- --panel:#0b101d;
- --cyan:#8beaff;
- --blue:#537cff;
- --violet:#a48aff;
- --orange:#ff9b55;
- --white:#f4f6ff;
- --muted:#929caf;
- --line:rgba(165,190,255,.15);
+:root {
+  --bg:#050914;
+  --panel:rgba(13,24,43,.76);
+  --cyan:#56eaff;
+  --blue:#648bff;
+  --purple:#b18aff;
+  --gold:#f5c76a;
+  --text:#edf5ff;
+  --muted:#91a4bd;
+  --line:rgba(120,190,255,.16);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:var(--black);
- color:var(--white);
- font-family:Inter,sans-serif;
- overflow-x:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-::selection{background:var(--cyan);color:#02040a}
+button{font:inherit}
 
-#stars{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:-2;pointer-events:none;
+#universe{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
 }
 .ambient{
- position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:
- radial-gradient(ellipse at 80% 25%,rgba(39,49,120,.12),transparent 40%),
- radial-gradient(ellipse at 10% 80%,rgba(0,150,190,.06),transparent 38%);
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(55,91,190,.16),transparent 40%),
+    radial-gradient(ellipse at 85% 65%,rgba(135,65,190,.12),transparent 38%),
+    linear-gradient(180deg,rgba(4,8,20,.25),#050914 90%);
 }
-.noise{
- position:fixed;inset:0;z-index:30;pointer-events:none;
- opacity:.035;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
+
 nav{
- position:fixed;top:0;left:0;width:100%;z-index:50;
- height:76px;padding:0 6%;
- display:flex;align-items:center;justify-content:space-between;
- background:linear-gradient(180deg,rgba(3,4,10,.95),rgba(3,4,10,.45));
- border-bottom:1px solid rgba(255,255,255,.07);
- backdrop-filter:blur(16px);
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:19px 7%;
+  background:rgba(4,9,20,.76);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
 .brand{
- font-size:17px;font-weight:900;letter-spacing:3px;
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:3px;
 }
 .brand span{color:var(--cyan)}
-.navlinks{display:flex;align-items:center;gap:27px}
-.navlinks a{
- font:10px "DM Mono",monospace;
- letter-spacing:1px;color:#aab3c5;
- transition:.25s;
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
 }
-.navlinks a:hover{color:var(--cyan)}
-.nav-return{
- border:1px solid rgba(139,234,255,.35);
- padding:10px 14px;border-radius:3px;
- color:var(--cyan)!important;
+.nav-links a{
+  font-size:11px;
+  color:#b5c6dc;
+  letter-spacing:1px;
+  transition:.3s;
 }
-.menu-button{
- display:none;background:none;border:1px solid var(--line);
- color:white;padding:8px 11px;
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;
+  color:white;
+  border:1px solid var(--line);
+  background:transparent;
+  padding:8px 12px;
+  border-radius:7px;
 }
+
 .hero{
- min-height:100svh;position:relative;overflow:hidden;
- display:flex;align-items:center;padding:130px 8% 80px;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:130px 9% 80px;
+  position:relative;
 }
-.hero:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(90deg,#03040a 0%,rgba(3,4,10,.92) 32%,rgba(3,4,10,.25) 75%,rgba(3,4,10,.1));
+.hero-content{max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  letter-spacing:5px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:25px;
 }
-.hero-content{position:relative;z-index:4;max-width:650px}
-.kicker{
- color:var(--cyan);font:11px "DM Mono",monospace;
- letter-spacing:4px;text-transform:uppercase;
- display:flex;align-items:center;gap:12px;
-}
-.kicker:before{content:"";width:32px;height:1px;background:var(--cyan)}
 .hero h1{
- font-family:"Barlow Condensed",sans-serif;
- font-size:clamp(76px,12vw,158px);
- line-height:.78;font-weight:900;letter-spacing:-3px;
- margin:32px 0 27px;text-transform:uppercase;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(42px,8vw,100px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  margin-bottom:24px;
 }
 .hero h1 span{
- display:block;
- color:transparent;
- -webkit-text-stroke:1px rgba(225,237,255,.8);
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px var(--cyan);
 }
-.hero h1 .accent{
- color:var(--white);
- -webkit-text-stroke:0;
+.hero p{
+  max-width:650px;
+  color:#a9bad0;
+  line-height:1.9;
+  font-size:15px;
 }
-.hero-description{
- color:#a4adbf;font-size:14px;line-height:2;
- max-width:470px;font-weight:300;
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:35px;
 }
-.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.action{
- display:inline-flex;align-items:center;justify-content:center;
- padding:15px 22px;font:11px "DM Mono",monospace;
- letter-spacing:1.5px;text-transform:uppercase;
- border:1px solid rgba(255,255,255,.2);
- transition:.3s;
+.btn{
+  padding:14px 23px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  border:1px solid var(--cyan);
+  transition:.3s;
+  cursor:pointer;
 }
-.action.primary{background:var(--cyan);color:#041019;border-color:var(--cyan)}
-.action:hover{transform:translateY(-4px);box-shadow:0 10px 35px rgba(90,205,255,.17)}
-.hero-meta{
- display:flex;gap:35px;margin-top:65px;
- border-top:1px solid var(--line);padding-top:20px;
+.btn-primary{
+  background:var(--cyan);
+  color:#06101d;
 }
-.meta-item small{
- display:block;color:#758198;font:9px "DM Mono",monospace;
- letter-spacing:1.5px;margin-bottom:6px;
+.btn-outline{
+  background:transparent;
+  color:var(--cyan);
 }
-.meta-item strong{font-size:12px;font-weight:500;letter-spacing:1px}
-.hero-number{
- position:absolute;right:5%;bottom:45px;z-index:4;
- color:rgba(255,255,255,.2);font:11px "DM Mono",monospace;
- letter-spacing:3px;
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(86,234,255,.2)}
+.hero-note{
+  margin-top:55px;
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
 }
-
-/* BLACK HOLE VISUAL */
-.blackhole-scene{
- position:absolute;z-index:2;
- width:min(67vw,850px);aspect-ratio:1;
- right:-2%;top:50%;transform:translateY(-50%);
- display:grid;place-items:center;
+.hero-note div{
+  border-left:2px solid var(--cyan);
+  padding-left:13px;
 }
-.blackhole-scene canvas{
- width:100%;height:100%;
- filter:drop-shadow(0 0 35px rgba(70,130,255,.13));
+.hero-note strong{
+  display:block;
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
 }
-.scene-label{
- position:absolute;right:8%;top:23%;
- color:rgba(177,208,255,.55);
- font:9px "DM Mono",monospace;letter-spacing:2px;
-}
-.scene-label:before{
- content:"";position:absolute;width:60px;height:1px;
- background:rgba(139,234,255,.45);right:100%;top:50%;margin-right:12px;
-}
-.scene-caption{
- position:absolute;left:5%;bottom:20%;
- color:rgba(177,208,255,.6);
- font:9px "DM Mono",monospace;letter-spacing:2px;
+.hero-note small{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
 }
 
-.scroll-cue{
- position:absolute;bottom:28px;left:8%;z-index:5;
- color:#7c879c;font:9px "DM Mono",monospace;letter-spacing:3px;
+.section{
+  padding:110px 9%;
+  position:relative;
 }
-.scroll-cue:after{
- content:"";display:inline-block;width:48px;height:1px;
- margin-left:13px;vertical-align:middle;background:var(--cyan);
- animation:lineMove 2s infinite;
+.section-head{margin-bottom:45px}
+.section-tag{
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:15px;
 }
-@keyframes lineMove{0%,100%{width:25px}50%{width:65px}}
-
-section{padding:115px 8%;position:relative}
-.section-top{
- display:flex;align-items:center;gap:14px;
- font:10px "DM Mono",monospace;color:var(--cyan);
- letter-spacing:3px;margin-bottom:20px;
+.section h2{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,4vw,43px);
+  margin-bottom:16px;
 }
-.section-top:before{content:"";width:28px;height:1px;background:var(--cyan)}
-.section-title{
- font-family:"Barlow Condensed",sans-serif;
- font-size:clamp(43px,7vw,83px);
- line-height:.95;font-weight:700;text-transform:uppercase;
- letter-spacing:-1px;
-}
-.section-title span{color:var(--cyan)}
 .section-intro{
- color:var(--muted);font-size:14px;line-height:2;
- max-width:650px;margin-top:20px;
-}
-.section-heading{margin-bottom:55px}
-.section-index{
- position:absolute;right:8%;top:110px;
- font:11px "DM Mono",monospace;color:rgba(255,255,255,.22);
- letter-spacing:2px;
-}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-
-/* INTRO */
-.intro-layout{
- display:grid;grid-template-columns:1.1fr .9fr;
- gap:65px;align-items:center;
-}
-.intro-copy p{
- color:#a4adbd;font-size:14px;line-height:2.1;margin-bottom:18px;
-}
-.highlight{color:var(--cyan)}
-.quote{
- border-left:2px solid var(--cyan);padding:14px 20px;
- color:#d6e2f3;font-size:13px;line-height:1.9;
- background:linear-gradient(90deg,rgba(139,234,255,.06),transparent);
-}
-.fact-panel{
- border:1px solid var(--line);padding:30px;
- background:linear-gradient(145deg,rgba(17,26,47,.85),rgba(5,8,17,.9));
- position:relative;overflow:hidden;
-}
-.fact-panel:after{
- content:"";position:absolute;width:200px;height:200px;
- border:1px solid rgba(139,234,255,.12);
- border-radius:50%;right:-100px;top:-100px;
- box-shadow:0 0 0 30px rgba(139,234,255,.025),0 0 0 60px rgba(139,234,255,.02);
-}
-.fact-label{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
-.fact-number{
- font:clamp(45px,6vw,70px) "Barlow Condensed",sans-serif;
- margin:16px 0 4px;
-}
-.fact-panel p{font-size:12px;color:var(--muted);line-height:1.9}
-
-/* ANATOMY */
-.anatomy-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.anatomy-card{
- position:relative;padding:30px;
- min-height:205px;background:#080d18;
- border:1px solid var(--line);overflow:hidden;
- transition:.3s;
-}
-.anatomy-card:hover{border-color:rgba(139,234,255,.5);transform:translateY(-4px)}
-.anatomy-card .index{
- color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:2px;
-}
-.anatomy-card h3{
- font:30px "Barlow Condensed",sans-serif;
- text-transform:uppercase;margin:17px 0 8px;
-}
-.anatomy-card p{font-size:12px;color:var(--muted);line-height:1.9;max-width:470px}
-.anatomy-card .symbol{
- position:absolute;right:22px;top:15px;
- font:70px "Barlow Condensed",sans-serif;
- color:rgba(139,234,255,.06);
+  color:var(--muted);
+  max-width:700px;
+  line-height:1.8;
+  font-size:14px;
 }
 
-/* TYPES */
-.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.type-card{
- border:1px solid var(--line);background:#080d18;
- padding:27px 23px;min-height:250px;
- position:relative;overflow:hidden;
+.cosmos-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-.type-card:before{
- content:"";position:absolute;bottom:-80px;right:-70px;
- width:180px;height:180px;border:1px solid rgba(139,234,255,.1);
- border-radius:50%;box-shadow:0 0 0 20px rgba(139,234,255,.025),0 0 0 40px rgba(139,234,255,.02);
+.cosmos-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:27px;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
 }
-.type-card .tag{
- color:var(--cyan);font:9px "DM Mono",monospace;letter-spacing:2px;
+.cosmos-card:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:.6;
 }
-.type-card h3{
- font:30px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:18px 0 10px;
+.cosmos-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(86,234,255,.5);
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
 }
-.type-card p{font-size:12px;color:var(--muted);line-height:1.9;position:relative;z-index:2}
+.card-icon{
+  font-size:30px;
+  margin-bottom:20px;
+}
+.cosmos-card h3{
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
+  margin-bottom:13px;
+}
+.cosmos-card p{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:12px;
+}
+.card-index{
+  position:absolute;
+  right:18px;
+  top:15px;
+  color:rgba(140,190,255,.18);
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
+}
 
-/* TIMELINE */
-.timeline{max-width:850px;position:relative}
+.timeline{
+  position:relative;
+  max-width:950px;
+  margin:auto;
+}
 .timeline:before{
- content:"";position:absolute;left:8px;top:5px;bottom:0;width:1px;
- background:linear-gradient(var(--cyan),var(--violet),transparent);
+  content:"";
+  position:absolute;
+  left:20px;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:linear-gradient(var(--cyan),var(--purple),transparent);
 }
-.timeline-item{position:relative;padding:0 0 36px 42px}
-.timeline-item:before{
- content:"";position:absolute;left:3px;top:7px;
- width:11px;height:11px;border-radius:50%;
- background:var(--cyan);box-shadow:0 0 15px rgba(139,234,255,.5);
+.era{
+  position:relative;
+  padding:0 0 45px 65px;
 }
-.timeline-item .time{
- color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:2px;
+.era:before{
+  content:"";
+  position:absolute;
+  left:13px;
+  top:5px;
+  width:14px;
+  height:14px;
+  background:var(--bg);
+  border:2px solid var(--cyan);
+  border-radius:50%;
+  box-shadow:0 0 15px var(--cyan);
 }
-.timeline-item h3{
- font:27px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0;
+.era small{
+  color:var(--cyan);
+  letter-spacing:2px;
+  font-size:10px;
 }
-.timeline-item p{font-size:12px;color:var(--muted);line-height:1.9;max-width:650px}
+.era h3{
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+  margin:9px 0;
+}
+.era p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  max-width:700px;
+}
 
-/* CALCULATOR */
-.lab{
- border:1px solid rgba(139,234,255,.2);
- background:
- radial-gradient(ellipse at 100% 0%,rgba(71,104,190,.13),transparent 45%),
- #080d18;
- padding:clamp(23px,5vw,50px);
+.cosmic-banner{
+  min-height:300px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 80% 50%,rgba(105,76,200,.22),transparent 45%),
+    radial-gradient(ellipse at 20% 50%,rgba(45,160,220,.13),transparent 45%),
+    rgba(10,20,40,.8);
 }
-.lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px}
-.lab-label{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
-.field{margin-top:25px}
-.field label{
- display:block;font-size:11px;color:#aab5c8;margin-bottom:10px;
+.cosmic-banner h2{
+  max-width:750px;
+  line-height:1.3;
 }
-.field input{
- width:100%;padding:16px;background:#030711;
- border:1px solid rgba(255,255,255,.15);
- color:white;outline:none;border-radius:2px;
+.cosmic-banner p{
+  color:var(--muted);
+  max-width:650px;
+  line-height:1.8;
+  font-size:13px;
 }
-.field input:focus{border-color:var(--cyan)}
-.quick-values{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.quick-values button{
- background:transparent;border:1px solid var(--line);
- padding:8px 11px;color:#aab5c8;font:10px "DM Mono",monospace;
+
+.formula-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
 }
-.quick-values button:hover{border-color:var(--cyan);color:var(--cyan)}
 .formula{
- font:15px "DM Mono",monospace;color:var(--cyan);
- background:rgba(139,234,255,.055);padding:17px;margin-top:24px;
+  background:rgba(13,24,43,.8);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:10px;
 }
-.result-box{
- min-height:310px;display:flex;flex-direction:column;
- justify-content:center;padding:30px;
- border:1px solid var(--line);
- background:rgba(1,3,9,.6);
- position:relative;overflow:hidden;
+.formula h3{
+  font-size:13px;
+  margin-bottom:15px;
 }
-.result-box:after{
- content:"";position:absolute;width:210px;height:210px;
- border:1px solid rgba(139,234,255,.08);
- border-radius:50%;right:-100px;bottom:-100px;
- box-shadow:0 0 0 20px rgba(139,234,255,.025),0 0 0 45px rgba(139,234,255,.02);
+.equation{
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(15px,2.5vw,22px);
+  padding:14px 0;
+  overflow-wrap:anywhere;
 }
-.result-heading{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:2px}
-.result-number{
- font:clamp(40px,6vw,70px) "Barlow Condensed",sans-serif;
- color:var(--cyan);margin:15px 0;overflow-wrap:anywhere;
+.formula p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
 }
-.result-sub{font-size:12px;color:var(--muted);line-height:1.9}
-.result-detail{
- margin-top:25px;border-top:1px solid var(--line);padding-top:17px;
- font:11px "DM Mono",monospace;color:#bac5d8;
-}
-.warning{font-size:10px;color:#7f8ca3;line-height:1.8;margin-top:20px}
 
-/* DISCOVERY */
-.discovery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.discovery{
- padding:24px;border:1px solid var(--line);background:#080d18;
+.lab{
+  background:linear-gradient(145deg,rgba(15,30,53,.96),rgba(12,15,36,.94));
+  border:1px solid rgba(86,234,255,.23);
+  border-radius:14px;
+  padding:35px;
+  max-width:850px;
 }
-.discovery .n{font:10px "DM Mono",monospace;color:var(--cyan)}
-.discovery h3{font:25px "Barlow Condensed",sans-serif;margin:12px 0 8px;text-transform:uppercase}
-.discovery p{font-size:12px;color:var(--muted);line-height:1.9}
+.lab label{
+  display:block;
+  color:#bdcce0;
+  font-size:12px;
+  margin:22px 0 9px;
+}
+.lab input{
+  width:100%;
+  accent-color:var(--cyan);
+}
+.lab input[type="number"]{
+  padding:13px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:#071222;
+  color:white;
+  outline:none;
+}
+.result{
+  margin-top:24px;
+  padding:20px;
+  background:rgba(86,234,255,.07);
+  border:1px solid rgba(86,234,255,.22);
+  border-radius:8px;
+}
+.result strong{
+  display:block;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(20px,4vw,30px);
+  color:var(--cyan);
+  margin-top:8px;
+}
+.result small{color:var(--muted)}
 
-/* QUIZ */
 .quiz{
- max-width:780px;border:1px solid var(--line);
- background:#080d18;padding:30px;
+  max-width:800px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:12px;
 }
-.quiz-progress{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
-.quiz h3{font-size:20px;line-height:1.5;margin:22px 0}
-.quiz-options{display:grid;gap:10px}
+.quiz-question{
+  font-size:16px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+.quiz-options{
+  display:grid;
+  gap:10px;
+}
 .quiz-options button{
- text-align:left;background:#050914;color:#dce7f5;
- border:1px solid var(--line);padding:14px;
- font-size:12px;transition:.2s;
+  padding:14px;
+  text-align:left;
+  color:#dce9f7;
+  background:#0b1729;
+  border:1px solid var(--line);
+  border-radius:6px;
+  cursor:pointer;
+  transition:.2s;
 }
-.quiz-options button:hover:not(:disabled){border-color:var(--cyan)}
-.quiz-options button.correct{border-color:#60e3ac;color:#60e3ac}
-.quiz-options button.wrong{border-color:#ff7777;color:#ff9999}
-.quiz-feedback{min-height:40px;color:var(--muted);font-size:12px;margin-top:15px}
-.quiz-next{
- background:var(--cyan);color:#031018;border:0;padding:13px 19px;
- font:10px "DM Mono",monospace;letter-spacing:1px;
+.quiz-options button:hover{
+  border-color:var(--cyan);
+  background:rgba(86,234,255,.08);
 }
-.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+.quiz-options button.correct{border-color:#4de0a4;background:rgba(77,224,164,.1)}
+.quiz-options button.wrong{border-color:#ff7777;background:rgba(255,100,100,.1)}
+#quiz-feedback{margin-top:17px;color:var(--cyan);font-size:13px;line-height:1.6}
+#quiz-next{margin-top:20px;display:none}
 
-/* FOOTER */
-footer{
- padding:50px 8%;border-top:1px solid var(--line);
- display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+.resource-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
 }
-.footer-brand{font-size:17px;font-weight:900;letter-spacing:3px}
-.footer-brand span{color:var(--cyan)}
-footer p{font:9px "DM Mono",monospace;color:#768198;line-height:2;letter-spacing:1px}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap}
-.footer-links a{font:10px "DM Mono",monospace;color:#8994a8}
-.footer-links a:hover{color:var(--cyan)}
+.resource{
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:8px;
+  background:rgba(12,22,40,.7);
+  transition:.3s;
+}
+.resource:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.resource strong{display:block;font-size:13px;margin-bottom:7px}
+.resource span{font-size:11px;color:var(--muted)}
+.resource b{color:var(--cyan);float:right}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:35px 8%;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+footer strong{color:var(--cyan);letter-spacing:2px}
 
 .reveal{
- opacity:0;transform:translateY(28px);
- transition:opacity .8s ease,transform .8s ease;
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
 }
 .reveal.visible{opacity:1;transform:translateY(0)}
-#topButton{
- position:fixed;right:22px;bottom:22px;z-index:40;
- background:rgba(8,15,29,.9);color:var(--cyan);
- border:1px solid var(--line);padding:12px 15px;
- opacity:0;pointer-events:none;transition:.3s;
-}
-#topButton.show{opacity:1;pointer-events:auto}
 
-@media(max-width:900px){
- .navlinks{gap:14px}
- .blackhole-scene{right:-22%;opacity:.8;width:78vw}
- .hero:after{background:linear-gradient(90deg,#03040a 0%,rgba(3,4,10,.7) 50%,transparent)}
- .intro-layout{gap:25px}
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    background:#07101f;
+    padding:25px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .cosmos-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:700px){
- nav{height:65px;padding:0 5%}
- .menu-button{display:block}
- .navlinks{
-  display:none;position:absolute;top:65px;left:0;width:100%;
-  padding:22px 6%;background:#070b16;
-  border-bottom:1px solid var(--line);
-  flex-direction:column;align-items:flex-start;
- }
- .navlinks.open{display:flex}
- .hero{padding:130px 7% 90px;min-height:850px;align-items:flex-start}
- .hero-content{margin-top:20px}
- .hero h1{font-size:clamp(76px,18vw,120px)}
- .blackhole-scene{
-  width:115vw;right:-27%;top:67%;
-  transform:translateY(-50%);opacity:.75;
- }
- .hero:after{background:linear-gradient(180deg,#03040a 0%,rgba(3,4,10,.55) 48%,transparent 100%)}
- .hero-meta{gap:18px;flex-wrap:wrap;margin-top:35px}
- .hero-number{bottom:20px}
- .scroll-cue{bottom:20px}
- section{padding:80px 7%}
- .section-index{top:85px}
- .intro-layout,.lab-layout{grid-template-columns:1fr}
- .anatomy-grid,.type-grid,.discovery-grid{grid-template-columns:1fr}
- .result-box{min-height:250px}
- footer{padding:40px 7%}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  scroll-behavior:auto!important;
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  transition-duration:.01ms!important;
- }
+@media(max-width:600px){
+  nav{padding:16px 5%}
+  .brand{font-size:15px}
+  .hero{padding:120px 7% 65px}
+  .hero h1{letter-spacing:-2px}
+  .section{padding:75px 7%}
+  .cosmos-grid,.formula-grid,.resource-list{grid-template-columns:1fr}
+  .cosmic-banner{padding:27px}
+  .lab{padding:23px}
+  .hero-note{gap:20px}
 }
 </style>
 </head>
 
 <body>
-<canvas id="stars"></canvas>
+<canvas id="universe"></canvas>
 <div class="ambient"></div>
-<div class="noise"></div>
 
 <nav>
- <a href="index.html" class="brand">SPACECORE<span> X</span></a>
- <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
- <div class="navlinks" id="navlinks">
-  <a href="#overview">OVERVIEW</a>
-  <a href="#anatomy">ANATOMY</a>
-  <a href="#types">TYPES</a>
-  <a href="#cosmic">COSMOS</a>
-  <a href="#research">RESEARCH</a>
-  <a href="index.html" class="nav-return">← MAIN HUB</a>
- </div>
+  <a href="index.html" class="brand">SPACECORE <span>X</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">HOME</a>
+    <a href="explorer.html">EXPLORER</a>
+    <a href="astrophysics.html">ASTROPHYSICS</a>
+    <a href="mathematics.html">MATHEMATICS</a>
+    <a href="blackholes.html">BLACK HOLES</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="team.html">TEAM</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 </nav>
 
-<header class="hero" id="top">
- <div class="blackhole-scene">
-  <canvas id="blackholeCanvas"></canvas>
-  <div class="scene-label">GRAVITATIONAL FIELD / 01</div>
-  <div class="scene-caption">CONCEPTUAL SCIENTIFIC VISUALIZATION</div>
- </div>
-
- <div class="hero-content">
-  <div class="kicker">SPACECORE X · DEEP SPACE DIVISION</div>
-  <h1>
-   BEYOND
-   <span>THE</span>
-   <span class="accent">DARK.</span>
-  </h1>
-  <p class="hero-description">
-   An exploration of extreme gravity, distorted spacetime and
-   the mysterious objects that challenge our understanding
-   of the universe.
-  </p>
-  <div class="hero-buttons">
-   <a href="#overview" class="action primary">ENTER THE RESEARCH ↗</a>
-   <a href="#calculator" class="action">EXPLORE THE PHYSICS</a>
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / COSMIC SCIENCE DIVISION</div>
+    <h1>THE STORY OF <span>THE UNIVERSE.</span></h1>
+    <p>
+      Explore cosmology — the scientific study of the origin, evolution,
+      large-scale structure and possible future of the universe.
+      From the early hot universe to galaxies, cosmic expansion and
+      the mysteries of dark matter and dark energy.
+    </p>
+    <div class="hero-actions">
+      <a href="#cosmos" class="btn btn-primary">EXPLORE COSMOLOGY ↗</a>
+      <a href="#timeline" class="btn btn-outline">COSMIC TIMELINE</a>
+    </div>
+    <div class="hero-note">
+      <div><strong>13.8 B</strong><small>APPROX. AGE OF UNIVERSE</small></div>
+      <div><strong>ΛCDM</strong><small>STANDARD COSMOLOGICAL MODEL</small></div>
+      <div><strong>∞</strong><small>QUESTIONS TO EXPLORE</small></div>
+    </div>
   </div>
-  <div class="hero-meta">
-   <div class="meta-item">
-    <small>RESEARCH FIELD</small>
-    <strong>ASTROPHYSICS</strong>
-   </div>
-   <div class="meta-item">
-    <small>CORE EQUATION</small>
-    <strong>rₛ = 2GM / c²</strong>
-   </div>
-   <div class="meta-item">
-    <small>CLASSIFICATION</small>
-    <strong>EXTREME GRAVITY</strong>
-   </div>
-  </div>
- </div>
- <div class="scroll-cue">SCROLL TO EXPLORE</div>
- <div class="hero-number">SCX / BH-001</div>
 </header>
 
-<div class="divider"></div>
-
-<section id="overview">
- <div class="section-index">01 / OVERVIEW</div>
- <div class="section-heading reveal">
-  <div class="section-top">THE UNKNOWN</div>
-  <h2 class="section-title">WHERE <span>LIGHT</span><br>MEETS GRAVITY.</h2>
-  <p class="section-intro">
-   A black hole is a region of spacetime with gravity so intense
-   that, within its event horizon, escape to the distant universe
-   is impossible. It is not a cosmic vacuum cleaner. It is an
-   extraordinary prediction of gravitational physics.
-  </p>
- </div>
-
- <div class="intro-layout reveal">
-  <div class="intro-copy">
-   <p>
-    In Einstein's theory of general relativity, gravity is described
-    through the curvature of spacetime. Concentrate enough mass
-    into a sufficiently compact region and an event horizon can form.
-   </p>
-   <p>
-    The event horizon is not a solid surface. It is a boundary in
-    spacetime. Once something passes inward through it, it cannot
-    send a signal back to distant observers.
-   </p>
-   <p>
-    Astronomers investigate black holes by studying their surroundings:
-    the motion of nearby stars, hot accreting matter, gravitational
-    lensing and gravitational waves.
-   </p>
-   <div class="quote">
-    "Black holes are laboratories for testing gravity under
-    some of the most extreme conditions known in physics."
-   </div>
-  </div>
-
-  <div class="fact-panel">
-   <div class="fact-label">THE SCHWARZSCHILD RADIUS</div>
-   <div class="fact-number">2GM / c²</div>
-   <p>
-    A mathematical expression for the event-horizon radius of an
-    idealised, non-rotating and uncharged black hole.
-   </p>
-   <div class="formula">G = gravitational constant<br>M = mass<br>c = speed of light</div>
-  </div>
- </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="anatomy">
- <div class="section-index">02 / STRUCTURE</div>
- <div class="section-heading reveal">
-  <div class="section-top">INSIDE THE PHENOMENON</div>
-  <h2 class="section-title">ANATOMY OF<br><span>A BLACK HOLE.</span></h2>
-  <p class="section-intro">
-   The dark region is only part of the story. Its surroundings
-   reveal the powerful physical processes taking place nearby.
-  </p>
- </div>
-
- <div class="anatomy-grid">
-  <article class="anatomy-card reveal">
-   <div class="index">01 / BOUNDARY</div>
-   <div class="symbol">◉</div>
-   <h3>Event Horizon</h3>
-   <p>
-    The boundary beyond which signals cannot escape to distant
-    observers. It is not a physical shell or solid surface.
-   </p>
-  </article>
-
-  <article class="anatomy-card reveal">
-   <div class="index">02 / ENERGY</div>
-   <div class="symbol">◎</div>
-   <h3>Accretion Disk</h3>
-   <p>
-    A rotating structure of gas and dust. Friction and other
-    physical processes heat the material, causing it to emit radiation.
-   </p>
-  </article>
-
-  <article class="anatomy-card reveal">
-   <div class="index">03 / LIGHT</div>
-   <div class="symbol">◌</div>
-   <h3>Photon Region</h3>
-   <p>
-    In the idealised Schwarzschild geometry, photons can travel
-    on unstable circular orbits at a particular radius outside
-    the event horizon.
-   </p>
-  </article>
-
-  <article class="anatomy-card reveal">
-   <div class="index">04 / RELATIVITY</div>
-   <div class="symbol">∞</div>
-   <h3>Spacetime Curvature</h3>
-   <p>
-    Mass and energy influence spacetime geometry. The resulting
-    curvature changes how objects and light travel nearby.
-   </p>
-  </article>
- </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="types">
- <div class="section-index">03 / CLASSIFICATION</div>
- <div class="section-heading reveal">
-  <div class="section-top">COSMIC CATEGORIES</div>
-  <h2 class="section-title">NOT ALL <span>BLACK HOLES</span><br>ARE THE SAME.</h2>
-  <p class="section-intro">
-   Black holes are commonly grouped by their masses. Their
-   formation histories and environments can be very different.
-  </p>
- </div>
-
- <div class="type-grid">
-  <article class="type-card reveal">
-   <div class="tag">CLASS 01 / STELLAR</div>
-   <h3>Stellar Mass</h3>
-   <p>
-    Can form from the gravitational collapse of the cores of
-    sufficiently massive stars. They are studied through
-    X-ray binaries, stellar motion and gravitational waves.
-   </p>
-  </article>
-
-  <article class="type-card reveal">
-   <div class="tag">CLASS 02 / INTERMEDIATE</div>
-   <h3>Intermediate Mass</h3>
-   <p>
-    An important mass range between stellar-mass and
-    supermassive black holes. Their formation pathways
-    and population remain active research topics.
-   </p>
-  </article>
-
-  <article class="type-card reveal">
-   <div class="tag">CLASS 03 / SUPERMASSIVE</div>
-   <h3>Supermassive</h3>
-   <p>
-    Contain millions or billions of solar masses and are
-    found in the central regions of many galaxies.
-   </p>
-  </article>
- </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="cosmic">
- <div class="section-index">04 / COSMIC CONNECTION</div>
- <div class="section-heading reveal">
-  <div class="section-top">THE UNIVERSE AROUND THEM</div>
-  <h2 class="section-title">A BLACK HOLE<br>IS <span>NEVER</span><br>JUST A DOT.</h2>
-  <p class="section-intro">
-   Its environment can reveal information about gravity,
-   matter, energy and the evolution of galaxies.
-  </p>
- </div>
-
- <div class="timeline">
-  <article class="timeline-item reveal">
-   <div class="time">OBSERVATION 01</div>
-   <h3>Stellar Orbits</h3>
-   <p>
-    Stars orbiting an unseen compact object can reveal its
-    gravitational influence. Measuring their motion helps
-    astronomers estimate the object's mass.
-   </p>
-  </article>
-  <article class="timeline-item reveal">
-   <div class="time">OBSERVATION 02</div>
-   <h3>Accretion Radiation</h3>
-   <p>
-    Gas heated in an accretion disk can radiate energy.
-    Observations at different wavelengths help scientists
-    understand the material and environment.
-   </p>
-  </article>
-  <article class="timeline-item reveal">
-   <div class="time">OBSERVATION 03</div>
-   <h3>Gravitational Lensing</h3>
-   <p>
-    Curved spacetime changes the path of light. This can
-    distort and magnify the appearance of background objects.
-   </p>
-  </article>
-  <article class="timeline-item reveal">
-   <div class="time">OBSERVATION 04</div>
-   <h3>Gravitational Waves</h3>
-   <p>
-    Accelerating massive objects can produce gravitational
-    waves. Detectors have observed signals from compact-object
-    mergers, including black-hole mergers.
-   </p>
-  </article>
- </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="calculator">
- <div class="section-index">05 / MATHEMATICAL LAB</div>
- <div class="section-heading reveal">
-  <div class="section-top">INTERACTIVE PHYSICS</div>
-  <h2 class="section-title">CALCULATE THE<br><span>EVENT HORIZON.</span></h2>
-  <p class="section-intro">
-   Explore how mass determines the Schwarzschild radius
-   in a simplified black-hole model.
-  </p>
- </div>
-
- <div class="lab reveal">
-  <div class="lab-layout">
-   <div>
-    <div class="lab-label">INPUT / MASS PARAMETER</div>
-    <div class="field">
-     <label for="massInput">Black hole mass (solar masses)</label>
-     <input id="massInput" type="number" value="10" min="0.000001"
-      max="1000000000000" step="any">
-    </div>
-
-    <div class="quick-values">
-     <button type="button" data-mass="1">1 SOLAR MASS</button>
-     <button type="button" data-mass="10">10 SOLAR MASSES</button>
-     <button type="button" data-mass="100">100 SOLAR MASSES</button>
-     <button type="button" data-mass="1000000">1 MILLION</button>
-    </div>
-
-    <div class="formula">rₛ = 2GM / c²</div>
-    <p class="warning">
-     Model assumptions: non-rotating, uncharged black hole.
-     The solar-mass conversion uses an approximate
-     Schwarzschild radius of 2.953 kilometres per solar mass.
+<section class="section" id="cosmos">
+  <div class="section-head reveal">
+    <div class="section-tag">01 / THE FOUNDATIONS</div>
+    <h2>Understanding the Cosmos</h2>
+    <p class="section-intro">
+      Cosmology connects physics, mathematics, astronomy and observation
+      to investigate the universe as a whole.
     </p>
-   </div>
-
-   <div class="result-box">
-    <div class="result-heading">CALCULATED SCHWARZSCHILD RADIUS</div>
-    <div class="result-number" id="radiusOutput">29.53 km</div>
-    <div class="result-sub" id="radiusMetres">
-     Approximately 29,530 metres.
-    </div>
-    <div class="result-detail" id="massOutput">
-     INPUT MASS: 10 SOLAR MASSES
-    </div>
-   </div>
   </div>
- </div>
+
+  <div class="cosmos-grid">
+    <article class="cosmos-card reveal">
+      <span class="card-index">01</span>
+      <div class="card-icon">🌌</div>
+      <h3>Origin of the Universe</h3>
+      <p>
+        The Big Bang model describes the evolution of the universe
+        from an extremely hot and dense early state. It is a model
+        of cosmic expansion, not an explosion into empty space.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <span class="card-index">02</span>
+      <div class="card-icon">🌀</div>
+      <h3>Cosmic Expansion</h3>
+      <p>
+        On sufficiently large scales, distant galaxies generally
+        recede from one another as space expands. The expansion
+        is described using cosmological models.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <span class="card-index">03</span>
+      <div class="card-icon">🌑</div>
+      <h3>Dark Matter</h3>
+      <p>
+        Dark matter is inferred from gravitational effects on galaxies,
+        galaxy clusters and the large-scale structure of the universe.
+        Its underlying nature remains unknown.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <span class="card-index">04</span>
+      <div class="card-icon">✨</div>
+      <h3>Dark Energy</h3>
+      <p>
+        Dark energy is the name given to whatever is driving the
+        observed accelerated expansion of the universe in the
+        standard cosmological model.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <span class="card-index">05</span>
+      <div class="card-icon">📡</div>
+      <h3>Cosmic Background</h3>
+      <p>
+        The cosmic microwave background is ancient radiation released
+        when the early universe became transparent, offering a snapshot
+        of the universe at an early stage.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <span class="card-index">06</span>
+      <div class="card-icon">🔭</div>
+      <h3>Large-Scale Structure</h3>
+      <p>
+        Galaxies form groups, clusters and enormous filaments separated
+        by vast cosmic voids, creating the universe's cosmic web.
+      </p>
+    </article>
+  </div>
 </section>
 
-<div class="divider"></div>
+<section class="section" id="timeline">
+  <div class="section-head reveal">
+    <div class="section-tag">02 / COSMIC HISTORY</div>
+    <h2>A Timeline of the Universe</h2>
+    <p class="section-intro">
+      A simplified journey through major stages in the universe's
+      history. The earliest stages remain areas of active research.
+    </p>
+  </div>
 
-<section id="research">
- <div class="section-index">06 / DETECTION</div>
- <div class="section-heading reveal">
-  <div class="section-top">HOW SCIENCE SEES THE INVISIBLE</div>
-  <h2 class="section-title">THE EVIDENCE<br>BEHIND THE <span>UNKNOWN.</span></h2>
-  <p class="section-intro">
-   Scientists combine observations, mathematics and instruments
-   to investigate black holes.
-  </p>
- </div>
-
- <div class="discovery-grid">
-  <article class="discovery reveal">
-   <div class="n">METHOD / 001</div>
-   <h3>Radio Astronomy</h3>
-   <p>
-    Radio observations can reveal structures around black holes.
-    The Event Horizon Telescope collaboration produced
-    horizon-scale images of M87* and Sagittarius A*.
-   </p>
-  </article>
-  <article class="discovery reveal">
-   <div class="n">METHOD / 002</div>
-   <h3>X-Ray Astronomy</h3>
-   <p>
-    High-energy radiation from hot material near compact objects
-    provides clues about accretion and extreme environments.
-   </p>
-  </article>
-  <article class="discovery reveal">
-   <div class="n">METHOD / 003</div>
-   <h3>Orbital Measurements</h3>
-   <p>
-    Observing the movement of stars and gas helps estimate
-    the mass of an unseen central object.
-   </p>
-  </article>
-  <article class="discovery reveal">
-   <div class="n">METHOD / 004</div>
-   <h3>Wave Detection</h3>
-   <p>
-    Gravitational-wave observatories measure tiny changes
-    associated with passing waves in spacetime.
-   </p>
-  </article>
- </div>
+  <div class="timeline">
+    <div class="era reveal">
+      <small>EARLIEST MOMENTS / MODEL-DEPENDENT</small>
+      <h3>Early Universe</h3>
+      <p>
+        Our current physical theories describe an early universe that
+        was extremely hot and dense. A complete theory of the earliest
+        moments may require quantum gravity.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>VERY EARLY COSMIC HISTORY</small>
+      <h3>Cosmic Inflation — Hypothesised</h3>
+      <p>
+        Inflation proposes a brief period of extremely rapid expansion.
+        It helps explain several observed features of the universe,
+        although the physical mechanism is still being investigated.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>FIRST FEW MINUTES</small>
+      <h3>Primordial Nucleosynthesis</h3>
+      <p>
+        Light atomic nuclei, including much of the universe's helium,
+        formed as the universe cooled during its early evolution.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>ABOUT 380,000 YEARS</small>
+      <h3>Cosmic Microwave Background</h3>
+      <p>
+        Electrons and nuclei combined to form neutral atoms.
+        Radiation could then travel freely through space, leaving
+        the cosmic microwave background we observe today.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>HUNDREDS OF MILLIONS OF YEARS</small>
+      <h3>First Stars and Galaxies</h3>
+      <p>
+        Gravity gathered matter into the first generations of stars
+        and galaxies, beginning the long process of cosmic structure
+        formation.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>BILLIONS OF YEARS</small>
+      <h3>Galaxy Evolution</h3>
+      <p>
+        Galaxies merged, formed stars and developed the structures
+        astronomers study across the observable universe.
+      </p>
+    </div>
+    <div class="era reveal">
+      <small>APPROXIMATELY 13.8 BILLION YEARS AFTER THE BIG BANG</small>
+      <h3>The Observable Universe Today</h3>
+      <p>
+        Modern telescopes observe galaxies, stars, planets and cosmic
+        background radiation to understand the universe's evolution.
+      </p>
+    </div>
+  </div>
 </section>
 
-<div class="divider"></div>
-
-<section id="challenge">
- <div class="section-index">07 / KNOWLEDGE TEST</div>
- <div class="section-heading reveal">
-  <div class="section-top">TEST YOUR UNDERSTANDING</div>
-  <h2 class="section-title">THE <span>RESEARCH</span><br>CHALLENGE.</h2>
-  <p class="section-intro">
-   Three questions. Three concepts. Test what you have learned.
-  </p>
- </div>
-
- <div class="quiz reveal">
-  <div class="quiz-progress" id="quizProgress">QUESTION 01 / 03</div>
-  <h3 id="quizQuestion">What is the event horizon?</h3>
-  <div class="quiz-options" id="quizOptions"></div>
-  <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-  <button class="quiz-next" id="quizNext" disabled>NEXT QUESTION →</button>
- </div>
+<section class="section">
+  <div class="cosmic-banner reveal">
+    <div class="section-tag">03 / THE BIG BANG MODEL</div>
+    <h2>The Universe Is Not Expanding Into Space. Space Itself Is Expanding.</h2>
+    <p>
+      The Big Bang model explains how the observable universe evolved
+      from a hot, dense early state. It is supported by several
+      independent observations, including cosmic expansion, the
+      abundance of light elements and the cosmic microwave background.
+    </p>
+  </div>
 </section>
 
-<div class="divider"></div>
+<section class="section" id="dark">
+  <div class="section-head reveal">
+    <div class="section-tag">04 / THE INVISIBLE UNIVERSE</div>
+    <h2>Dark Matter & Dark Energy</h2>
+    <p class="section-intro">
+      Much of the universe is described by components that cannot
+      be understood through ordinary visible matter alone.
+    </p>
+  </div>
 
-<section id="resources">
- <div class="section-heading reveal">
-  <div class="section-top">GO BEYOND THIS LAB</div>
-  <h2 class="section-title">CONTINUE THE<br><span>EXPLORATION.</span></h2>
-  <p class="section-intro">
-   Explore scientific explanations and research from space
-   agencies and astronomy collaborations.
-  </p>
- </div>
+  <div class="cosmos-grid">
+    <article class="cosmos-card reveal">
+      <div class="card-icon">🌑</div>
+      <h3>Dark Matter</h3>
+      <p>
+        Its gravitational influence helps explain galaxy rotation,
+        gravitational lensing and the formation of cosmic structures.
+        It does not emit or absorb light in the ordinary way.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <div class="card-icon">⚡</div>
+      <h3>Dark Energy</h3>
+      <p>
+        Observations indicate that cosmic expansion is accelerating.
+        Dark energy is a name for the unknown cause or component
+        responsible for this behaviour in cosmological models.
+      </p>
+    </article>
+    <article class="cosmos-card reveal">
+      <div class="card-icon">🔬</div>
+      <h3>Open Questions</h3>
+      <p>
+        Scientists continue to investigate the nature of dark matter,
+        the properties of dark energy and whether our standard
+        cosmological model needs refinement.
+      </p>
+    </article>
+  </div>
+</section>
 
- <div class="discovery-grid reveal">
-  <article class="discovery">
-   <div class="n">NASA / SCIENCE</div>
-   <h3>Black Holes</h3>
-   <p>Explore NASA's black-hole science and educational resources.</p>
-   <br><a class="action" target="_blank" rel="noopener" href="https://science.nasa.gov/universe/black-holes/">OPEN NASA ↗</a>
-  </article>
-  <article class="discovery">
-   <div class="n">EVENT HORIZON TELESCOPE</div>
-   <h3>Imaging the Invisible</h3>
-   <p>Discover the international collaboration behind black-hole images.</p>
-   <br><a class="action" target="_blank" rel="noopener" href="https://eventhorizontelescope.org/">EXPLORE EHT ↗</a>
-  </article>
-  <article class="discovery">
-   <div class="n">LIGO / CALTECH / MIT</div>
-   <h3>Gravitational Waves</h3>
-   <p>Learn how gravitational-wave observatories study the universe.</p>
-   <br><a class="action" target="_blank" rel="noopener" href="https://www.ligo.caltech.edu/">EXPLORE LIGO ↗</a>
-  </article>
-  <article class="discovery">
-   <div class="n">ESA / SCIENCE</div>
-   <h3>Space Science</h3>
-   <p>Explore astronomy, missions and scientific discoveries.</p>
-   <br><a class="action" target="_blank" rel="noopener" href="https://www.esa.int/Science_Exploration/Space_Science">EXPLORE ESA ↗</a>
-  </article>
- </div>
+<section class="section" id="mathematics">
+  <div class="section-head reveal">
+    <div class="section-tag">05 / MATHEMATICS OF THE COSMOS</div>
+    <h2>Equations Behind the Universe</h2>
+    <p class="section-intro">
+      Mathematical models turn astronomical observations into
+      measurable descriptions of cosmic behaviour.
+    </p>
+  </div>
+
+  <div class="formula-grid">
+    <article class="formula reveal">
+      <h3>Hubble–Lemaître Law</h3>
+      <div class="equation">v = H₀ × d</div>
+      <p>
+        At relatively small cosmological distances, recession velocity
+        is approximately proportional to distance. H₀ represents
+        the present-day Hubble parameter.
+      </p>
+    </article>
+    <article class="formula reveal">
+      <h3>Redshift</h3>
+      <div class="equation">z = (λobs − λrest) / λrest</div>
+      <p>
+        Redshift measures the fractional change in observed wavelength
+        compared with the emitted or rest wavelength.
+      </p>
+    </article>
+    <article class="formula reveal">
+      <h3>Scale Factor</h3>
+      <div class="equation">1 + z = 1 / a</div>
+      <p>
+        With the conventional normalisation a = 1 today, the scale
+        factor describes how cosmological distances change with time.
+      </p>
+    </article>
+    <article class="formula reveal">
+      <h3>Critical Density</h3>
+      <div class="equation">ρc = 3H² / 8πG</div>
+      <p>
+        Critical density is the density associated with a spatially
+        flat universe in the standard Friedmann cosmological model.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="lab">
+  <div class="section-head reveal">
+    <div class="section-tag">06 / INTERACTIVE COSMOLOGY LAB</div>
+    <h2>Redshift Calculator</h2>
+    <p class="section-intro">
+      Calculate the cosmological redshift from the emitted and
+      observed wavelengths of light.
+    </p>
+  </div>
+
+  <div class="lab reveal">
+    <label for="rest">Rest wavelength (nm)</label>
+    <input type="number" id="rest" value="500" min="0.001" step="any">
+
+    <label for="observed">Observed wavelength (nm)</label>
+    <input type="number" id="observed" value="750" min="0.001" step="any">
+
+    <div class="result">
+      <small>CALCULATED REDSHIFT (z)</small>
+      <strong id="redshiftResult">0.5000</strong>
+      <small id="redshiftMeaning">The observed wavelength is longer than the rest wavelength.</small>
+    </div>
+    <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-top:16px">
+      This calculator computes wavelength redshift. It does not directly
+      calculate a galaxy's distance or recession velocity without
+      additional cosmological assumptions.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="section-head reveal">
+    <div class="section-tag">07 / KNOWLEDGE CHECK</div>
+    <h2>Cosmology Challenge</h2>
+    <p class="section-intro">
+      Test your understanding of the universe.
+    </p>
+  </div>
+
+  <div class="quiz reveal">
+    <div id="quiz-progress" class="section-tag">QUESTION 01 / 05</div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div id="quiz-feedback" aria-live="polite"></div>
+    <button class="btn btn-primary" id="quiz-next">NEXT QUESTION →</button>
+  </div>
+</section>
+
+<section class="section" id="resources">
+  <div class="section-head reveal">
+    <div class="section-tag">08 / FURTHER EXPLORATION</div>
+    <h2>Cosmic Research Network</h2>
+    <p class="section-intro">
+      Explore educational and scientific resources from major
+      astronomy and space research organisations.
+    </p>
+  </div>
+
+  <div class="resource-list">
+    <a class="resource reveal" href="https://science.nasa.gov/universe/" target="_blank" rel="noopener">
+      <strong>NASA — Universe <b>↗</b></strong>
+      <span>Cosmology, galaxies and the evolution of the universe.</span>
+    </a>
+    <a class="resource reveal" href="https://www.esa.int/Science_Exploration/Space_Science" target="_blank" rel="noopener">
+      <strong>ESA — Space Science <b>↗</b></strong>
+      <span>European space science missions and discoveries.</span>
+    </a>
+    <a class="resource reveal" href="https://map.gsfc.nasa.gov/" target="_blank" rel="noopener">
+      <strong>NASA WMAP <b>↗</b></strong>
+      <span>Cosmic microwave background and cosmological observations.</span>
+    </a>
+    <a class="resource reveal" href="https://www.jwst.nasa.gov/" target="_blank" rel="noopener">
+      <strong>James Webb Space Telescope <b>↗</b></strong>
+      <span>Observations of early galaxies and distant cosmic objects.</span>
+    </a>
+  </div>
 </section>
 
 <footer>
- <div>
-  <div class="footer-brand">SPACECORE<span> X</span></div>
-  <p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE</p>
-  <p>OCTANE DEMONS · U23MA102</p>
- </div>
- <div class="footer-links">
-  <a href="index.html">MAIN HUB</a>
-  <a href="astrophysics.html">ASTROPHYSICS</a>
-  <a href="mathematics.html">MATHEMATICS</a>
-  <a href="cosmology.html">COSMOLOGY</a>
- </div>
+  <strong>SPACECORE X</strong><br>
+  MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE<br>
+  <span>Cosmology Division · OCTANE DEMONS · 2026</span><br>
+  <span>Educational project. Scientific models and estimates are subject to ongoing research.</span>
 </footer>
 
-<button id="topButton" aria-label="Back to top">↑ TOP</button>
-
 <script>
-/* ================================================
-   SPACECORE X — BLACK HOLE VISUAL EXPERIENCE
-   Original canvas-based conceptual visualisation.
-================================================ */
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-/* STARFIELD */
-const starCanvas = document.getElementById("stars");
-const starCtx = starCanvas.getContext("2d");
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+// ANIMATED STARFIELD
+const canvas = document.getElementById("universe");
+const ctx = canvas.getContext("2d");
 let stars = [];
-let starWidth = 0;
-let starHeight = 0;
+let width = 0;
+let height = 0;
 
-function resizeStars(){
- starWidth = starCanvas.width = window.innerWidth * devicePixelRatio;
- starHeight = starCanvas.height = window.innerHeight * devicePixelRatio;
- starCanvas.style.width = window.innerWidth + "px";
- starCanvas.style.height = window.innerHeight + "px";
+function resizeCanvas(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 
- starCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars = Array.from({length:150},()=>({
-  x:Math.random()*window.innerWidth,
-  y:Math.random()*window.innerHeight,
-  size:Math.random()*1.3+.2,
-  alpha:Math.random()*.65+.15,
-  speed:Math.random()*.2+.025,
-  phase:Math.random()*Math.PI*2
- }));
+  stars = Array.from({length:Math.min(230,Math.floor(width/4))},()=>({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    r:Math.random()*1.4+.2,
+    alpha:Math.random()*.7+.2,
+    speed:Math.random()*.18+.025,
+    phase:Math.random()*Math.PI*2
+  }));
 }
 
 function drawStars(time){
- const w=window.innerWidth,h=window.innerHeight;
- starCtx.clearRect(0,0,w,h);
+  ctx.clearRect(0,0,width,height);
 
- for(const s of stars){
-  const flicker=.65+.35*Math.sin(time*.001+s.phase);
-  starCtx.fillStyle=`rgba(190,220,255,${s.alpha*flicker})`;
-  starCtx.beginPath();
-  starCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
-  starCtx.fill();
+  stars.forEach(star=>{
+    const pulse = .5 + .5*Math.sin(time*.001+star.phase);
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(180,220,255,${star.alpha*(.45+pulse*.55)})`;
+    ctx.fill();
 
-  s.y+=s.speed;
-  if(s.y>h){s.y=0;s.x=Math.random()*w}
- }
- requestAnimationFrame(drawStars);
+    star.y += star.speed;
+    if(star.y > height){
+      star.y = 0;
+      star.x = Math.random()*width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
 }
 
-resizeStars();
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
 requestAnimationFrame(drawStars);
-window.addEventListener("resize",resizeStars);
 
-/* BLACK HOLE CANVAS */
-const bhCanvas=document.getElementById("blackholeCanvas");
-const bhCtx=bhCanvas.getContext("2d");
-let bhW=0,bhH=0;
-let particles=[];
-let rotation=0;
-
-function resizeBlackHole(){
- const rect=bhCanvas.getBoundingClientRect();
- const dpr=Math.min(devicePixelRatio||1,2);
- bhW=rect.width;
- bhH=rect.height;
- bhCanvas.width=bhW*dpr;
- bhCanvas.height=bhH*dpr;
- bhCtx.setTransform(dpr,0,0,dpr,0,0);
-
- particles=Array.from({length:1200},()=>({
-  angle:Math.random()*Math.PI*2,
-  radius:.24+Math.random()*.29,
-  speed:(.0004+Math.random()*.0015)*(Math.random()>.5?1:-1),
-  size:.25+Math.random()*1.4,
-  alpha:.15+Math.random()*.75,
-  tint:Math.random()
- }));
-}
-
-function drawBlackHole(){
- const w=bhW,h=bhH;
- if(!w||!h)return;
-
- bhCtx.clearRect(0,0,w,h);
- const cx=w*.5,cy=h*.5;
- const scale=Math.min(w,h);
- const core=scale*.135;
- const diskX=scale*.34;
- const diskY=scale*.125;
-
- rotation+=.0016;
-
- // Atmospheric glow
- const glow=bhCtx.createRadialGradient(cx,cy,core*.6,cx,cy,scale*.46);
- glow.addColorStop(0,"rgba(20,35,95,0)");
- glow.addColorStop(.45,"rgba(61,96,220,.08)");
- glow.addColorStop(.7,"rgba(55,170,255,.09)");
- glow.addColorStop(1,"rgba(0,0,0,0)");
- bhCtx.fillStyle=glow;
- bhCtx.fillRect(0,0,w,h);
-
- // Rear accretion disk
- bhCtx.save();
- bhCtx.translate(cx,cy);
- bhCtx.rotate(-.22);
-
- for(let i=0;i<18;i++){
-  const t=i/18;
-  bhCtx.beginPath();
-  bhCtx.ellipse(0,0,diskX*(.75+t*.4),diskY*(.72+t*.5),0,Math.PI,Math.PI*2);
-  bhCtx.strokeStyle=`rgba(${255},${130+Math.floor(t*90)},${65+Math.floor(t*100)},${.025+t*.018})`;
-  bhCtx.lineWidth=scale*.004;
-  bhCtx.stroke();
- }
- bhCtx.restore();
-
- // Flowing disk particles
- bhCtx.save();
- bhCtx.translate(cx,cy);
- bhCtx.rotate(-.22);
-
- for(const p of particles){
-  p.angle+=p.speed;
-  const r=p.radius*scale;
-  const x=Math.cos(p.angle+rotation)*r;
-  const y=Math.sin(p.angle+rotation)*r*.37;
-
-  if(y>0)continue;
-
-  const col=p.tint>.82?"139,234,255":p.tint>.45?"112,139,255":"255,164,102";
-  bhCtx.beginPath();
-  bhCtx.arc(x,y,p.size,0,Math.PI*2);
-  bhCtx.fillStyle=`rgba(${col},${p.alpha})`;
-  bhCtx.shadowBlur=8;
-  bhCtx.shadowColor=`rgba(${col},.7)`;
-  bhCtx.fill();
- }
- bhCtx.restore();
-
- // Luminous central ring
- bhCtx.save();
- bhCtx.translate(cx,cy);
- bhCtx.rotate(-.22);
-
- for(let i=0;i<3;i++){
-  bhCtx.beginPath();
-  bhCtx.ellipse(0,0,core*1.7+i*scale*.018,core*.55+i*scale*.008,0,0,Math.PI*2);
-  bhCtx.strokeStyle=`rgba(255,${174+i*20},${95+i*35},${.45-i*.1})`;
-  bhCtx.lineWidth=2-i*.4;
-  bhCtx.shadowBlur=20;
-  bhCtx.shadowColor="#ff9b55";
-  bhCtx.stroke();
- }
- bhCtx.restore();
-
- // Black event-horizon silhouette
- const shadow=bhCtx.createRadialGradient(cx,cy,core*.65,cx,cy,core*1.35);
- shadow.addColorStop(0,"#000");
- shadow.addColorStop(.72,"#000");
- shadow.addColorStop(.9,"rgba(0,0,0,.95)");
- shadow.addColorStop(1,"rgba(0,0,0,0)");
- bhCtx.fillStyle=shadow;
- bhCtx.beginPath();
- bhCtx.arc(cx,cy,core*1.35,0,Math.PI*2);
- bhCtx.fill();
-
- // Central dark region
- bhCtx.fillStyle="#000";
- bhCtx.beginPath();
- bhCtx.arc(cx,cy,core*.96,0,Math.PI*2);
- bhCtx.fill();
-
- // Front-side disk arc
- bhCtx.save();
- bhCtx.translate(cx,cy);
- bhCtx.rotate(-.22);
- for(let i=0;i<8;i++){
-  bhCtx.beginPath();
-  bhCtx.ellipse(0,0,diskX*(.85+i*.025),diskY*(.85+i*.025),0,0,Math.PI);
-  bhCtx.strokeStyle=`rgba(255,${160+i*8},${90+i*10},${.25-i*.02})`;
-  bhCtx.lineWidth=scale*.003;
-  bhCtx.shadowBlur=10;
-  bhCtx.shadowColor="#ff9b55";
-  bhCtx.stroke();
- }
- bhCtx.restore();
-
- requestAnimationFrame(drawBlackHole);
-}
-
-resizeBlackHole();
-requestAnimationFrame(drawBlackHole);
-window.addEventListener("resize",resizeBlackHole);
-
-/* NAVIGATION */
-const menuButton=document.getElementById("menuButton");
-const navlinks=document.getElementById("navlinks");
-
-menuButton.addEventListener("click",()=>{
- navlinks.classList.toggle("open");
- menuButton.textContent=navlinks.classList.contains("open")?"✕":"☰";
-});
-
-navlinks.querySelectorAll("a").forEach(a=>{
- a.addEventListener("click",()=>{
-  navlinks.classList.remove("open");
-  menuButton.textContent="☰";
- });
-});
-
-/* REVEAL ANIMATIONS */
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
-  }
- });
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
 },{threshold:.12});
 
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-/* SCHWARZSCHILD CALCULATOR */
-const massInput=document.getElementById("massInput");
-const radiusOutput=document.getElementById("radiusOutput");
-const radiusMetres=document.getElementById("radiusMetres");
-const massOutput=document.getElementById("massOutput");
+// REDSHIFT CALCULATOR
+const restInput = document.getElementById("rest");
+const observedInput = document.getElementById("observed");
+const redshiftResult = document.getElementById("redshiftResult");
+const redshiftMeaning = document.getElementById("redshiftMeaning");
 
-function formatNumber(value){
- return new Intl.NumberFormat("en-IN",{
-  maximumFractionDigits:4
- }).format(value);
+function calculateRedshift(){
+  const rest = Number(restInput.value);
+  const observed = Number(observedInput.value);
+
+  if(!Number.isFinite(rest) || !Number.isFinite(observed) || rest <= 0 || observed <= 0){
+    redshiftResult.textContent = "Invalid input";
+    redshiftMeaning.textContent = "Enter two positive wavelength values.";
+    return;
+  }
+
+  const z = (observed-rest)/rest;
+  redshiftResult.textContent = z.toFixed(5);
+
+  if(z > 0){
+    redshiftMeaning.textContent = "Redshift: the observed wavelength is longer.";
+  }else if(z < 0){
+    redshiftMeaning.textContent = "Blueshift: the observed wavelength is shorter.";
+  }else{
+    redshiftMeaning.textContent = "No wavelength shift.";
+  }
 }
 
-function calculateRadius(){
- const mass=Number(massInput.value);
+restInput.addEventListener("input",calculateRedshift);
+observedInput.addEventListener("input",calculateRedshift);
 
- if(!Number.isFinite(mass)||mass<=0||mass>1e12){
-  radiusOutput.textContent="INVALID INPUT";
-  radiusMetres.textContent="Enter a positive mass up to 1 trillion solar masses.";
-  massOutput.textContent="PLEASE CHECK THE INPUT";
-  return;
- }
-
- const radiusKm=2.95325008*mass;
- const radiusM=radiusKm*1000;
-
- let display;
- if(radiusKm>=1e9){
-  display=radiusKm.toExponential(3)+" km";
- }else{
-  display=formatNumber(radiusKm)+" km";
- }
-
- radiusOutput.textContent=display;
- radiusMetres.textContent="Approximately "+formatNumber(radiusM)+" metres.";
- massOutput.textContent="INPUT MASS: "+formatNumber(mass)+" SOLAR MASSES";
-}
-
-massInput.addEventListener("input",calculateRadius);
-
-document.querySelectorAll("[data-mass]").forEach(button=>{
- button.addEventListener("click",()=>{
-  massInput.value=button.dataset.mass;
-  calculateRadius();
- });
-});
-calculateRadius();
-
-/* QUIZ */
-const questions=[
- {
-  q:"What does the event horizon represent?",
-  options:[
-   "The physical surface of a black hole",
-   "A boundary beyond which signals cannot escape to distant observers",
-   "The outer boundary of the Milky Way",
-   "A region without gravity"
-  ],
-  answer:1,
-  explanation:"Correct. The event horizon is a causal boundary, not a solid surface."
- },
- {
-  q:"Which equation gives the Schwarzschild radius?",
-  options:[
-   "F = ma",
-   "E = mc",
-   "rₛ = 2GM / c²",
-   "v = d / t"
-  ],
-  answer:2,
-  explanation:"Correct. The Schwarzschild radius depends on mass, G and the speed of light."
- },
- {
-  q:"Which observation can reveal black-hole mergers through spacetime ripples?",
-  options:[
-   "Gravitational waves",
-   "Visible rainbows",
-   "Ocean waves",
-   "Sound waves"
-  ],
-  answer:0,
-  explanation:"Correct. Gravitational-wave observatories can detect signals from compact-object mergers."
- }
+// COSMOLOGY QUIZ
+const questions = [
+  {
+    q:"What does the Big Bang model describe?",
+    options:[
+      "An explosion into empty space",
+      "The evolution of the universe from a hot, dense early state",
+      "The formation of the Solar System",
+      "The collision of two galaxies"
+    ],
+    answer:1,
+    explanation:"Correct. The Big Bang model describes the expansion and evolution of the universe from an early hot, dense state."
+  },
+  {
+    q:"What is the cosmic microwave background?",
+    options:[
+      "Radiation from the Sun",
+      "Light emitted by black holes",
+      "Ancient radiation from the early universe",
+      "Radio signals from Earth"
+    ],
+    answer:2,
+    explanation:"Correct. The CMB is ancient radiation released when the early universe became transparent."
+  },
+  {
+    q:"What does redshift measure?",
+    options:[
+      "A change in wavelength",
+      "The mass of a star",
+      "The temperature of a planet",
+      "The age of a galaxy directly"
+    ],
+    answer:0,
+    explanation:"Correct. Redshift measures the fractional increase in observed wavelength relative to rest wavelength."
+  },
+  {
+    q:"Which component is associated with accelerated cosmic expansion?",
+    options:[
+      "Ordinary matter",
+      "Dark energy",
+      "Stellar dust",
+      "Neutrons"
+    ],
+    answer:1,
+    explanation:"Correct. Dark energy is the name given to the unknown component or cause associated with accelerated expansion."
+  },
+  {
+    q:"What is the approximate age of the universe in the standard cosmological model?",
+    options:[
+      "4.5 million years",
+      "1 billion years",
+      "13.8 billion years",
+      "100 billion years"
+    ],
+    answer:2,
+    explanation:"Correct. Current standard cosmological estimates place the universe's age at about 13.8 billion years."
+  }
 ];
 
-let qIndex=0,score=0,answered=false;
-const qTitle=document.getElementById("quizQuestion");
-const qOptions=document.getElementById("quizOptions");
-const qFeedback=document.getElementById("quizFeedback");
-const qProgress=document.getElementById("quizProgress");
-const qNext=document.getElementById("quizNext");
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionElement = document.getElementById("quiz-question");
+const optionsElement = document.getElementById("quiz-options");
+const feedbackElement = document.getElementById("quiz-feedback");
+const nextButton = document.getElementById("quiz-next");
+const progressElement = document.getElementById("quiz-progress");
 
 function renderQuestion(){
- const item=questions[qIndex];
- answered=false;
- qProgress.textContent=`QUESTION ${String(qIndex+1).padStart(2,"0")} / ${questions.length}`;
- qTitle.textContent=item.q;
- qOptions.innerHTML="";
- qFeedback.textContent="";
- qNext.disabled=true;
- qNext.textContent=qIndex===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
+  answered = false;
+  const item = questions[questionIndex];
 
- item.options.forEach((option,index)=>{
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.textContent=option;
-  btn.addEventListener("click",()=>answerQuestion(index));
-  qOptions.appendChild(btn);
- });
+  progressElement.textContent =
+    `QUESTION ${String(questionIndex+1).padStart(2,"0")} / ${questions.length}`;
+
+  questionElement.textContent = item.q;
+  optionsElement.innerHTML = "";
+  feedbackElement.textContent = "";
+  nextButton.style.display = "none";
+
+  item.options.forEach((option,index)=>{
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.addEventListener("click",()=>selectAnswer(index,button));
+    optionsElement.appendChild(button);
+  });
 }
 
-function answerQuestion(index){
- if(answered)return;
- answered=true;
+function selectAnswer(index,button){
+  if(answered) return;
+  answered = true;
 
- const item=questions[qIndex];
- const buttons=qOptions.querySelectorAll("button");
+  const item = questions[questionIndex];
+  const buttons = optionsElement.querySelectorAll("button");
 
- buttons.forEach((btn,i)=>{
-  btn.disabled=true;
-  if(i===item.answer)btn.classList.add("correct");
-  if(i===index&&i!==item.answer)btn.classList.add("wrong");
- });
+  buttons.forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i === item.answer) btn.classList.add("correct");
+  });
 
- if(index===item.answer){
-  score++;
-  qFeedback.textContent=item.explanation;
- }else{
-  qFeedback.textContent="Not quite. "+item.explanation;
- }
- qNext.disabled=false;
+  if(index === item.answer){
+    score++;
+    feedbackElement.textContent = "✓ " + item.explanation;
+  }else{
+    button.classList.add("wrong");
+    feedbackElement.textContent = "Not quite. " + item.explanation;
+  }
+
+  nextButton.style.display = "inline-block";
+  nextButton.textContent =
+    questionIndex === questions.length-1 ? "VIEW RESULTS →" : "NEXT QUESTION →";
 }
 
-qNext.addEventListener("click",()=>{
- if(!answered)return;
+nextButton.addEventListener("click",()=>{
+  questionIndex++;
 
- if(qIndex<questions.length-1){
-  qIndex++;
-  renderQuestion();
- }else{
-  qProgress.textContent="MISSION COMPLETE";
-  qTitle.textContent="YOUR RESEARCH SCORE: "+score+" / "+questions.length;
-  qOptions.innerHTML="";
-  qFeedback.textContent="Keep exploring. Every discovery begins with a question.";
-  qNext.textContent="RESTART CHALLENGE ↻";
-  qNext.onclick=()=>{
-   qIndex=0;
-   score=0;
-   qNext.onclick=null;
-   renderQuestion();
-  };
- }
+  if(questionIndex < questions.length){
+    renderQuestion();
+  }else{
+    progressElement.textContent = "MISSION COMPLETE";
+    questionElement.textContent = `You scored ${score} out of ${questions.length}.`;
+    optionsElement.innerHTML = "";
+    feedbackElement.textContent =
+      score === questions.length
+      ? "Outstanding. Your understanding of cosmology is excellent."
+      : "Great effort. Explore the sections again and strengthen your cosmic knowledge.";
+
+    nextButton.textContent = "RESTART QUIZ ↻";
+    nextButton.style.display = "inline-block";
+    nextButton.onclick = ()=>{
+      questionIndex = 0;
+      score = 0;
+      nextButton.onclick = null;
+      renderQuestion();
+    };
+  }
 });
 
 renderQuestion();
-
-/* BACK TO TOP */
-const topButton=document.getElementById("topButton");
-window.addEventListener("scroll",()=>{
- topButton.classList.toggle("show",window.scrollY>600);
-});
-topButton.addEventListener("click",()=>{
- window.scrollTo({top:0,behavior:"smooth"});
-});
 </script>
 </body>
 </html>
