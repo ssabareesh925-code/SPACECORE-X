@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Astrophysics | SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050711;
+  --panel:#0c1223;
+  --panel2:#101a30;
+  --blue:#55b8ff;
+  --cyan:#6ce7ed;
+  --violet:#a78bfa;
+  --text:#edf4ff;
+  --muted:#98a8c2;
+  --line:rgba(130,170,220,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter, sans-serif;line-height:1.7;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+#stars{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-2;pointer-events:none;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 10%,rgba(52,91,180,.16),transparent 42%),
+    radial-gradient(ellipse at 85% 35%,rgba(115,63,190,.12),transparent 42%),
+    linear-gradient(180deg,rgba(5,7,17,.15),#050711 90%);
+}
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 7%;background:rgba(5,7,17,.82);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
+}
+.logo{font:800 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{font-size:12px;color:var(--muted);transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.navlinks .active{color:var(--blue)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:7px 11px;border-radius:8px}
+.hero{
+  min-height:590px;padding:105px 8% 90px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-content{max-width:760px;position:relative;z-index:2}
+.eyebrow{
+  color:var(--cyan);font:600 11px Orbitron;
+  letter-spacing:4px;margin-bottom:22px;
+}
+h1{
+  font:800 clamp(42px,8vw,88px)/1.05 Orbitron;
+  letter-spacing:-3px;margin-bottom:25px;
+}
+h1 span{
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:650px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);padding:12px 19px;border-radius:9px;
+  color:var(--text);font-size:12px;font-weight:700;transition:.25s;
+}
+.btn.primary{background:linear-gradient(110deg,#237acb,#6552c9);border:0}
+.btn:hover{transform:translateY(-3px);border-color:var(--blue)}
+.hero-orbit{
+  position:absolute;width:370px;height:370px;border-radius:50%;
+  right:10%;top:110px;border:1px solid rgba(85,184,255,.28);
+  box-shadow:0 0 80px rgba(85,184,255,.08),inset 0 0 80px rgba(85,184,255,.05);
+}
+.hero-orbit:before,.hero-orbit:after{
+  content:"";position:absolute;border:1px solid rgba(167,139,250,.3);
+  border-radius:50%;inset:40px;transform:rotate(-35deg) scaleX(1.5);
+}
+.hero-orbit:after{inset:95px;transform:rotate(35deg) scaleX(1.4)}
+.hero-core{
+  position:absolute;width:115px;height:115px;border-radius:50%;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 35% 30%,#d9f6ff,#4c8dce 30%,#242a65 70%,#080b19);
+  box-shadow:0 0 70px rgba(85,184,255,.35);
+}
+.section{padding:85px 8%;max-width:1500px;margin:auto}
+.section-head{margin-bottom:35px}
+.kicker{font:600 10px Orbitron;letter-spacing:3px;color:var(--cyan);margin-bottom:12px}
+h2{font:700 clamp(25px,4vw,39px) Orbitron;margin-bottom:12px}
+.section-head p{color:var(--muted);max-width:700px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(16,26,48,.92),rgba(8,13,27,.94));
+  border:1px solid var(--line);border-radius:16px;padding:25px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(85,184,255,.55)}
+.card-icon{font-size:27px;margin-bottom:16px}
+.card h3{font:600 16px Orbitron;margin-bottom:10px}
+.card p{color:var(--muted);font-size:13px}
+.tag{
+  display:inline-block;margin-top:16px;color:var(--cyan);
+  font-size:10px;letter-spacing:1px;font-weight:700;
+}
+.timeline{position:relative;max-width:900px;margin:25px auto 0}
+.timeline:before{
+  content:"";position:absolute;left:15px;top:10px;bottom:10px;
+  width:1px;background:linear-gradient(var(--blue),var(--violet),transparent);
+}
+.stage{position:relative;padding:0 0 28px 52px}
+.stage:before{
+  content:"";position:absolute;left:9px;top:8px;width:13px;height:13px;
+  border-radius:50%;background:var(--blue);box-shadow:0 0 16px var(--blue);
+}
+.stage h3{font:600 15px Orbitron;margin-bottom:7px}
+.stage p{color:var(--muted);font-size:13px}
+.equation{
+  background:#080e1d;border:1px solid rgba(85,184,255,.22);
+  padding:17px;border-radius:10px;margin-top:14px;
+  color:#a9dfff;font-family:Georgia,serif;font-size:19px;
+  text-align:center;overflow-wrap:anywhere;
+}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info-panel{
+  background:linear-gradient(145deg,#0d1730,#090e1d);
+  border:1px solid var(--line);border-radius:17px;padding:27px;
+}
+.info-panel h3{font:600 17px Orbitron;margin-bottom:12px}
+.info-panel p,.info-panel li{font-size:13px;color:var(--muted)}
+.info-panel ul{padding-left:18px;margin-top:12px}
+.info-panel li{margin:7px 0}
+.calculator{
+  max-width:850px;margin:auto;background:linear-gradient(145deg,#101a31,#080d1b);
+  border:1px solid rgba(85,184,255,.25);border-radius:18px;padding:30px;
+}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.field input{
+  width:100%;background:#070c19;color:white;border:1px solid var(--line);
+  border-radius:8px;padding:13px;outline:none;
+}
+.field input:focus{border-color:var(--blue)}
+.calc-button{
+  margin-top:20px;background:linear-gradient(100deg,#237acb,#6552c9);
+  border:0;color:white;padding:13px 20px;border-radius:8px;font-weight:700;
+}
+.result{
+  display:none;margin-top:20px;padding:18px;border-radius:10px;
+  background:rgba(85,184,255,.08);border:1px solid rgba(85,184,255,.25);
+}
+.result strong{color:var(--cyan);font-size:22px;display:block;margin-top:5px}
+.note{font-size:11px;color:var(--muted);margin-top:14px}
+.callout{
+  border-left:3px solid var(--violet);padding:18px 22px;
+  background:rgba(167,139,250,.07);border-radius:0 10px 10px 0;
+  color:var(--muted);font-size:13px;margin-top:22px;
+}
+footer{
+  padding:35px 8%;border-top:1px solid var(--line);
+  text-align:center;color:var(--muted);font-size:11px;
+}
+footer strong{color:var(--text);font-family:Orbitron}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .hero-orbit{right:-160px;opacity:.5}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  nav{padding:14px 5%}
+  .menu{display:block}
+  .navlinks{
+    display:none;position:absolute;top:60px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;padding:20px 7%;
+    background:#080d1b;border-bottom:1px solid var(--line);
+  }
+  .navlinks.open{display:flex}
+  .hero{padding:85px 7%;min-height:530px}
+  .hero-orbit{right:-235px;top:150px}
+  .section{padding:65px 6%}
+  .grid,.split,.calc-grid{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">SPACECORE <span>X</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="navlinks" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="mathematics.html">Mathematics</a>
+    <a href="satellites.html">Satellites</a>
+    <a href="astrophysics.html" class="active">Astrophysics</a>
+    <a href="missions.html">Missions</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / SCIENCE DIVISION 04</div>
+    <h1>UNDERSTAND<br>THE <span>UNIVERSE.</span></h1>
+    <p>
+      Explore the physical laws that shape the cosmos — from the birth of stars
+      and the behaviour of black holes to the expansion of the universe.
+      Discover how mathematics turns cosmic observations into scientific understanding.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#stellar-evolution">Explore astrophysics ↗</a>
+      <a class="btn" href="#calculators">Launch calculators</a>
+    </div>
+  </div>
+  <div class="hero-orbit"><div class="hero-core"></div></div>
+</header>
+
+<main>
+<section class="section reveal" id="stellar-evolution">
+  <div class="section-head">
+    <div class="kicker">01 / STELLAR PHYSICS</div>
+    <h2>The Life Cycle of Stars</h2>
+    <p>Stars evolve over millions to billions of years. Their mass determines many of the stages they experience.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="stage">
+      <h3>01 — Stellar Nebula</h3>
+      <p>A vast cloud of gas and dust. Gravity can cause regions of the cloud to contract, forming denser structures.</p>
+    </div>
+    <div class="stage">
+      <h3>02 — Protostar</h3>
+      <p>As material gathers, the central region becomes hotter and denser. A protostar develops before sustained hydrogen fusion begins.</p>
+    </div>
+    <div class="stage">
+      <h3>03 — Main Sequence</h3>
+      <p>The star spends most of its lifetime fusing hydrogen into helium in its core. The Sun is currently in this stage.</p>
+    </div>
+    <div class="stage">
+      <h3>04 — Giant or Supergiant</h3>
+      <p>After core hydrogen becomes depleted, the star's internal structure changes. Depending on its mass, it may expand into a giant or supergiant.</p>
+    </div>
+    <div class="stage">
+      <h3>05 — Stellar Remnant</h3>
+      <p>Different stars end differently. Some leave white dwarfs; more massive stars can form neutron stars or black holes after a supernova event.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    Stellar evolution is not identical for every star. Initial mass is one of the most important factors controlling a star's later stages.
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">02 / COSMIC OBJECTS</div>
+    <h2>Extreme Objects in Space</h2>
+    <p>Some of the universe's most fascinating objects reveal how matter behaves under extraordinary physical conditions.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">☀️</div>
+      <h3>Stars</h3>
+      <p>Massive spheres of plasma that release energy through nuclear fusion. Their light and spectra help astronomers study temperature, composition and motion.</p>
+      <span class="tag">NUCLEAR FUSION</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">⚪</div>
+      <h3>White Dwarfs</h3>
+      <p>Compact stellar remnants supported against further gravitational collapse by electron degeneracy pressure.</p>
+      <span class="tag">STELLAR REMNANTS</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🌀</div>
+      <h3>Neutron Stars</h3>
+      <p>Extremely dense remnants in which matter is compressed to extraordinary densities. Some are observed as pulsars.</p>
+      <span class="tag">DENSE MATTER</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🌑</div>
+      <h3>Black Holes</h3>
+      <p>Regions of spacetime where gravity is so strong that, inside the event horizon, light cannot escape to distant observers.</p>
+      <span class="tag">STRONG GRAVITY</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">✨</div>
+      <h3>Quasars</h3>
+      <p>Extremely luminous active galactic nuclei powered by matter accreting around supermassive black holes.</p>
+      <span class="tag">ACTIVE GALAXIES</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Nebulae</h3>
+      <p>Interstellar clouds of gas and dust. Some are regions where new stars form, while others are material released by dying stars.</p>
+      <span class="tag">STAR FORMATION</span>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">03 / GRAVITY & RELATIVITY</div>
+    <h2>When Space and Time Become Physics</h2>
+    <p>Gravity governs planetary orbits, stellar systems and the large-scale structure of the cosmos.</p>
+  </div>
+
+  <div class="split">
+    <div class="info-panel">
+      <h3>Newtonian Gravitation</h3>
+      <p>Newton's law describes the attractive gravitational force between two masses. It is an excellent approximation for many everyday and orbital calculations.</p>
+      <div class="equation">F = GMm / r²</div>
+      <ul>
+        <li>G — gravitational constant</li>
+        <li>M and m — interacting masses</li>
+        <li>r — distance between their centres</li>
+      </ul>
+    </div>
+    <div class="info-panel">
+      <h3>Einstein's General Relativity</h3>
+      <p>General relativity describes gravity through the curvature of spacetime caused by mass and energy. It becomes essential in strong-gravity environments and precision cosmology.</p>
+      <div class="equation">G<sub>μν</sub> + Λg<sub>μν</sub> = 8πG T<sub>μν</sub> / c⁴</div>
+      <ul>
+        <li>Explains gravitational lensing</li>
+        <li>Predicts gravitational waves</li>
+        <li>Describes black-hole spacetime</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">04 / BLACK-HOLE PHYSICS</div>
+    <h2>Inside the Mathematics of a Black Hole</h2>
+    <p>A black hole is studied through its mass, spin, surrounding matter and the geometry of spacetime.</p>
+  </div>
+
+  <div class="split">
+    <div class="info-panel">
+      <h3>Event Horizon</h3>
+      <p>The event horizon is the boundary beyond which events cannot send signals to distant observers. For a non-rotating, uncharged black hole, its radius is called the Schwarzschild radius.</p>
+      <div class="equation">r<sub>s</sub> = 2GM / c²</div>
+    </div>
+    <div class="info-panel">
+      <h3>Accretion Disks</h3>
+      <p>Gas and dust can orbit a black hole in a hot accretion disk. Friction and other physical processes heat the material, allowing it to emit radiation that telescopes can observe.</p>
+      <div class="equation">E = mc²</div>
+    </div>
+  </div>
+  <div class="callout">
+    The Schwarzschild formula applies to an idealised, non-rotating and uncharged black hole. Real astrophysical black holes can rotate, making their spacetime geometry more complex.
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">05 / COSMOLOGY</div>
+    <h2>The Universe on the Largest Scale</h2>
+    <p>Cosmology investigates the origin, evolution, composition and large-scale behaviour of the universe.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">🌌</div>
+      <h3>Big Bang Model</h3>
+      <p>The leading scientific model describes the universe evolving from an early hot, dense state. It is supported by observations including cosmic expansion and the cosmic microwave background.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">🔭</div>
+      <h3>Dark Matter</h3>
+      <p>An inferred form of matter that does not emit or absorb light in the usual way. Its gravitational effects are observed in galaxies and large-scale cosmic structures.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">📡</div>
+      <h3>Dark Energy</h3>
+      <p>A name given to the unknown component associated with the observed accelerated expansion of the universe.</p>
+    </article>
+  </div>
+
+  <div class="info-panel" style="margin-top:20px">
+    <h3>Hubble–Lemaître Law</h3>
+    <p>For sufficiently distant galaxies in the simple linear regime, recession velocity is approximately proportional to distance.</p>
+    <div class="equation">v = H₀ × d</div>
+    <p style="margin-top:12px">Here, H₀ is the Hubble constant, d is distance and v is recession velocity in the chosen cosmological approximation.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">06 / MATHEMATICAL ASTROPHYSICS</div>
+    <h2>Equations That Describe the Cosmos</h2>
+    <p>Mathematical models connect physical observations with measurable predictions.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Stefan–Boltzmann Law</h3>
+      <p>Relates the total radiated power of an ideal blackbody to its surface area and temperature.</p>
+      <div class="equation">L = 4πR²σT⁴</div>
+    </article>
+    <article class="card">
+      <h3>Escape Velocity</h3>
+      <p>The ideal minimum speed required to escape a spherical body's gravitational field without further propulsion.</p>
+      <div class="equation">v<sub>e</sub> = √(2GM/r)</div>
+    </article>
+    <article class="card">
+      <h3>Kepler's Third Law</h3>
+      <p>For an ideal two-body orbit, the square of the orbital period is proportional to the cube of the semi-major axis.</p>
+      <div class="equation">T² = 4π²a³ / GM</div>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="calculators">
+  <div class="section-head">
+    <div class="kicker">07 / INTERACTIVE LAB</div>
+    <h2>Schwarzschild Radius Calculator</h2>
+    <p>Explore how the theoretical event-horizon radius changes with the mass of an idealised, non-rotating black hole.</p>
+  </div>
+
+  <div class="calculator">
+    <div class="calc-grid">
+      <div class="field">
+        <label for="mass">Black-hole mass (in solar masses)</label>
+        <input type="number" id="mass" value="1" min="0.000001" step="any">
+      </div>
+      <div class="field">
+        <label for="unit">Display unit</label>
+        <select id="unit" style="width:100%;background:#070c19;color:white;border:1px solid var(--line);border-radius:8px;padding:13px">
+          <option value="km">Kilometres (km)</option>
+          <option value="m">Metres (m)</option>
+          <option value="au">Astronomical units (AU)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-button" id="calculate">Calculate radius ↗</button>
+    <div class="result" id="result" aria-live="polite">
+      Schwarzschild radius
+      <strong id="radiusValue">—</strong>
+      <span id="radiusExtra" class="note"></span>
+    </div>
+    <p class="note">Educational model: assumes a non-rotating, uncharged black hole. Solar mass is approximately 1.98847 × 10³⁰ kg.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">08 / LEARNING CONNECTION</div>
+    <h2>Connect Astrophysics with Engineering Mathematics</h2>
+    <p>SPACECORE X brings the U23MA102 syllabus into real scientific contexts.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="units/unit-1-matrices.html">
+      <div class="card-icon">▦</div>
+      <h3>Unit 01 — Matrices</h3>
+      <p>Coordinate transformations, computational models and scientific data systems.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-2-differential-calculus.html">
+      <div class="card-icon">∂</div>
+      <h3>Unit 02 — Differential Calculus</h3>
+      <p>Rates of change, motion, changing physical quantities and optimisation.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-3-multivariable-calculus.html">
+      <div class="card-icon">∇</div>
+      <h3>Unit 03 — Multivariable Calculus</h3>
+      <p>Fields, gradients and physical quantities that vary throughout space.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-4-integral-calculus.html">
+      <div class="card-icon">∫</div>
+      <h3>Unit 04 — Integral Calculus</h3>
+      <p>Accumulation, total quantities, areas and volumes in mathematical models.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-5-differential-equations.html">
+      <div class="card-icon">dy</div>
+      <h3>Unit 05 — Differential Equations</h3>
+      <p>Modelling systems that evolve with time, including motion and physical processes.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="mathematics.html">
+      <div class="card-icon">∞</div>
+      <h3>Mathematical Universe</h3>
+      <p>Explore equations, mathematical applications and interactive engineering labs.</p>
+      <span class="tag">EXPLORE MATH ↗</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SPACECORE X</strong>
+  <p>BEYOND THE LIMITS OF THE UNIVERSE.</p>
+  <p style="margin-top:10px">A Mathematical Gateway to Space Exploration</p>
+  <p style="margin-top:16px">Designed & Developed by Sabarish P · OCTANE DEMONS</p>
+  <p>U23MA102 — Calculus for Engineers · Nehru Institute of Technology</p>
+</footer>
+
+<script>
+/* Navigation */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* Reveal animation */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* Schwarzschild radius calculator */
+const G = 6.67430e-11;
+const C = 299792458;
+const SOLAR_MASS = 1.98847e30;
+const AU = 149597870700;
+
+document.getElementById("calculate").addEventListener("click", () => {
+  const massInput = document.getElementById("mass");
+  const unit = document.getElementById("unit").value;
+  const massSolar = Number(massInput.value);
+  const result = document.getElementById("result");
+
+  if (!Number.isFinite(massSolar) || massSolar <= 0) {
+    result.style.display = "block";
+    document.getElementById("radiusValue").textContent = "Enter a valid positive mass.";
+    document.getElementById("radiusExtra").textContent = "";
+    return;
+  }
+
+  const massKg = massSolar * SOLAR_MASS;
+  const radiusM = (2 * G * massKg) / (C * C);
+
+  let value;
+  let label;
+
+  if (unit === "km") {
+    value = radiusM / 1000;
+    label = "km";
+  } else if (unit === "au") {
+    value = radiusM / AU;
+    label = "AU";
+  } else {
+    value = radiusM;
+    label = "m";
+  }
+
+  document.getElementById("radiusValue").textContent =
+    `${value.toLocaleString("en-US", { maximumSignificantDigits: 7 })} ${label}`;
+
+  document.getElementById("radiusExtra").textContent =
+    `Calculated from a mass of ${massSolar.toLocaleString("en-US")} solar masses.`;
+
+  result.style.display = "block";
+});
+
+/* Animated starfield */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+let width = 0;
+let height = 0;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const count = Math.min(180, Math.floor(width * height / 8500));
+  stars = Array.from({length: count}, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.4 + .2,
+    a: Math.random() * .65 + .2,
+    speed: Math.random() * .18 + .025
+  }));
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, width, height);
+
+  stars.forEach(star => {
+    star.a += (Math.random() - .5) * .035;
+    star.a = Math.max(.15, Math.min(.9, star.a));
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(190,220,255,${star.a})`;
+    ctx.fill();
+
+    star.y += star.speed;
+    if (star.y > height) {
+      star.y = 0;
+      star.x = Math.random() * width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+drawStars();
+</script>
+</body>
+</html>
