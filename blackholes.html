@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050812">
+<title>BLACK HOLE LAB | SPACECORE X</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#050812;
+  --panel:#0b1222;
+  --panel2:#0e192c;
+  --cyan:#5cecff;
+  --blue:#658cff;
+  --violet:#a58bff;
+  --text:#edf5ff;
+  --muted:#91a3bb;
+  --line:rgba(130,175,255,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 75% 5%,rgba(72,76,180,.15),transparent 35%),
+    radial-gradient(ellipse at 5% 40%,rgba(0,183,220,.08),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--cyan);color:#04101a}
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 6%;
+  background:rgba(5,8,18,.84);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:12px;color:var(--muted);transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.back{
+  border:1px solid var(--line);padding:8px 13px;border-radius:8px;
+  color:var(--cyan)!important;
+}
+.hero{
+  min-height:610px;padding:100px 7% 85px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:520px;height:520px;
+  right:5%;top:45px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,0,0,1) 0 22%,rgba(0,0,0,.95) 25%,rgba(79,100,255,.25) 37%,rgba(27,218,255,.16) 45%,transparent 68%);
+  filter:blur(1px);
+  animation:orbitGlow 7s ease-in-out infinite alternate;
+}
+.hero:after{
+  content:"";position:absolute;width:440px;height:125px;
+  right:7%;top:240px;border:2px solid rgba(89,225,255,.48);
+  border-radius:50%;transform:rotate(-22deg);
+  box-shadow:0 0 25px rgba(67,167,255,.28),inset 0 0 25px rgba(67,167,255,.16);
+  pointer-events:none;
+}
+@keyframes orbitGlow{from{transform:scale(.94)}to{transform:scale(1.07)}}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.eyebrow,.mono{
+  font-family:"DM Mono",monospace;color:var(--cyan);
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(48px,8vw,94px);line-height:.98;
+  letter-spacing:-5px;margin:24px 0;
+}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:570px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 18px;border-radius:9px;font-weight:700;font-size:12px;
+  border:1px solid var(--line);transition:.2s;
+}
+.btn.primary{background:var(--cyan);color:#06121b;border-color:var(--cyan)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(65,211,255,.15)}
+section{padding:80px 7%}
+.section-head{max-width:700px;margin-bottom:32px}
+.section-head .eyebrow{margin-bottom:12px}
+.section-head h2{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-1.5px}
+.section-head p{color:var(--muted);margin-top:14px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:-25px;position:relative;z-index:3;padding:0 7%;
+}
+.stat{
+  background:rgba(12,21,39,.9);border:1px solid var(--line);
+  padding:22px;border-radius:13px;
+}
+.stat strong{display:block;font-size:27px;color:var(--cyan)}
+.stat small{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:linear-gradient(145deg,rgba(16,29,51,.95),rgba(8,14,27,.95));
+  border:1px solid var(--line);border-radius:15px;padding:24px;
+  transition:.25s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(92,236,255,.45)}
+.card .number{font:12px "DM Mono";color:var(--cyan)}
+.card h3{font-size:18px;margin:12px 0 8px}
+.card p{color:var(--muted);font-size:13px}
+.tag{
+  display:inline-block;margin-top:17px;padding:5px 9px;
+  border:1px solid var(--line);border-radius:20px;
+  color:var(--cyan);font:10px "DM Mono";
+}
+.anatomy{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+}
+.blackhole-art{
+  min-height:330px;border:1px solid var(--line);border-radius:18px;
+  background:radial-gradient(circle at center,rgba(0,0,0,1) 0 18%,rgba(0,0,0,.8) 22%,transparent 24%),
+  radial-gradient(ellipse at center,rgba(255,145,65,.5),rgba(76,103,255,.22) 35%,transparent 65%),
+  #080e1c;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.blackhole-art:before,.blackhole-art:after{
+  content:"";position:absolute;width:78%;height:27%;
+  border:2px solid rgba(255,170,92,.6);border-radius:50%;
+  transform:rotate(-20deg);box-shadow:0 0 20px rgba(255,128,57,.3);
+}
+.blackhole-art:after{width:90%;height:38%;border-color:rgba(89,225,255,.35);transform:rotate(20deg)}
+.hole{
+  width:120px;height:120px;border-radius:50%;background:#000;
+  box-shadow:0 0 35px 15px rgba(0,0,0,.9);z-index:2;
+}
+.art-label{position:absolute;bottom:17px;left:18px;color:var(--muted);font:10px "DM Mono";letter-spacing:1px}
+.anatomy-list{display:grid;gap:14px}
+.anatomy-item{border-bottom:1px solid var(--line);padding:0 0 14px}
+.anatomy-item h3{font-size:15px;color:var(--cyan);margin-bottom:4px}
+.anatomy-item p{font-size:13px;color:var(--muted)}
+.calculator{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  padding:30px;background:linear-gradient(140deg,#101d34,#09101e);
+  border:1px solid var(--line);border-radius:18px;
+}
+.calc-controls label{display:block;font-size:12px;color:var(--muted);margin:18px 0 8px}
+.calc-controls input{
+  width:100%;padding:13px;background:#050b16;color:white;
+  border:1px solid var(--line);border-radius:9px;outline:none;
+}
+.calc-controls input:focus{border-color:var(--cyan)}
+.calc-result{
+  display:flex;flex-direction:column;justify-content:center;
+  background:rgba(0,0,0,.25);border:1px solid var(--line);
+  border-radius:14px;padding:25px;
+}
+.calc-result .value{font-size:clamp(30px,5vw,48px);font-weight:800;color:var(--cyan);line-height:1.2;overflow-wrap:anywhere}
+.calc-result p{color:var(--muted);font-size:12px;margin-top:10px}
+.formula{
+  font-family:"DM Mono",monospace;color:var(--cyan);
+  background:rgba(92,236,255,.06);padding:12px;border-radius:8px;
+  margin-top:16px;font-size:13px;
+}
+.note{font-size:11px;color:var(--muted);margin-top:15px}
+.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.method{padding:20px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.method h3{font-size:15px;margin-bottom:7px}
+.method p{font-size:12px;color:var(--muted)}
+.quiz{
+  background:linear-gradient(145deg,rgba(22,32,62,.9),rgba(9,15,29,.95));
+  border:1px solid var(--line);border-radius:16px;padding:26px;
+}
+.quiz h3{font-size:20px;margin-bottom:18px}
+.quiz-options{display:grid;gap:9px}
+.quiz-options button{
+  padding:12px;text-align:left;border-radius:9px;
+  background:#080f1d;color:var(--text);border:1px solid var(--line);
+}
+.quiz-options button:hover{border-color:var(--cyan)}
+.quiz-options button.correct{border-color:#5de0a3;background:rgba(40,180,120,.1)}
+.quiz-options button.wrong{border-color:#ff7777;background:rgba(255,70,70,.08)}
+#quizFeedback{font-size:13px;color:var(--muted);margin-top:14px;min-height:24px}
+.sources{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.sources a{font-size:12px;color:var(--cyan);border-bottom:1px solid var(--line)}
+footer{
+  border-top:1px solid var(--line);padding:30px 7%;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:var(--muted);font-size:11px;
+}
+footer strong{color:var(--cyan);letter-spacing:2px}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero:before{right:-180px;opacity:.6}
+  .hero:after{right:-150px;opacity:.5}
+}
+@media(max-width:620px){
+  nav{align-items:flex-start;gap:12px;flex-direction:column}
+  .navlinks{gap:13px}
+  .hero{min-height:570px;padding-top:75px}
+  .hero h1{letter-spacing:-2px}
+  .stats{grid-template-columns:1fr;margin-top:0;padding-top:15px}
+  .grid,.anatomy,.calculator,.methods{grid-template-columns:1fr}
+  section{padding:60px 6%}
+  .blackhole-art{min-height:260px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">SPACECORE<span> X</span></a>
+  <div class="navlinks">
+    <a href="explorer.html">EXPLORER</a>
+    <a href="astrophysics.html">ASTROPHYSICS</a>
+    <a href="mathematics.html">MATHEMATICS</a>
+    <a href="missions.html">MISSIONS</a>
+    <a class="back" href="index.html">← MAIN HUB</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / DEEP SPACE RESEARCH / 008</div>
+    <h1>BEYOND THE <span>EVENT HORIZON.</span></h1>
+    <p>
+      Enter the physics of black holes. Explore extreme gravity,
+      curved spacetime, cosmic observation, and the mathematics
+      used to describe some of the universe's most fascinating objects.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#research">BEGIN RESEARCH ↗</a>
+      <a class="btn" href="#calculator">OPEN THE CALCULATOR</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <strong>3</strong>
+    <small>Common mass categories</small>
+  </div>
+  <div class="stat">
+    <strong>c</strong>
+    <small>Speed of light</small>
+  </div>
+  <div class="stat">
+    <strong>2GM/c²</strong>
+    <small>Schwarzschild radius</small>
+  </div>
+</div>
+
+<section id="research">
+  <div class="section-head">
+    <div class="eyebrow">01 / FUNDAMENTALS</div>
+    <h2>What is a black hole?</h2>
+    <p>
+      A black hole is a region of spacetime where gravity is so intense
+      that, inside its event horizon, nothing can escape to the distant
+      universe — not even light.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="number">01 — STELLAR MASS</div>
+      <h3>Stellar Black Holes</h3>
+      <p>
+        These can form when the core of a sufficiently massive star
+        collapses at the end of its life. They typically contain
+        several to dozens of solar masses.
+      </p>
+      <span class="tag">STELLAR EVOLUTION</span>
+    </article>
+    <article class="card">
+      <div class="number">02 — INTERMEDIATE</div>
+      <h3>Intermediate-Mass</h3>
+      <p>
+        This category occupies the mass range between stellar-mass
+        and supermassive black holes. Researchers continue studying
+        candidates and their formation.
+      </p>
+      <span class="tag">ACTIVE RESEARCH</span>
+    </article>
+    <article class="card">
+      <div class="number">03 — SUPERMASSIVE</div>
+      <h3>Supermassive Black Holes</h3>
+      <p>
+        These contain hundreds of thousands to billions of solar
+        masses and are found at the centres of many large galaxies.
+      </p>
+      <span class="tag">GALACTIC CENTRES</span>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">02 / STRUCTURE</div>
+    <h2>Anatomy of a black hole</h2>
+    <p>
+      The black hole itself is not directly visible. Astronomers
+      study its surroundings and the effects of its gravity.
+    </p>
+  </div>
+
+  <div class="anatomy">
+    <div class="blackhole-art">
+      <div class="hole"></div>
+      <div class="art-label">CONCEPTUAL ILLUSTRATION · NOT TO SCALE</div>
+    </div>
+    <div class="anatomy-list">
+      <div class="anatomy-item">
+        <h3>Event Horizon</h3>
+        <p>
+          The boundary beyond which escape to the distant outside
+          is impossible. It is not a solid physical surface.
+        </p>
+      </div>
+      <div class="anatomy-item">
+        <h3>Accretion Disk</h3>
+        <p>
+          A disk of hot gas and dust orbiting the black hole.
+          Friction and other processes can heat this material,
+          making it glow brightly.
+        </p>
+      </div>
+      <div class="anatomy-item">
+        <h3>Gravitational Lensing</h3>
+        <p>
+          Gravity curves the paths of light. Light from behind
+          the black hole can be distorted, producing striking
+          visual effects.
+        </p>
+      </div>
+      <div class="anatomy-item">
+        <h3>Relativistic Jets</h3>
+        <p>
+          Some systems launch powerful jets of particles from
+          regions near the black hole, generally along its
+          rotation axis.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="section-head">
+    <div class="eyebrow">03 / MATHEMATICAL LAB</div>
+    <h2>Schwarzschild Radius Calculator</h2>
+    <p>
+      Calculate the Schwarzschild radius for an idealised,
+      non-rotating and uncharged black hole using its mass.
+    </p>
+  </div>
+
+  <div class="calculator">
+    <div class="calc-controls">
+      <div class="mono">INPUT PARAMETERS</div>
+      <label for="mass">Black hole mass (in solar masses)</label>
+      <input id="mass" type="number" min="0.000001" max="1000000000000"
+        step="any" value="10" placeholder="Enter mass">
+      <div class="formula">rₛ = 2GM / c²</div>
+      <p class="note">
+        G = gravitational constant · c = speed of light ·
+        M = mass of the object
+      </p>
+    </div>
+
+    <div class="calc-result">
+      <div class="mono">CALCULATED RADIUS</div>
+      <div class="value" id="radius">29.53 km</div>
+      <p id="radiusMetres">29,530 metres approximately</p>
+      <p class="note">
+        This is the radius of the event horizon in the
+        Schwarzschild idealisation, not the radius of an
+        accretion disk or the visible shadow.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">04 / OBSERVATIONAL ASTROPHYSICS</div>
+    <h2>How do we detect something invisible?</h2>
+    <p>
+      Black holes do not emit or reflect light in the usual way.
+      Scientists investigate their gravitational influence and
+      the radiation from nearby matter.
+    </p>
+  </div>
+
+  <div class="methods">
+    <article class="method">
+      <h3>01. Accretion Disk Observations</h3>
+      <p>
+        Hot material around a black hole can emit radiation
+        across multiple wavelengths, including X-rays.
+      </p>
+    </article>
+    <article class="method">
+      <h3>02. Stellar Orbits</h3>
+      <p>
+        Tracking the movement of stars near an unseen massive
+        object helps astronomers estimate its mass.
+      </p>
+    </article>
+    <article class="method">
+      <h3>03. Gravitational Lensing</h3>
+      <p>
+        A black hole's gravity can bend light from a more
+        distant background star or galaxy.
+      </p>
+    </article>
+    <article class="method">
+      <h3>04. Gravitational Waves</h3>
+      <p>
+        Merging compact objects can produce ripples in spacetime.
+        Instruments can measure these signals.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">05 / KNOWLEDGE CHECK</div>
+    <h2>Black Hole Challenge</h2>
+    <p>Test your understanding of the concepts explored in this lab.</p>
+  </div>
+
+  <div class="quiz">
+    <div class="mono">QUESTION 01 / 03</div>
+    <h3 id="question">What is the event horizon?</h3>
+    <div class="quiz-options" id="options"></div>
+    <div id="quizFeedback" aria-live="polite"></div>
+    <button class="btn primary" id="nextQuestion" style="margin-top:16px" disabled>
+      NEXT QUESTION →
+    </button>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">06 / FURTHER EXPLORATION</div>
+    <h2>Continue your research</h2>
+    <p>
+      Explore trusted scientific resources for deeper explanations,
+      visualisations, and discoveries.
+    </p>
+    <div class="sources">
+      <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener">NASA — Black Holes ↗</a>
+      <a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener">NASA — Anatomy ↗</a>
+      <a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener">NASA — Types ↗</a>
+      <a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-do-we-know-there-are-black-holes/" target="_blank" rel="noopener">NASA — Detection ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><strong>SPACECORE X</strong><br>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE</div>
+  <div>OCTANE DEMONS · U23MA102<br>DESIGNED & DEVELOPED BY THE TEAM</div>
+</footer>
+
+<script>
+/* SCHWARZSCHILD RADIUS CALCULATOR
+   r_s = 2GM/c²
+   For one solar mass, r_s is approximately 2.953 km.
+*/
+const massInput = document.getElementById("mass");
+const radiusOutput = document.getElementById("radius");
+const metresOutput = document.getElementById("radiusMetres");
+
+function calculateRadius(){
+  const mass = Number(massInput.value);
+
+  if(!Number.isFinite(mass) || mass <= 0){
+    radiusOutput.textContent = "Invalid input";
+    metresOutput.textContent = "Enter a mass greater than zero.";
+    return;
+  }
+
+  const radiusKm = 2.953 * mass;
+  const radiusM = radiusKm * 1000;
+
+  radiusOutput.textContent =
+    radiusKm < 1000000
+      ? radiusKm.toLocaleString("en-IN",{maximumFractionDigits:4}) + " km"
+      : radiusKm.toExponential(4) + " km";
+
+  metresOutput.textContent =
+    radiusM.toLocaleString("en-IN",{maximumFractionDigits:2}) +
+    " metres approximately";
+}
+massInput.addEventListener("input",calculateRadius);
+calculateRadius();
+
+/* KNOWLEDGE CHECK */
+const questions = [
+  {
+    q:"What is the event horizon?",
+    options:[
+      "A solid surface made of rock",
+      "The boundary beyond which light cannot escape to the distant outside",
+      "The outer edge of the galaxy",
+      "A region where gravity disappears"
+    ],
+    answer:1,
+    explanation:"Correct! The event horizon is the boundary of no return."
+  },
+  {
+    q:"Which equation gives the Schwarzschild radius?",
+    options:[
+      "r = vt",
+      "E = mc",
+      "rₛ = 2GM / c²",
+      "F = ma"
+    ],
+    answer:2,
+    explanation:"Correct! The equation relates mass, the gravitational constant, and the speed of light."
+  },
+  {
+    q:"Which phenomenon can reveal a black hole through ripples in spacetime?",
+    options:[
+      "Gravitational waves",
+      "Ocean tides",
+      "Solar eclipses",
+      "Sound waves"
+    ],
+    answer:0,
+    explanation:"Correct! Gravitational waves can carry signals from events such as black-hole mergers."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const feedbackElement = document.getElementById("quizFeedback");
+const nextButton = document.getElementById("nextQuestion");
+
+function renderQuestion(){
+  const item = questions[currentQuestion];
+  answered = false;
+  questionElement.textContent = item.q;
+  optionsElement.innerHTML = "";
+  feedbackElement.textContent = "";
+  nextButton.disabled = true;
+  nextButton.textContent =
+    currentQuestion === questions.length - 1
+      ? "VIEW RESULTS →"
+      : "NEXT QUESTION →";
+
+  item.options.forEach((option,index)=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = option;
+    button.addEventListener("click",()=>selectAnswer(index));
+    optionsElement.appendChild(button);
+  });
+}
+
+function selectAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const item = questions[currentQuestion];
+  const buttons = optionsElement.querySelectorAll("button");
+
+  buttons.forEach((button,i)=>{
+    button.disabled = true;
+    if(i === item.answer) button.classList.add("correct");
+    if(i === index && i !== item.answer) button.classList.add("wrong");
+  });
+
+  if(index === item.answer){
+    score++;
+    feedbackElement.textContent = item.explanation;
+  }else{
+    feedbackElement.textContent =
+      "Not quite. " + item.explanation;
+  }
+
+  nextButton.disabled = false;
+}
+
+nextButton.addEventListener("click",()=>{
+  if(!answered) return;
+
+  if(currentQuestion < questions.length - 1){
+    currentQuestion++;
+    renderQuestion();
+  }else{
+    questionElement.textContent = "Research complete!";
+    optionsElement.innerHTML = "";
+    feedbackElement.textContent =
+      "Your score: " + score + " / " + questions.length +
+      ". Keep exploring the universe!";
+    nextButton.textContent = "RESTART CHALLENGE ↻";
+    nextButton.disabled = false;
+    nextButton.onclick = ()=>{
+      currentQuestion = 0;
+      score = 0;
+      nextButton.onclick = null;
+      renderQuestion();
+    };
+  }
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
