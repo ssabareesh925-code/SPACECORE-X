@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Mission Control | SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050711;
+  --panel:#0d1528;
+  --panel2:#111d34;
+  --blue:#55b8ff;
+  --cyan:#6ce7ed;
+  --violet:#a78bfa;
+  --text:#edf4ff;
+  --muted:#98a8c2;
+  --line:rgba(130,170,220,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;line-height:1.7;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(45,105,200,.16),transparent 40%),
+    radial-gradient(ellipse at 85% 35%,rgba(120,65,190,.13),transparent 40%);
+}
+nav{
+  position:sticky;top:0;z-index:20;padding:16px 7%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(5,7,17,.86);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+.logo{font:800 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:23px;align-items:center}
+.navlinks a{font-size:12px;color:var(--muted);transition:.2s}
+.navlinks a:hover,.navlinks .active{color:var(--cyan)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+.hero{
+  padding:110px 8% 100px;min-height:570px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-content{max-width:780px;position:relative;z-index:2}
+.eyebrow{font:600 11px Orbitron;letter-spacing:4px;color:var(--cyan);margin-bottom:20px}
+h1{font:800 clamp(42px,8vw,85px)/1.08 Orbitron;letter-spacing:-3px;margin-bottom:24px}
+h1 span{
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.hero p{max-width:650px;color:var(--muted);font-size:15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  padding:12px 19px;border:1px solid var(--line);border-radius:9px;
+  font-size:12px;font-weight:700;display:inline-flex;transition:.25s;
+}
+.btn.primary{background:linear-gradient(100deg,#237acb,#6552c9);border:0}
+.btn:hover{transform:translateY(-3px);border-color:var(--blue)}
+.hero-planet{
+  position:absolute;right:9%;top:115px;width:320px;height:320px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 28%,rgba(190,225,255,.9),transparent 9%),
+    radial-gradient(circle at 35% 35%,#4b85bb,#24386f 52%,#11152f 75%);
+  box-shadow:0 0 90px rgba(85,184,255,.18);
+}
+.hero-planet:after{
+  content:"";position:absolute;inset:38% -22%;border:2px solid rgba(167,139,250,.6);
+  border-radius:50%;transform:rotate(-22deg);
+}
+.section{max-width:1500px;margin:auto;padding:82px 8%}
+.section-head{margin-bottom:32px}
+.kicker{font:600 10px Orbitron;letter-spacing:3px;color:var(--cyan);margin-bottom:12px}
+h2{font:700 clamp(25px,4vw,38px) Orbitron;margin-bottom:10px}
+.section-head p{color:var(--muted);font-size:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(17,29,52,.94),rgba(8,13,27,.96));
+  border:1px solid var(--line);border-radius:15px;padding:24px;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(85,184,255,.55)}
+.card-icon{font-size:27px;margin-bottom:14px}
+.card h3{font:600 15px Orbitron;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;margin-top:14px;color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:1px}
+.timeline{max-width:900px;margin:auto;position:relative}
+.timeline:before{
+  content:"";position:absolute;left:14px;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(var(--blue),var(--violet),transparent);
+}
+.event{position:relative;padding:0 0 30px 48px}
+.event:before{
+  content:"";position:absolute;left:8px;top:8px;width:13px;height:13px;
+  border-radius:50%;background:var(--blue);box-shadow:0 0 15px var(--blue);
+}
+.event .year{font:600 11px Orbitron;color:var(--cyan);letter-spacing:2px}
+.event h3{font:600 16px Orbitron;margin:5px 0}
+.event p{font-size:13px;color:var(--muted)}
+.india{
+  border:1px solid rgba(85,184,255,.24);border-radius:18px;
+  background:linear-gradient(145deg,#101c34,#090e1d);padding:30px;
+}
+.india-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:22px}
+.india-item{padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(5,9,20,.35)}
+.india-item h3{font:600 13px Orbitron;margin-bottom:7px}
+.india-item p{font-size:12px;color:var(--muted)}
+.searchbar{
+  width:100%;max-width:500px;padding:13px 15px;border-radius:9px;
+  border:1px solid var(--line);background:#080e1d;color:white;outline:none;
+}
+.searchbar:focus{border-color:var(--blue)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 25px}
+.filter{
+  border:1px solid var(--line);background:#0c1427;color:var(--muted);
+  padding:8px 13px;border-radius:30px;font-size:11px;
+}
+.filter.active{background:rgba(85,184,255,.13);color:var(--cyan);border-color:var(--blue)}
+.mission-card{display:flex;flex-direction:column;min-height:225px}
+.mission-card .mission-type{font-size:10px;color:var(--cyan);letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
+.mission-card .mission-status{font-size:10px;color:#b9c6df;margin-top:auto;padding-top:17px}
+.mission-card h3{font-size:15px}
+.empty{color:var(--muted);font-size:13px;padding:20px;display:none}
+.callout{
+  padding:18px 22px;border-left:3px solid var(--violet);
+  background:rgba(167,139,250,.07);border-radius:0 10px 10px 0;
+  font-size:13px;color:var(--muted);margin-top:22px;
+}
+footer{border-top:1px solid var(--line);padding:35px 8%;text-align:center;color:var(--muted);font-size:11px}
+footer strong{font-family:Orbitron;color:white}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .hero-planet{right:-130px;opacity:.45}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  nav{padding:14px 5%}
+  .menu{display:block}
+  .navlinks{
+    display:none;position:absolute;top:59px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;padding:20px 7%;
+    background:#080d1b;border-bottom:1px solid var(--line)
+  }
+  .navlinks.open{display:flex}
+  .hero{padding:85px 7%;min-height:520px}
+  .hero-planet{right:-220px}
+  .section{padding:65px 6%}
+  .grid,.india-grid{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">SPACECORE <span>X</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="navlinks" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="mathematics.html">Mathematics</a>
+    <a href="satellites.html">Satellites</a>
+    <a href="astrophysics.html">Astrophysics</a>
+    <a href="missions.html" class="active">Missions</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / MISSION DIVISION 05</div>
+    <h1>HUMANITY'S<br><span>GREATEST</span><br>JOURNEYS.</h1>
+    <p>
+      From the first artificial satellites to robotic explorers travelling
+      across the Solar System, discover the missions, technologies and
+      scientific achievements expanding our understanding of space.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#mission-archive">Explore missions ↗</a>
+      <a class="btn" href="#india-space">India in space</a>
+    </div>
+  </div>
+  <div class="hero-planet"></div>
+</header>
+
+<main>
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">01 / EXPLORATION DOMAINS</div>
+    <h2>How We Explore Space</h2>
+    <p>Space exploration uses multiple technologies and scientific disciplines to study Earth, the Solar System and the wider universe.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">🚀</div>
+      <h3>Launch Vehicles</h3>
+      <p>Rockets provide the thrust needed to carry spacecraft and payloads beyond Earth's atmosphere and into selected trajectories.</p>
+      <span class="tag">ACCESS TO SPACE</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🛰️</div>
+      <h3>Orbital Spacecraft</h3>
+      <p>Satellites observe Earth, support communications and navigation, and conduct scientific measurements from orbit.</p>
+      <span class="tag">ORBITAL SYSTEMS</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🤖</div>
+      <h3>Robotic Exploration</h3>
+      <p>Landers, rovers and probes investigate planetary surfaces, atmospheres, moons and distant environments.</p>
+      <span class="tag">PLANETARY SCIENCE</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🔭</div>
+      <h3>Space Telescopes</h3>
+      <p>Observatories beyond Earth's atmosphere study objects across different wavelengths of electromagnetic radiation.</p>
+      <span class="tag">COSMIC OBSERVATION</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">👨‍🚀</div>
+      <h3>Human Spaceflight</h3>
+      <p>Crews conduct research, test life-support systems and study how humans can work in the space environment.</p>
+      <span class="tag">CREWED EXPLORATION</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">📡</div>
+      <h3>Deep Space Networks</h3>
+      <p>Large communication antenna systems receive scientific data and send commands to distant spacecraft.</p>
+      <span class="tag">SPACE COMMUNICATION</span>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="mission-archive">
+  <div class="section-head">
+    <div class="kicker">02 / MISSION ARCHIVE</div>
+    <h2>Explore the Mission Database</h2>
+    <p>A curated educational archive of significant missions and programmes. Search by name or filter by exploration category.</p>
+  </div>
+
+  <input class="searchbar" type="search" id="missionSearch" placeholder="Search missions, spacecraft or destinations..." aria-label="Search missions">
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">All missions</button>
+    <button class="filter" data-filter="lunar">Moon</button>
+    <button class="filter" data-filter="mars">Mars</button>
+    <button class="filter" data-filter="planetary">Planetary</button>
+    <button class="filter" data-filter="observatory">Observatories</button>
+    <button class="filter" data-filter="human">Human spaceflight</button>
+    <button class="filter" data-filter="india">India</button>
+  </div>
+
+  <div class="grid" id="missionGrid"></div>
+  <div class="empty" id="emptyState">No matching missions found. Try another search.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">03 / EXPLORATION HISTORY</div>
+    <h2>Milestones in Spaceflight</h2>
+    <p>Some major milestones that changed humanity's relationship with space.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="event">
+      <div class="year">1957</div>
+      <h3>Sputnik 1</h3>
+      <p>The Soviet Union launched Sputnik 1, the first artificial Earth satellite, beginning the space age.</p>
+    </div>
+    <div class="event">
+      <div class="year">1961</div>
+      <h3>First Human in Space</h3>
+      <p>Yuri Gagarin became the first human to travel into space aboard Vostok 1.</p>
+    </div>
+    <div class="event">
+      <div class="year">1969</div>
+      <h3>Apollo 11</h3>
+      <p>NASA's Apollo 11 mission achieved the first crewed landing on the Moon.</p>
+    </div>
+    <div class="event">
+      <div class="year">1977</div>
+      <h3>Voyager Programme</h3>
+      <p>Voyager 1 and Voyager 2 began journeys that transformed our knowledge of the outer planets and continue to return scientific data from interstellar space.</p>
+    </div>
+    <div class="event">
+      <div class="year">1990</div>
+      <h3>Hubble Space Telescope</h3>
+      <p>Hubble began observing the universe from Earth orbit, producing important discoveries across astronomy.</p>
+    </div>
+    <div class="event">
+      <div class="year">2021</div>
+      <h3>James Webb Space Telescope</h3>
+      <p>JWST launched to study early galaxies, star formation, exoplanets and the infrared universe.</p>
+    </div>
+    <div class="event">
+      <div class="year">2023</div>
+      <h3>Chandrayaan-3</h3>
+      <p>India achieved a successful soft landing in the lunar south polar region, with the lander and rover conducting surface experiments.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="india-space">
+  <div class="section-head">
+    <div class="kicker">04 / INDIA IN SPACE</div>
+    <h2>India's Space Journey</h2>
+    <p>India's space programme has developed capabilities in launch vehicles, satellite systems, planetary science and space applications.</p>
+  </div>
+
+  <div class="india">
+    <h3 style="font:700 21px Orbitron;margin-bottom:10px">ISRO — Indian Space Research Organisation</h3>
+    <p style="font-size:13px;color:var(--muted)">
+      ISRO develops and operates space systems supporting scientific research,
+      communications, navigation, Earth observation and exploration.
+    </p>
+
+    <div class="india-grid">
+      <div class="india-item">
+        <h3>Chandrayaan Programme</h3>
+        <p>India's lunar exploration programme. Chandrayaan-1 contributed to evidence for water-related molecules on the Moon; Chandrayaan-3 demonstrated a successful soft landing.</p>
+      </div>
+      <div class="india-item">
+        <h3>Mangalyaan</h3>
+        <p>The Mars Orbiter Mission demonstrated India's capability to conduct an interplanetary mission and studied the Martian environment.</p>
+      </div>
+      <div class="india-item">
+        <h3>Aditya-L1</h3>
+        <p>India's solar observatory mission, designed to study the Sun's outer atmosphere and related solar phenomena from a halo orbit around the Sun–Earth L1 region.</p>
+      </div>
+      <div class="india-item">
+        <h3>AstroSat</h3>
+        <p>India's multi-wavelength space observatory, designed to observe astronomical sources across several wavelength bands.</p>
+      </div>
+      <div class="india-item">
+        <h3>NavIC</h3>
+        <p>India's regional satellite navigation system, providing positioning and timing services over its service region.</p>
+      </div>
+      <div class="india-item">
+        <h3>Gaganyaan</h3>
+        <p>India's human spaceflight programme, developing systems and capabilities for crewed orbital spaceflight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">05 / SPACE ENGINEERING</div>
+    <h2>The Mathematics Behind a Mission</h2>
+    <p>Every space mission relies on mathematical models for trajectory design, orbital planning and spacecraft communication.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Orbital Velocity</h3>
+      <p>For an ideal circular orbit around a spherical body:</p>
+      <div style="font:20px Georgia;color:#a9dfff;text-align:center;margin:18px 0">v = √(GM/r)</div>
+      <p>G is the gravitational constant, M is the central body's mass and r is orbital radius from its centre.</p>
+    </article>
+    <article class="card">
+      <h3>Orbital Period</h3>
+      <p>For an ideal circular two-body orbit:</p>
+      <div style="font:20px Georgia;color:#a9dfff;text-align:center;margin:18px 0">T = 2π√(r³/GM)</div>
+      <p>This determines the time required to complete one orbit under the model's assumptions.</p>
+    </article>
+    <article class="card">
+      <h3>Signal Travel Time</h3>
+      <p>Electromagnetic signals travel at approximately the speed of light in vacuum:</p>
+      <div style="font:20px Georgia;color:#a9dfff;text-align:center;margin:18px 0">t = d/c</div>
+      <p>Distance creates communication delays between Earth and distant spacecraft.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">06 / MISSION DESIGN LAB</div>
+    <h2>Calculate Space Signal Delay</h2>
+    <p>Estimate the one-way light-travel time for a signal travelling across a specified distance.</p>
+  </div>
+
+  <div class="india">
+    <div class="india-grid" style="margin-top:0">
+      <div class="field">
+        <label for="distance">Distance in million kilometres</label>
+        <input class="searchbar" style="max-width:none" type="number" id="distance" value="225" min="0" step="any">
+      </div>
+      <div class="field">
+        <label for="direction">Signal direction</label>
+        <select class="searchbar" style="max-width:none" id="direction">
+          <option value="1">One-way signal</option>
+          <option value="2">Round-trip signal</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn primary" style="margin-top:20px;cursor:pointer" id="delayBtn">Calculate signal delay ↗</button>
+    <div class="callout" id="delayResult" style="display:none" aria-live="polite">
+      <strong id="delayValue" style="color:var(--cyan);font-size:23px;display:block"></strong>
+      <span id="delayDescription"></span>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:14px">Uses the speed of light in vacuum, 299,792,458 metres per second. Actual mission communication depends on changing spacecraft and Earth positions.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">07 / CONTINUE EXPLORING</div>
+    <h2>Your Next Destination</h2>
+    <p>Continue exploring the connected scientific modules of SPACECORE X.</p>
+  </div>
+  <div class="grid">
+    <a href="explorer.html" class="card">
+      <div class="card-icon">🌌</div>
+      <h3>Cosmic Explorer</h3>
+      <p>Explore galaxies, stars, planets and extreme cosmic objects.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+    <a href="satellites.html" class="card">
+      <div class="card-icon">🛰️</div>
+      <h3>Satellite Systems</h3>
+      <p>Understand satellite architecture, orbital classifications and communications.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+    <a href="astrophysics.html" class="card">
+      <div class="card-icon">🌀</div>
+      <h3>Astrophysics</h3>
+      <p>Study stars, black holes, gravity and cosmology.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SPACECORE X</strong>
+  <p>BEYOND THE LIMITS OF THE UNIVERSE.</p>
+  <p style="margin-top:10px">A Mathematical Gateway to Space Exploration</p>
+  <p style="margin-top:16px">Designed & Developed by Sabarish P · OCTANE DEMONS</p>
+  <p>U23MA102 — Calculus for Engineers · Nehru Institute of Technology</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* Mission archive data */
+const missions = [
+  {
+    name:"Apollo 11",
+    year:"1969",
+    type:"lunar",
+    category:"LUNAR EXPLORATION",
+    description:"NASA's historic mission that achieved the first crewed lunar landing and returned samples from the Moon.",
+    status:"COMPLETED · HISTORIC"
+  },
+  {
+    name:"Chandrayaan-1",
+    year:"2008",
+    type:"india lunar",
+    category:"LUNAR EXPLORATION · INDIA",
+    description:"India's first lunar exploration mission, which contributed important observations about water-related molecules on the Moon.",
+    status:"COMPLETED"
+  },
+  {
+    name:"Chandrayaan-3",
+    year:"2023",
+    type:"india lunar",
+    category:"LUNAR EXPLORATION · INDIA",
+    description:"India's mission that demonstrated a successful lunar soft landing and surface operations using its lander and rover.",
+    status:"COMPLETED"
+  },
+  {
+    name:"Mars Orbiter Mission",
+    year:"2013",
+    type:"india mars",
+    category:"MARS EXPLORATION · INDIA",
+    description:"Also known as Mangalyaan, this mission demonstrated India's interplanetary mission capability and studied Mars.",
+    status:"COMPLETED"
+  },
+  {
+    name:"Mars Perseverance",
+    year:"2020",
+    type:"mars",
+    category:"MARS EXPLORATION",
+    description:"NASA rover mission studying Martian geology and collecting samples for possible future return to Earth.",
+    status:"SURFACE SCIENCE MISSION"
+  },
+  {
+    name:"Voyager 1",
+    year:"1977",
+    type:"planetary",
+    category:"DEEP SPACE EXPLORATION",
+    description:"A NASA spacecraft that explored the outer Solar System and later entered interstellar space.",
+    status:"INTERSTELLAR MISSION · ACTIVE"
+  },
+  {
+    name:"Voyager 2",
+    year:"1977",
+    type:"planetary",
+    category:"PLANETARY EXPLORATION",
+    description:"The only spacecraft to have visited Uranus and Neptune at close range, as part of its grand tour of the outer planets.",
+    status:"INTERSTELLAR MISSION · ACTIVE"
+  },
+  {
+    name:"Cassini-Huygens",
+    year:"1997",
+    type:"planetary",
+    category:"SATURN EXPLORATION",
+    description:"A joint mission that studied Saturn, its rings and moons. The Huygens probe landed on Titan.",
+    status:"COMPLETED"
+  },
+  {
+    name:"James Webb Space Telescope",
+    year:"2021",
+    type:"observatory",
+    category:"SPACE OBSERVATORY",
+    description:"An infrared space observatory studying early galaxies, star formation, exoplanets and cosmic history.",
+    status:"OPERATING"
+  },
+  {
+    name:"Hubble Space Telescope",
+    year:"1990",
+    type:"observatory",
+    category:"SPACE OBSERVATORY",
+    description:"A major space telescope that has transformed observations of galaxies, nebulae and the expanding universe.",
+    status:"OPERATING"
+  },
+  {
+    name:"Aditya-L1",
+    year:"2023",
+    type:"india observatory",
+    category:"SOLAR OBSERVATORY · INDIA",
+    description:"India's solar mission studying the Sun's outer atmosphere and solar activity from the Sun-Earth L1 region.",
+    status:"OPERATING"
+  },
+  {
+    name:"AstroSat",
+    year:"2015",
+    type:"india observatory",
+    category:"ASTRONOMY · INDIA",
+    description:"India's multi-wavelength space observatory designed to study celestial sources across several wavelength bands.",
+    status:"OPERATING"
+  },
+  {
+    name:"International Space Station",
+    year:"1998",
+    type:"human",
+    category:"HUMAN SPACEFLIGHT",
+    description:"An international orbital laboratory supporting scientific research and long-duration human spaceflight.",
+    status:"CREWED ORBITAL LABORATORY"
+  },
+  {
+    name:"Gaganyaan",
+    year:"Programme",
+    type:"india human",
+    category:"HUMAN SPACEFLIGHT · INDIA",
+    description:"India's human spaceflight programme, developing systems and capabilities for crewed orbital missions.",
+    status:"IN DEVELOPMENT"
+  },
+  {
+    name:"Artemis Programme",
+    year:"2022–",
+    type:"human lunar",
+    category:"CREWED LUNAR EXPLORATION",
+    description:"NASA-led programme developing capabilities for sustained human exploration of the Moon.",
+    status:"ONGOING PROGRAMME"
+  }
+];
+
+const grid = document.getElementById("missionGrid");
+const searchInput = document.getElementById("missionSearch");
+const emptyState = document.getElementById("emptyState");
+const filterButtons = document.querySelectorAll(".filter");
+let activeFilter = "all";
+
+function renderMissions() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = missions.filter(mission => {
+    const matchesFilter = activeFilter === "all" ||
+      mission.type.split(" ").includes(activeFilter);
+
+    const searchable = [
+      mission.name, mission.year, mission.category, mission.description
+    ].join(" ").toLowerCase();
+
+    return matchesFilter && searchable.includes(query);
+  });
+
+  grid.innerHTML = filtered.map(mission => `
+    <article class="card mission-card">
+      <div class="mission-type">${mission.category}</div>
+      <h3>${mission.name}</h3>
+      <p>${mission.description}</p>
+      <div class="mission-status">${mission.year} &nbsp; | &nbsp; ${mission.status}</div>
+    </article>
+  `).join("");
+
+  emptyState.style.display = filtered.length ? "none" : "block";
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderMissions();
+  });
+});
+
+searchInput.addEventListener("input", renderMissions);
+renderMissions();
+
+/* Light travel-time calculator */
+document.getElementById("delayBtn").addEventListener("click", () => {
+  const distance = Number(document.getElementById("distance").value);
+  const direction = Number(document.getElementById("direction").value);
+  const result = document.getElementById("delayResult");
+
+  if (!Number.isFinite(distance) || distance < 0) {
+    result.style.display = "block";
+    document.getElementById("delayValue").textContent = "Enter a valid distance.";
+    document.getElementById("delayDescription").textContent = "";
+    return;
+  }
+
+  const speedOfLight = 299792458;
+  const distanceMetres = distance * 1e9;
+  const seconds = (distanceMetres / speedOfLight) * direction;
+  const minutes = seconds / 60;
+
+  let display;
+
+  if (seconds < 60) {
+    display = `${seconds.toFixed(3)} seconds`;
+  } else if (minutes < 60) {
+    display = `${minutes.toFixed(2)} minutes`;
+  } else {
+    display = `${(minutes / 60).toFixed(2)} hours`;
+  }
+
+  document.getElementById("delayValue").textContent = display;
+  document.getElementById("delayDescription").textContent =
+    direction === 1
+      ? "Estimated one-way signal travel time."
+      : "Estimated total round-trip signal travel time, assuming the distance remains unchanged.";
+
+  result.style.display = "block";
+});
+
+/* Starfield */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+let width = 0;
+let height = 0;
+
+function resizeStars() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const count = Math.min(180, Math.floor(width * height / 8500));
+  stars = Array.from({length:count}, () => ({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    radius:Math.random()*1.3+.2,
+    alpha:Math.random()*.65+.2,
+    speed:Math.random()*.17+.025
+  }));
+}
+
+function animateStars() {
+  ctx.clearRect(0,0,width,height);
+
+  stars.forEach(star => {
+    star.alpha += (Math.random()-.5)*.03;
+    star.alpha = Math.max(.15,Math.min(.9,star.alpha));
+
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+    ctx.fillStyle = `rgba(190,220,255,${star.alpha})`;
+    ctx.fill();
+
+    star.y += star.speed;
+    if(star.y > height) {
+      star.y = 0;
+      star.x = Math.random()*width;
+    }
+  });
+
+  requestAnimationFrame(animateStars);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+window.addEventListener("resize",resizeStars);
+resizeStars();
+animateStars();
+</script>
+</body>
+</html>
