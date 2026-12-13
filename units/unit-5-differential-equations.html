@@ -1,0 +1,1315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="SPACECORE X Unit 5 — Differential Equations, mathematical modelling, engineering applications and interactive laboratory.">
+<title>Unit 05 | Differential Equations — SPACECORE X</title>
+
+<style>
+:root{
+  --bg:#050914;
+  --panel:#0b1425;
+  --panel2:#101d32;
+  --cyan:#5de5ff;
+  --blue:#688cff;
+  --violet:#a78bfa;
+  --text:#e9f3ff;
+  --muted:#94a7c2;
+  --border:rgba(120,180,255,.16);
+  --gold:#f4cf83;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(43,94,180,.16),transparent 38%),
+    radial-gradient(ellipse at 90% 30%,rgba(103,65,190,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 80% 30%,#9ddcff 50%,transparent),
+    radial-gradient(2px 2px at 45% 75%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 70% 90%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 25% 55%,#8ebaff 50%,transparent);
+  background-size:260px 260px;
+  opacity:.45;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(5,9,20,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:1.05rem;
+}
+.brand span{color:var(--cyan)}
+.nav-links{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  font-size:.83rem;
+  color:var(--muted);
+  transition:.2s;
+}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:7px 11px;
+  border-radius:8px;
+}
+
+.hero{
+  padding:78px 0 58px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"dy";
+  position:absolute;
+  right:8%;
+  top:8px;
+  font-size:15rem;
+  font-weight:200;
+  color:rgba(93,229,255,.045);
+  line-height:1;
+  pointer-events:none;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:1.08;
+  margin:15px 0;
+  letter-spacing:-2px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{
+  max-width:680px;
+  color:var(--muted);
+  font-size:1.05rem;
+}
+.hero-meta{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.pill{
+  border:1px solid var(--border);
+  background:rgba(12,25,45,.7);
+  color:#c7d9f0;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:.77rem;
+}
+.progress{
+  margin-top:24px;
+  max-width:450px;
+}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:.75rem;
+  margin-bottom:7px;
+}
+.progress-track{
+  height:6px;
+  background:#14243b;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress-fill{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+}
+
+main{padding:48px 0 80px}
+.section{
+  margin-bottom:54px;
+  scroll-margin-top:90px;
+}
+.section-heading{margin-bottom:20px}
+.section-heading small{
+  color:var(--cyan);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-size:.7rem;
+  font-weight:800;
+}
+.section-heading h2{
+  font-size:clamp(1.5rem,4vw,2.2rem);
+  margin:5px 0;
+}
+.section-heading p{
+  color:var(--muted);
+  max-width:720px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.card{
+  background:linear-gradient(145deg,rgba(16,29,50,.92),rgba(8,16,31,.92));
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  transition:transform .25s,border-color .25s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(93,229,255,.4);
+}
+.card h3{
+  font-size:1.08rem;
+  margin-bottom:10px;
+  color:#dceeff;
+}
+.card p,.card li{
+  color:var(--muted);
+  font-size:.92rem;
+}
+.card ul{
+  padding-left:20px;
+  margin-top:10px;
+}
+.formula{
+  margin:14px 0;
+  padding:14px 16px;
+  border-radius:10px;
+  background:rgba(93,229,255,.055);
+  border:1px solid rgba(93,229,255,.17);
+  color:#a9edff;
+  font-size:1.02rem;
+  overflow-x:auto;
+}
+.formula strong{color:#fff}
+.note{
+  margin-top:14px;
+  padding:12px 14px;
+  border-left:3px solid var(--gold);
+  background:rgba(244,207,131,.055);
+  color:#d8c9a7;
+  font-size:.86rem;
+  border-radius:0 8px 8px 0;
+}
+.wide{grid-column:1/-1}
+
+.steps{counter-reset:step}
+.step{
+  position:relative;
+  padding:4px 0 18px 43px;
+  border-left:1px solid rgba(93,229,255,.25);
+  margin-left:13px;
+}
+.step:last-child{border-left-color:transparent}
+.step:before{
+  counter-increment:step;
+  content:counter(step);
+  position:absolute;
+  left:-14px;
+  top:0;
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#102d42;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  font-size:.8rem;
+  font-weight:800;
+}
+.step h3{font-size:1rem;margin-bottom:5px}
+.step p{color:var(--muted);font-size:.9rem}
+
+.calculator{
+  background:linear-gradient(145deg,#101f37,#091323);
+  border:1px solid rgba(93,229,255,.3);
+  border-radius:20px;
+  padding:26px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.calculator h3{margin-bottom:8px}
+.calculator p{color:var(--muted);font-size:.9rem}
+.fields{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:17px;
+}
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:.78rem;
+  margin-bottom:5px;
+}
+.field input{
+  width:100%;
+  padding:11px 12px;
+  border-radius:9px;
+  background:#07101e;
+  border:1px solid var(--border);
+  color:white;
+  outline:none;
+}
+.field input:focus{border-color:var(--cyan)}
+.action{
+  margin-top:15px;
+  padding:11px 18px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#38cce9,#758cff);
+  color:#06101d;
+  font-weight:900;
+  cursor:pointer;
+}
+.action:hover{filter:brightness(1.1)}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:rgba(93,229,255,.07);
+  border:1px solid var(--border);
+  min-height:68px;
+  color:#c8f5ff;
+  overflow-wrap:anywhere;
+}
+.result strong{
+  display:block;
+  color:var(--cyan);
+  margin-bottom:5px;
+}
+.example{
+  background:#07101e;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  margin-top:13px;
+}
+.example p{margin:5px 0}
+
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  margin-top:9px;
+  border:1px solid var(--border);
+  background:#0a1527;
+  color:var(--text);
+  border-radius:9px;
+  cursor:pointer;
+}
+.quiz-option:hover{border-color:var(--cyan)}
+.quiz-option.correct{
+  border-color:#4ade80;
+  background:rgba(74,222,128,.09);
+}
+.quiz-option.wrong{
+  border-color:#fb7185;
+  background:rgba(251,113,133,.08);
+}
+#quiz-feedback{
+  margin-top:14px;
+  color:var(--muted);
+  min-height:28px;
+}
+.unit-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:45px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.unit-nav a{
+  padding:11px 15px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:#c9e8ff;
+  font-size:.86rem;
+}
+.unit-nav a:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+.completion{
+  text-align:center;
+  padding:35px 22px;
+  border:1px solid rgba(93,229,255,.25);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(16,40,65,.75),rgba(8,16,31,.9));
+}
+.completion .symbol{
+  font-size:3rem;
+  margin-bottom:12px;
+}
+.completion h2{
+  color:var(--cyan);
+  font-size:1.8rem;
+  margin-bottom:10px;
+}
+.completion p{
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+}
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 0;
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+}
+footer strong{
+  color:var(--cyan);
+  letter-spacing:2px;
+}
+
+@media(max-width:760px){
+  .grid,.calculator{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:18px 5%;
+    background:#081222;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .menu-btn{display:block}
+  .hero{padding:58px 0 45px}
+  .hero:after{
+    font-size:10rem;
+    right:-10px;
+    top:20px;
+  }
+  .unit-nav{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">SPACECORE <span>X</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../explorer.html">Explorer</a>
+      <a href="../mathematics.html">Mathematics</a>
+      <a href="../missions.html">Missions</a>
+      <a href="../team.html">Team</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">SPACECORE X / MATHEMATICAL SCIENCES</div>
+
+    <h1>UNIT 05<br><span>Differential Equations</span></h1>
+
+    <p>
+      Explore the mathematics of changing systems.
+      Differential equations describe how physical quantities
+      evolve over time, from population growth and cooling
+      systems to motion and mathematical models of the universe.
+    </p>
+
+    <div class="hero-meta">
+      <span class="pill">U23MA102</span>
+      <span class="pill">Calculus for Engineers</span>
+      <span class="pill">Unit 05 / 05</span>
+      <span class="pill">OCTANE DEMONS</span>
+      <span class="pill">Final Mission</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-label">
+        <span>SYLLABUS PROGRESSION</span>
+        <span>100%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- INTRODUCTION -->
+<section class="section" id="introduction">
+  <div class="section-heading">
+    <small>01 / Foundations</small>
+    <h2>Introduction to Differential Equations</h2>
+    <p>
+      Understand equations that describe relationships
+      between unknown functions and their derivatives.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>What is a Differential Equation?</h3>
+      <p>
+        A differential equation is an equation involving
+        an unknown function and one or more of its derivatives.
+        It describes how a quantity changes with respect
+        to another variable.
+      </p>
+      <div class="formula">
+        dy/dx + y = 0
+      </div>
+      <p>
+        Here, y is the unknown function and dy/dx
+        represents its first derivative.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Importance in Engineering</h3>
+      <ul>
+        <li>Modelling mechanical motion.</li>
+        <li>Understanding electrical circuits.</li>
+        <li>Studying heat transfer.</li>
+        <li>Modelling population growth.</li>
+        <li>Describing changing physical systems.</li>
+        <li>Studying orbital and celestial motion.</li>
+      </ul>
+    </article>
+
+    <article class="card wide">
+      <h3>Differential Equations and Ordinary Equations</h3>
+      <div class="grid">
+        <div>
+          <p><strong style="color:var(--cyan)">Algebraic Equation</strong></p>
+          <div class="formula">x² + 4x + 3 = 0</div>
+          <p>Contains variables and constants without derivatives.</p>
+        </div>
+        <div>
+          <p><strong style="color:var(--cyan)">Differential Equation</strong></p>
+          <div class="formula">dy/dx + 4y = 0</div>
+          <p>Contains an unknown function and its derivative.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ORDER AND DEGREE -->
+<section class="section" id="order-degree">
+  <div class="section-heading">
+    <small>02 / Classification</small>
+    <h2>Order and Degree</h2>
+    <p>
+      Differential equations can be classified according
+      to the highest derivative and its power.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Order of a Differential Equation</h3>
+      <p>
+        The order is the order of the highest derivative
+        present in the equation.
+      </p>
+      <div class="formula">
+        dy/dx + y = 0<br><br>
+        <strong>Order = 1</strong>
+      </div>
+      <div class="formula">
+        d²y/dx² + 3dy/dx + 2y = 0<br><br>
+        <strong>Order = 2</strong>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>Degree of a Differential Equation</h3>
+      <p>
+        The degree is the highest power of the highest
+        order derivative, provided the equation is
+        polynomial in its derivatives.
+      </p>
+      <div class="formula">
+        (d²y/dx²)³ + dy/dx + y = 0
+      </div>
+      <p><strong style="color:var(--cyan)">Order = 2, Degree = 3</strong></p>
+      <div class="note">
+        Degree is not defined in this usual way when the
+        equation cannot be expressed as a polynomial
+        in its derivatives.
+      </div>
+    </article>
+
+    <article class="card wide">
+      <h3>Classification Examples</h3>
+      <div class="example">
+        <p>Example 1: d³y/dx³ + 5dy/dx = 0</p>
+        <div class="formula">Order = 3 | Degree = 1</div>
+      </div>
+      <div class="example">
+        <p>Example 2: (dy/dx)² + y = 0</p>
+        <div class="formula">Order = 1 | Degree = 2</div>
+      </div>
+      <div class="example">
+        <p>Example 3: d²y/dx² + 7dy/dx + 6y = 0</p>
+        <div class="formula">Order = 2 | Degree = 1</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="section" id="types">
+  <div class="section-heading">
+    <small>03 / Mathematical Models</small>
+    <h2>Types of Differential Equations</h2>
+    <p>
+      Different types of equations represent different
+      mathematical and physical relationships.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Ordinary Differential Equations (ODE)</h3>
+      <p>
+        An ordinary differential equation involves
+        derivatives of a function with respect to
+        one independent variable.
+      </p>
+      <div class="formula">
+        dy/dx + 2y = 0
+      </div>
+      <p>Example: a quantity changing with time.</p>
+    </article>
+
+    <article class="card">
+      <h3>Partial Differential Equations (PDE)</h3>
+      <p>
+        A partial differential equation involves
+        partial derivatives with respect to two
+        or more independent variables.
+      </p>
+      <div class="formula">
+        ∂u/∂t = α ∂²u/∂x²
+      </div>
+      <p>Example: mathematical heat-transfer models.</p>
+    </article>
+
+    <article class="card">
+      <h3>Linear Differential Equations</h3>
+      <p>
+        A first-order linear differential equation
+        has the standard form:
+      </p>
+      <div class="formula">
+        dy/dx + P(x)y = Q(x)
+      </div>
+      <p>
+        The unknown function and its derivatives
+        occur linearly.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Nonlinear Differential Equations</h3>
+      <p>
+        Nonlinear differential equations contain
+        nonlinear terms involving the unknown
+        function or its derivatives.
+      </p>
+      <div class="formula">
+        dy/dx = y² + x
+      </div>
+      <p>These equations can require more advanced techniques.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SEPARABLE -->
+<section class="section" id="separable">
+  <div class="section-heading">
+    <small>04 / Solution Techniques</small>
+    <h2>Variable Separable Method</h2>
+    <p>
+      Separate the variables so that terms involving y
+      and x appear on opposite sides.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <h3>General Concept</h3>
+      <div class="formula">
+        dy/dx = f(x)g(y)
+      </div>
+      <p>
+        Rearrange the equation to separate the variables.
+      </p>
+      <div class="formula">
+        dy/g(y) = f(x) dx
+      </div>
+      <p>
+        Integrate both sides to obtain the general solution.
+      </p>
+    </article>
+
+    <article class="card wide">
+      <h3>Worked Example</h3>
+      <p>Solve the differential equation:</p>
+      <div class="formula">dy/dx = 2xy</div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Separate the Variables</h3>
+          <p>dy/y = 2x dx</p>
+        </div>
+        <div class="step">
+          <h3>Integrate Both Sides</h3>
+          <p>∫(1/y)dy = ∫2x dx</p>
+        </div>
+        <div class="step">
+          <h3>Evaluate the Integrals</h3>
+          <p>ln|y| = x² + C</p>
+        </div>
+        <div class="step">
+          <h3>Obtain the General Solution</h3>
+          <p>y = Aeˣ²</p>
+          <p>Here, A is an arbitrary constant.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LINEAR -->
+<section class="section" id="linear">
+  <div class="section-heading">
+    <small>05 / First-Order Equations</small>
+    <h2>First-Order Linear Differential Equations</h2>
+    <p>
+      The integrating factor method provides a systematic
+      approach to solving first-order linear equations.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card wide">
+      <h3>Standard Form</h3>
+      <div class="formula">
+        dy/dx + P(x)y = Q(x)
+      </div>
+      <p>
+        The integrating factor transforms the equation
+        into a form that can be integrated directly.
+      </p>
+      <div class="formula">
+        IF = e<sup>∫P(x)dx</sup>
+      </div>
+      <div class="note">
+        IF stands for Integrating Factor.
+      </div>
+    </article>
+
+    <article class="card wide">
+      <h3>Solution Procedure</h3>
+      <div class="steps">
+        <div class="step">
+          <h3>Identify P(x) and Q(x)</h3>
+          <p>Compare the given equation with its standard form.</p>
+        </div>
+        <div class="step">
+          <h3>Calculate the Integrating Factor</h3>
+          <p>IF = e<sup>∫P(x)dx</sup></p>
+        </div>
+        <div class="step">
+          <h3>Multiply the Equation</h3>
+          <p>Multiply every term by the integrating factor.</p>
+        </div>
+        <div class="step">
+          <h3>Integrate</h3>
+          <p>
+            The left side becomes the derivative
+            of the product of y and the integrating factor.
+          </p>
+        </div>
+        <div class="step">
+          <h3>Find the General Solution</h3>
+          <p>
+            Integrate the resulting equation and
+            include the arbitrary constant.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <h3>Worked Example</h3>
+      <p>Solve:</p>
+      <div class="formula">dy/dx + y = 1</div>
+      <div class="formula">P(x) = 1, Q(x) = 1</div>
+      <div class="formula">IF = e<sup>∫1 dx</sup> = eˣ</div>
+      <div class="formula">
+        eˣ dy/dx + eˣy = eˣ
+      </div>
+      <div class="formula">
+        d/dx(yeˣ) = eˣ
+      </div>
+      <div class="formula">
+        yeˣ = eˣ + C
+      </div>
+      <div class="formula">
+        <strong>y = 1 + Ce⁻ˣ</strong>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="section" id="applications">
+  <div class="section-heading">
+    <small>06 / Engineering and Space Science</small>
+    <h2>Applications of Differential Equations</h2>
+    <p>
+      Differential equations are mathematical tools
+      used to understand how systems evolve.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Planetary Motion</h3>
+      <p>
+        Differential equations describe gravitational
+        motion and are fundamental to mathematical
+        models of planetary orbits.
+      </p>
+      <div class="formula">
+        F = ma
+      </div>
+      <div class="formula">
+        m(d²r/dt²) = F
+      </div>
+      <p>
+        Newton's second law connects acceleration
+        with the force acting on an object.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Population Growth</h3>
+      <p>
+        A simple exponential growth model assumes
+        that the growth rate is proportional to
+        the current population.
+      </p>
+      <div class="formula">
+        dP/dt = kP
+      </div>
+      <p>
+        Its solution is P(t) = P₀e<sup>kt</sup>.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Radioactive Decay</h3>
+      <p>
+        The rate of decrease of a radioactive
+        quantity is proportional to the amount
+        remaining in a simplified decay model.
+      </p>
+      <div class="formula">
+        dN/dt = -λN
+      </div>
+      <p>
+        Solution: N(t) = N₀e<sup>-λt</sup>.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Heat Transfer</h3>
+      <p>
+        Newton's law of cooling describes how
+        temperature changes when an object
+        exchanges heat with its surroundings.
+      </p>
+      <div class="formula">
+        dT/dt = -k(T - Tₐ)
+      </div>
+      <p>
+        Here, Tₐ is the surrounding temperature
+        and k is a positive constant.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Electrical Circuits</h3>
+      <p>
+        Differential equations can model current
+        and voltage changes in electrical circuits
+        containing resistors, capacitors and inductors.
+      </p>
+      <div class="formula">
+        L(dI/dt) + RI = V
+      </div>
+      <p>
+        This represents a simplified series
+        RL circuit with constant applied voltage.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Satellite Dynamics</h3>
+      <p>
+        Differential equations are used to model
+        the changing position and velocity of
+        satellites under gravitational forces.
+      </p>
+      <div class="formula">
+        d²r/dt² = -μr/|r|³
+      </div>
+      <p>
+        This is the idealized two-body gravitational
+        equation for orbital motion.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE LAB -->
+<section class="section" id="calculator">
+  <div class="section-heading">
+    <small>07 / Interactive Mathematics Lab</small>
+    <h2>Exponential Differential Equation Solver</h2>
+    <p>
+      Experiment with the first-order equation
+      dy/dx = ky and observe how the solution changes
+      with different initial conditions.
+    </p>
+  </div>
+
+  <div class="calculator">
+    <div>
+      <h3>Mission Parameters</h3>
+      <p>
+        Enter the growth constant, initial value
+        and time to calculate the solution.
+      </p>
+
+      <div class="fields">
+        <div class="field">
+          <label for="initial">Initial value (y₀)</label>
+          <input id="initial" type="number" step="any" value="100">
+        </div>
+
+        <div class="field">
+          <label for="rate">Growth constant (k)</label>
+          <input id="rate" type="number" step="any" value="0.2">
+        </div>
+
+        <div class="field">
+          <label for="time">Time (t)</label>
+          <input id="time" type="number" step="any" value="5" min="0">
+        </div>
+      </div>
+
+      <button class="action" id="calculateBtn">
+        Solve Equation ↗
+      </button>
+    </div>
+
+    <div>
+      <h3>Mathematical Output</h3>
+      <p>
+        The general solution of the equation is:
+      </p>
+
+      <div class="formula">
+        y(t) = y₀e<sup>kt</sup>
+      </div>
+
+      <div class="result" id="solverResult" aria-live="polite">
+        <strong>Calculated Result</strong>
+        Waiting for calculation...
+      </div>
+
+      <div class="result" id="solverWorking" aria-live="polite">
+        <strong>Step-by-Step Working</strong>
+        Enter your values and solve the equation.
+      </div>
+
+      <div class="note">
+        This is a simplified exponential model.
+        A positive k represents growth, while
+        a negative k represents decay.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <div class="section-heading">
+    <small>08 / Knowledge Check</small>
+    <h2>Test Your Understanding</h2>
+    <p>
+      Complete the final mathematical knowledge check.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Question 01</h3>
+    <p>
+      What is the order of the differential equation?
+    </p>
+
+    <div class="formula">
+      d²y/dx² + 4dy/dx + 3y = 0
+    </div>
+
+    <button class="quiz-option" data-answer="wrong">
+      A. First Order
+    </button>
+
+    <button class="quiz-option" data-answer="correct">
+      B. Second Order
+    </button>
+
+    <button class="quiz-option" data-answer="wrong">
+      C. Third Order
+    </button>
+
+    <button class="quiz-option" data-answer="wrong">
+      D. Fourth Order
+    </button>
+
+    <div id="quiz-feedback" aria-live="polite">
+      Select an answer to see your result.
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section" id="summary">
+  <div class="section-heading">
+    <small>09 / Mission Summary</small>
+    <h2>What You Explored</h2>
+    <p>
+      Review the important concepts covered in
+      the final unit.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <h3>Differential Equation Fundamentals</h3>
+        <p>
+          Understood equations involving unknown functions
+          and their derivatives.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Order and Degree</h3>
+        <p>
+          Learned how to classify differential equations.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Types of Equations</h3>
+        <p>
+          Explored ordinary, partial, linear
+          and nonlinear differential equations.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Variable Separable Method</h3>
+        <p>
+          Learned how to separate variables
+          and integrate both sides.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Integrating Factor Method</h3>
+        <p>
+          Studied the solution procedure for
+          first-order linear differential equations.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Engineering Applications</h3>
+        <p>
+          Connected differential equations with
+          motion, heat, electrical systems,
+          growth and space science.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLETION -->
+<section class="section" id="completion">
+  <div class="completion">
+    <div class="symbol">🌌</div>
+    <small class="eyebrow">MISSION ACCOMPLISHED</small>
+    <h2>Five Units. One Universe.</h2>
+
+    <p>
+      You have reached the end of the U23MA102
+      Calculus for Engineers learning sequence.
+      From matrices to differential equations,
+      mathematics provides the foundation for
+      understanding the structures and dynamics
+      of the universe.
+    </p>
+
+    <div class="hero-meta" style="justify-content:center">
+      <span class="pill">UNIT 01 — MATRICES</span>
+      <span class="pill">UNIT 02 — DIFFERENTIAL CALCULUS</span>
+      <span class="pill">UNIT 03 — MULTIVARIABLE CALCULUS</span>
+      <span class="pill">UNIT 04 — INTEGRAL CALCULUS</span>
+      <span class="pill">UNIT 05 — DIFFERENTIAL EQUATIONS</span>
+    </div>
+
+    <p style="margin-top:24px;color:var(--cyan);font-weight:800">
+      SPACECORE X · EXPLORE BEYOND LIMITS
+    </p>
+  </div>
+</section>
+
+<!-- NAVIGATION -->
+<div class="unit-nav">
+  <a href="unit-4-integral-calculus.html">
+    ← Previous: Unit 04
+  </a>
+  <a href="../mathematics.html">
+    Return to Mathematics →
+  </a>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SPACECORE X</strong>
+    <p>Mathematics meets the mysteries of the universe.</p>
+    <p>Designed &amp; Developed by OCTANE DEMONS · 2026</p>
+    <p>U23MA102 · Calculus for Engineers · Nehru Institute of Technology</p>
+  </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+/* NUMBER FORMATTER */
+function cleanNumber(value){
+  if(Math.abs(value) < 1e-12) return "0";
+  return Number(value.toPrecision(9)).toString();
+}
+
+/* EXPONENTIAL DIFFERENTIAL EQUATION SOLVER */
+function solveEquation(){
+
+  const y0 = Number(document.getElementById("initial").value);
+  const k = Number(document.getElementById("rate").value);
+  const t = Number(document.getElementById("time").value);
+
+  const result = document.getElementById("solverResult");
+  const working = document.getElementById("solverWorking");
+
+  if(
+    !Number.isFinite(y0) ||
+    !Number.isFinite(k) ||
+    !Number.isFinite(t) ||
+    t < 0
+  ){
+    result.innerHTML =
+      "<strong>Invalid Input</strong>Please enter valid numbers. Time must be non-negative.";
+
+    working.innerHTML =
+      "<strong>Working</strong>Check all three input fields.";
+
+    return;
+  }
+
+  const exponent = k*t;
+  const exponential = Math.exp(exponent);
+  const answer = y0*exponential;
+
+  if(!Number.isFinite(answer)){
+    result.innerHTML =
+      "<strong>Calculation Limit</strong>The selected values exceed the numerical range.";
+
+    working.innerHTML =
+      "<strong>Working</strong>Try smaller values for the growth constant or time.";
+
+    return;
+  }
+
+  let classification = "Constant model";
+
+  if(k > 0) classification = "Exponential Growth";
+  else if(k < 0) classification = "Exponential Decay";
+
+  result.innerHTML =
+    "<strong>Calculated Result</strong>" +
+    "y(" + cleanNumber(t) + ") = " +
+    cleanNumber(answer) +
+    "<br><br>Model: " + classification;
+
+  working.innerHTML =
+    "<strong>Step-by-Step Working</strong>" +
+    "General solution: y(t) = y₀eᵏᵗ" +
+    "<br>Substitute values: y(t) = " +
+    cleanNumber(y0) + " × e^(" +
+    cleanNumber(k) + " × " +
+    cleanNumber(t) + ")" +
+    "<br>Exponent = " + cleanNumber(exponent) +
+    "<br>Exponential factor = " + cleanNumber(exponential) +
+    "<br><br><strong>Final Answer = " +
+    cleanNumber(answer) + "</strong>";
+}
+
+document.getElementById("calculateBtn")
+  .addEventListener("click", solveEquation);
+
+["initial","rate","time"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown",event => {
+    if(event.key === "Enter") solveEquation();
+  });
+});
+
+solveEquation();
+
+/* KNOWLEDGE CHECK */
+const quizOptions = document.querySelectorAll(".quiz-option");
+const feedback = document.getElementById("quiz-feedback");
+
+let quizAnswered = false;
+
+quizOptions.forEach(option => {
+
+  option.addEventListener("click", () => {
+
+    if(quizAnswered) return;
+
+    quizAnswered = true;
+
+    const isCorrect =
+      option.dataset.answer === "correct";
+
+    option.classList.add(
+      isCorrect ? "correct" : "wrong"
+    );
+
+    if(isCorrect){
+
+      feedback.textContent =
+        "Correct! The highest derivative is the second derivative, so the order is 2.";
+
+      feedback.style.color = "#4ade80";
+
+    }else{
+
+      feedback.textContent =
+        "Not quite. The highest derivative is d²y/dx², which makes the order 2.";
+
+      feedback.style.color = "#fb9aaa";
+
+      quizOptions.forEach(item => {
+        if(item.dataset.answer === "correct"){
+          item.classList.add("correct");
+        }
+      });
+
+    }
+
+  });
+
+});
+</script>
+
+</body>
+</html>
