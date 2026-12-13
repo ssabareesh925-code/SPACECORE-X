@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Explore exoplanets, planet detection, habitability and the mathematics of distant worlds.">
+<title>Exoplanet Discovery Lab | SPACECORE X</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050914;
+ --panel:#0b1426;
+ --panel2:#101e36;
+ --cyan:#61e5ff;
+ --blue:#579cff;
+ --purple:#a58aff;
+ --gold:#ffc978;
+ --white:#edf5ff;
+ --muted:#93a7c0;
+ --line:rgba(120,175,255,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+#stars{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+ pointer-events:none;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(5,9,20,.92);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+nav{
+ max-width:1250px;
+ margin:auto;
+ padding:18px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-family:Orbitron,sans-serif;
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.logo span{color:var(--cyan)}
+.nav-link{
+ color:var(--cyan);
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+.hero{
+ min-height:610px;
+ padding:100px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 45%,rgba(79,91,190,.23),transparent 55%),
+ radial-gradient(ellipse at 20% 20%,rgba(36,139,190,.13),transparent 50%);
+}
+.hero-content{max-width:920px}
+.eyebrow{
+ color:var(--cyan);
+ font-family:Orbitron,sans-serif;
+ font-size:10px;
+ letter-spacing:4px;
+ margin-bottom:25px;
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(36px,7vw,76px);
+ line-height:1.2;
+ background:linear-gradient(100deg,#fff,#6bdfff,#a58aff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.hero p{
+ max-width:700px;
+ margin:25px auto;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+}
+.hero-stats{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:45px;
+ margin-top:45px;
+}
+.stat strong{
+ display:block;
+ font-family:Orbitron,sans-serif;
+ font-size:23px;
+ color:var(--cyan);
+}
+.stat span{
+ display:block;
+ margin-top:8px;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:2px;
+}
+.container{
+ max-width:1180px;
+ margin:auto;
+ padding:75px 5%;
+}
+.section-tag{
+ color:var(--cyan);
+ font-family:Orbitron,sans-serif;
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:15px;
+}
+.section-title{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(23px,4vw,35px);
+ line-height:1.4;
+ margin-bottom:15px;
+}
+.description{
+ max-width:800px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+ margin-bottom:35px;
+}
+.intro-grid{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:25px;
+ align-items:center;
+}
+.panel{
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:28px;
+}
+.panel h3{
+ font-family:Orbitron,sans-serif;
+ font-size:15px;
+ margin-bottom:15px;
+}
+.panel p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+.planet-scene{
+ min-height:280px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:radial-gradient(circle,rgba(74,108,220,.17),transparent 70%);
+}
+.star{
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff5cf,#ffca75 35%,#ff813d 75%);
+ box-shadow:0 0 45px rgba(255,185,90,.65),0 0 100px rgba(255,160,70,.25);
+}
+.planet-orbit{
+ position:absolute;
+ width:270px;
+ height:105px;
+ border:1px solid rgba(100,220,255,.55);
+ border-radius:50%;
+ transform:rotate(-20deg);
+}
+.planet{
+ position:absolute;
+ width:24px;
+ height:24px;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,#b4f0ff,#3982d5 65%,#152b62);
+ box-shadow:0 0 20px rgba(80,170,255,.6);
+ top:83px;
+ right:65px;
+}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+.info-card{
+ padding:25px;
+ border-radius:10px;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#101c34,#080e1c);
+ transition:.25s;
+}
+.info-card:hover{
+ transform:translateY(-4px);
+ border-color:rgba(97,229,255,.5);
+}
+.info-icon{font-size:28px;margin-bottom:18px}
+.info-card h3{
+ font-family:Orbitron,sans-serif;
+ font-size:13px;
+ margin-bottom:12px;
+}
+.info-card p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.85;
+}
+.math{
+ margin-top:15px;
+ padding:13px;
+ border-left:2px solid var(--purple);
+ background:rgba(165,138,255,.07);
+ color:#d4d9ff;
+ font-size:12px;
+ line-height:1.8;
+}
+.lab-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.lab{
+ background:linear-gradient(145deg,#101d37,#080e1d);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:30px;
+}
+.lab h3{
+ font-family:Orbitron,sans-serif;
+ font-size:15px;
+ margin-bottom:13px;
+}
+.lab>p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:20px;
+}
+.control{margin:22px 0}
+.control label{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ color:#d5e3f6;
+ font-size:11px;
+ margin-bottom:12px;
+}
+.control output{color:var(--cyan);font-weight:700}
+input[type=range]{
+ width:100%;
+ accent-color:var(--cyan);
+ cursor:pointer;
+}
+.result{
+ margin-top:22px;
+ padding:22px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#050b19;
+}
+.result small{
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:2px;
+}
+.result strong{
+ display:block;
+ color:var(--cyan);
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(21px,3vw,30px);
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
+.result p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+ margin-top:10px;
+}
+.diagram{
+ margin-top:20px;
+ min-height:135px;
+ border-radius:8px;
+ background:radial-gradient(circle at 50% 50%,rgba(255,190,100,.08),transparent 65%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+.diagram-star{
+ width:75px;
+ height:75px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff7d0,#ffbd65 55%,#e76b39);
+ box-shadow:0 0 35px rgba(255,180,80,.55);
+}
+.diagram-planet{
+ width:17px;
+ height:17px;
+ border-radius:50%;
+ background:#73b9ff;
+ position:absolute;
+ top:59px;
+ left:calc(50% - 8px);
+ box-shadow:0 0 15px #579cff;
+}
+.diagram-caption{
+ position:absolute;
+ bottom:10px;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+}
+.hz-track{
+ height:18px;
+ background:#1c2942;
+ border-radius:20px;
+ margin:25px 0 12px;
+ position:relative;
+ overflow:hidden;
+}
+.hz-zone{
+ position:absolute;
+ height:100%;
+ left:0;
+ width:100%;
+ background:linear-gradient(90deg,#4c82ff,#58e1c5,#d5c36a);
+ opacity:.9;
+}
+.hz-labels{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:9px;
+}
+.warning{
+ margin-top:22px;
+ padding:20px;
+ border-left:3px solid var(--gold);
+ background:rgba(255,201,120,.06);
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+.quiz{
+ padding:30px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:linear-gradient(145deg,#101d37,#080e1d);
+}
+.quiz h3{
+ font-family:Orbitron,sans-serif;
+ font-size:15px;
+ margin-bottom:20px;
+}
+.quiz-options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.quiz-options button{
+ padding:15px;
+ background:#0a1427;
+ border:1px solid var(--line);
+ border-radius:7px;
+ color:var(--white);
+ text-align:left;
+ cursor:pointer;
+ font-family:Inter,sans-serif;
+ font-size:12px;
+ transition:.2s;
+}
+.quiz-options button:hover{
+ border-color:var(--cyan);
+ background:#112541;
+}
+#quizFeedback{
+ min-height:25px;
+ color:var(--cyan);
+ font-size:12px;
+ margin-top:20px;
+}
+.source-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:20px;
+}
+.source-list a{
+ color:var(--cyan);
+ font-size:11px;
+ border-bottom:1px solid rgba(97,229,255,.35);
+ padding-bottom:4px;
+}
+footer{
+ padding:35px 5%;
+ border-top:1px solid var(--line);
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ line-height:2;
+}
+@media(max-width:800px){
+ .intro-grid,.lab-grid{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ nav{padding:16px 5%}
+ .logo{font-size:15px}
+ .info-grid,.quiz-options{grid-template-columns:1fr}
+ .container{padding:55px 6%}
+ .panel,.lab{padding:22px}
+ .hero-stats{gap:25px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<header>
+<nav>
+<a href="index.html" class="logo">SPACECORE<span> X</span></a>
+<a href="index.html" class="nav-link">← MAIN CONTROL</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">ASTRONOMY DIVISION / EXOPLANET RESEARCH</div>
+<h1>WORLDS BEYOND</h1>
+<p>
+Discover planets orbiting distant stars. Explore the techniques used
+to detect them, investigate the conditions that may support liquid
+water, and uncover the mathematics behind distant planetary systems.
+</p>
+<div class="hero-stats">
+<div class="stat"><strong>6,000+</strong><span>CONFIRMED EXOPLANETS</span></div>
+<div class="stat"><strong>1</strong><span>KNOWN HOME WORLD</span></div>
+<div class="stat"><strong>∞</strong><span>QUESTIONS REMAIN</span></div>
+</div>
+</div>
+</section>
+
+<main>
+
+<section class="container">
+<div class="section-tag">01 / INTRODUCTION</div>
+<h2 class="section-title">What Are Exoplanets?</h2>
+<p class="description">
+An exoplanet is a planet that orbits a star other than our Sun.
+These distant worlds have a wide range of sizes, temperatures,
+orbital periods and possible compositions.
+</p>
+
+<div class="intro-grid">
+<div class="panel">
+<h3>THE SEARCH FOR OTHER WORLDS</h3>
+<p>
+Exoplanets are difficult to observe because their host stars are
+usually much brighter than the planets themselves. Astronomers
+therefore study small changes in starlight, stellar motion and
+other measurable signals to find and investigate them.
+<br><br>
+A planet's size, mass, orbit and atmosphere can provide clues
+about its nature. No single measurement automatically proves
+that a world supports life.
+</p>
+</div>
+<div class="panel planet-scene">
+<div class="star"></div>
+<div class="planet-orbit"></div>
+<div class="planet"></div>
+</div>
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">02 / PLANETARY CATEGORIES</div>
+<h2 class="section-title">Different Kinds of Worlds</h2>
+<p class="description">
+Scientists classify exoplanets using measured properties such as
+mass, radius, density and atmospheric characteristics.
+</p>
+
+<div class="info-grid">
+<article class="info-card">
+<div class="info-icon">🌍</div>
+<h3>ROCKY PLANETS</h3>
+<p>Worlds with solid surfaces and compositions containing rock and metal. Their sizes can be comparable to Earth.</p>
+</article>
+<article class="info-card">
+<div class="info-icon">🔥</div>
+<h3>HOT JUPITERS</h3>
+<p>Gas-giant planets that orbit very close to their host stars. Some have extremely short orbital periods.</p>
+</article>
+<article class="info-card">
+<div class="info-icon">🌫️</div>
+<h3>MINI-NEPTUNES</h3>
+<p>Planets larger than Earth but smaller than Neptune, often with substantial gaseous envelopes.</p>
+</article>
+<article class="info-card">
+<div class="info-icon">🌊</div>
+<h3>WATER-RICH CANDIDATES</h3>
+<p>Some planets may contain significant amounts of water or volatile materials, although their actual composition can be difficult to determine.</p>
+</article>
+<article class="info-card">
+<div class="info-icon">❄️</div>
+<h3>ICE GIANTS</h3>
+<p>Worlds whose bulk composition may include substantial volatile materials. Their classification depends on their measured properties.</p>
+</article>
+<article class="info-card">
+<div class="info-icon">🌌</div>
+<h3>ROGUE PLANETS</h3>
+<p>Planetary-mass objects that travel through space without being gravitationally bound to a host star.</p>
+</article>
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">03 / DETECTION TECHNOLOGY</div>
+<h2 class="section-title">How Do We Find Them?</h2>
+<p class="description">
+Astronomers use several complementary techniques. Each method
+reveals different information about a distant planetary system.
+</p>
+
+<div class="info-grid">
+<article class="info-card">
+<div class="info-icon">📉</div>
+<h3>TRANSIT METHOD</h3>
+<p>Measures a small decrease in a star's brightness when a planet passes in front of it from our viewpoint.</p>
+<div class="math">
+Transit depth ≈ (Planet radius / Star radius)²
+</div>
+</article>
+
+<article class="info-card">
+<div class="info-icon">〰️</div>
+<h3>RADIAL VELOCITY</h3>
+<p>Measures changes in a star's spectrum caused by its motion towards and away from the observer as it responds to an orbiting planet.</p>
+<div class="math">
+Doppler shift → stellar motion → planetary clues
+</div>
+</article>
+
+<article class="info-card">
+<div class="info-icon">🔭</div>
+<h3>DIRECT IMAGING</h3>
+<p>Attempts to capture light from a planet itself while reducing the much brighter glare of its host star.</p>
+<div class="math">
+Light collection + contrast control + image analysis
+</div>
+</article>
+
+<article class="info-card">
+<div class="info-icon">🪞</div>
+<h3>MICROLENSING</h3>
+<p>Uses the gravitational lensing effect of a foreground star system to magnify light from a more distant background star.</p>
+<div class="math">
+Gravity changes the path of light.
+</div>
+</article>
+
+<article class="info-card">
+<div class="info-icon">📍</div>
+<h3>ASTROMETRY</h3>
+<p>Measures tiny changes in a star's apparent position that may be caused by an orbiting planet.</p>
+<div class="math">
+Position measurements over time
+</div>
+</article>
+
+<article class="info-card">
+<div class="info-icon">🌈</div>
+<h3>SPECTROSCOPY</h3>
+<p>Studies light at different wavelengths. Atmospheric observations can reveal clues about molecules and temperature.</p>
+<div class="math">
+Light spectrum → absorption features → atmospheric clues
+</div>
+</article>
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">04 / MATHEMATICAL LAB</div>
+<h2 class="section-title">Transit Depth Calculator</h2>
+<p class="description">
+Explore how a planet's size relative to its star affects the
+fraction of starlight blocked during a simplified central transit.
+</p>
+
+<div class="lab-grid">
+<div class="lab">
+<h3>INPUT PARAMETERS</h3>
+<p>Adjust the illustrative radii using Earth-radius and Sun-radius units.</p>
+
+<div class="control">
+<label for="planetRadius">
+Planet radius <output id="planetRadiusOut">1.00</output> Earth radii
+</label>
+<input id="planetRadius" type="range" min="0.5" max="20" step="0.5" value="1">
+</div>
+
+<div class="control">
+<label for="starRadius">
+Star radius <output id="starRadiusOut">1.00</output> Sun radii
+</label>
+<input id="starRadius" type="range" min="0.2" max="2" step="0.05" value="1">
+</div>
+
+<div class="diagram">
+<div class="diagram-star"></div>
+<div class="diagram-planet" id="diagramPlanet"></div>
+<div class="diagram-caption">SIMPLIFIED TRANSIT ILLUSTRATION</div>
+</div>
+</div>
+
+<div class="lab">
+<h3>CALCULATED RESULT</h3>
+<p>
+For a planet crossing the stellar disk, the approximate transit
+depth is the ratio of the projected planetary area to stellar area.
+</p>
+<div class="result">
+<small>ESTIMATED TRANSIT DEPTH</small>
+<strong id="transitResult">0.0084%</strong>
+<p id="transitExplanation">A small fraction of the star's light is blocked in this simplified model.</p>
+</div>
+<div class="math">
+δ ≈ (R<sub>p</sub> / R<sub>s</sub>)²
+<br><br>
+R<sub>p</sub> = planet radius<br>
+R<sub>s</sub> = star radius<br>
+δ = fractional transit depth
+</div>
+</div>
+</div>
+
+<div class="warning">
+Model limitation: This calculator assumes a simple central transit,
+uniform stellar brightness and no additional light sources. Real
+transit light curves also depend on stellar limb darkening, orbital
+geometry, atmospheric effects and observational noise.
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">05 / HABITABILITY RESEARCH</div>
+<h2 class="section-title">The Habitable Zone</h2>
+<p class="description">
+The habitable zone is the range of distances from a star where
+liquid water could potentially exist on a planet's surface,
+provided it has suitable atmospheric conditions.
+</p>
+
+<div class="lab-grid">
+<div class="lab">
+<h3>STELLAR LUMINOSITY LAB</h3>
+<p>
+Adjust the star's luminosity relative to the Sun. This simplified
+model estimates how the habitable-zone distance scales with
+stellar luminosity.
+</p>
+<div class="control">
+<label for="luminosity">
+Star luminosity <output id="luminosityOut">1.00</output> × Sun
+</label>
+<input id="luminosity" type="range" min="0.1" max="4" step="0.1" value="1">
+</div>
+<div class="result">
+<small>ILLUSTRATIVE HABITABLE-ZONE RANGE</small>
+<strong id="hzResult">0.95 – 1.67 AU</strong>
+<p id="hzDescription">Estimated distance range for the simplified solar-luminosity model.</p>
+</div>
+</div>
+
+<div class="lab">
+<h3>THE MATHEMATICS</h3>
+<p>
+For a simplified comparison using fixed solar reference boundaries,
+the characteristic distance scales with the square root of
+stellar luminosity.
+</p>
+<div class="math">
+d ∝ √L
+<br><br>
+d<sub>inner</sub> ≈ 0.95√L AU
+<br>
+d<sub>outer</sub> ≈ 1.67√L AU
+</div>
+<p style="margin-top:18px">
+L = stellar luminosity relative to the Sun.<br>
+AU = average Earth-Sun distance.
+</p>
+</div>
+</div>
+
+<div class="warning">
+Important: This is an educational scaling model, not a precise
+habitability prediction. Real habitable-zone boundaries depend
+on stellar spectrum, atmospheric composition, clouds, planetary
+rotation and climate processes. Being in the habitable zone does
+not prove that a planet has life or even surface liquid water.
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">06 / KNOWLEDGE CHECK</div>
+<h2 class="section-title">Mission Knowledge Test</h2>
+<p class="description">
+Test your understanding of exoplanet detection and the mathematics
+used in planetary research.
+</p>
+
+<div class="quiz">
+<h3>Which method detects a planet by measuring a small dip in its host star's brightness?</h3>
+<div class="quiz-options">
+<button type="button" data-answer="wrong">Direct imaging</button>
+<button type="button" data-answer="correct">Transit method</button>
+<button type="button" data-answer="wrong">Astrometry</button>
+<button type="button" data-answer="wrong">Microlensing</button>
+</div>
+<div id="quizFeedback" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="container">
+<div class="section-tag">07 / RESEARCH ARCHIVE</div>
+<h2 class="section-title">Explore Scientific Sources</h2>
+<p class="description">
+Continue learning through official astronomy research and
+educational resources.
+</p>
+<div class="source-list">
+<a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanets ↗</a>
+<a href="https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" target="_blank" rel="noopener">Detection Methods ↗</a>
+<a href="https://science.nasa.gov/exoplanets/habitable-zone/" target="_blank" rel="noopener">Habitable Zone ↗</a>
+<a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive ↗</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+SPACECORE X · EXOPLANET DISCOVERY LAB<br>
+OCTANE DEMONS · NEHRU INSTITUTE OF TECHNOLOGY<br>
+DESIGNED & DEVELOPED BY SABARISH P · 2026
+</footer>
+
+<script>
+/* STAR FIELD */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resizeStars(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ stars=Array.from(
+  {length:Math.min(180,Math.floor(window.innerWidth/5))},
+  ()=>({
+   x:Math.random()*canvas.width,
+   y:Math.random()*canvas.height,
+   r:Math.random()*1.4+.2,
+   phase:Math.random()*Math.PI*2
+  })
+ );
+}
+function drawStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  const alpha=.25+Math.abs(Math.sin(s.phase))*.6;
+  s.phase+=.008;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(185,220,255,${alpha})`;
+  ctx.fill();
+ });
+ requestAnimationFrame(drawStars);
+}
+window.addEventListener("resize",resizeStars);
+resizeStars();
+drawStars();
+
+/* TRANSIT CALCULATOR */
+const earthRadius=document.getElementById("planetRadius");
+const sunRadius=document.getElementById("starRadius");
+
+function updateTransit(){
+ const rp=Number(earthRadius.value);
+ const rs=Number(sunRadius.value);
+
+ document.getElementById("planetRadiusOut").textContent=rp.toFixed(2);
+ document.getElementById("starRadiusOut").textContent=rs.toFixed(2);
+
+ // Earth radius / solar radius ≈ 0.0091577
+ const radiusRatio=(rp*0.0091577)/rs;
+ const depth=radiusRatio*radiusRatio*100;
+
+ document.getElementById("transitResult").textContent=
+  depth.toFixed(5)+"%";
+
+ document.getElementById("transitExplanation").textContent=
+  "Approximately "+depth.toFixed(5)+
+  "% of the star's projected light is blocked in this simplified model.";
+
+ const size=Math.max(8,Math.min(35,rp*1.1));
+ document.getElementById("diagramPlanet").style.width=size+"px";
+ document.getElementById("diagramPlanet").style.height=size+"px";
+}
+earthRadius.addEventListener("input",updateTransit);
+sunRadius.addEventListener("input",updateTransit);
+updateTransit();
+
+/* HABITABLE ZONE ESTIMATOR */
+const luminosity=document.getElementById("luminosity");
+
+function updateHabitableZone(){
+ const L=Number(luminosity.value);
+ const factor=Math.sqrt(L);
+ const inner=.95*factor;
+ const outer=1.67*factor;
+
+ document.getElementById("luminosityOut").textContent=L.toFixed(2);
+ document.getElementById("hzResult").textContent=
+  inner.toFixed(2)+" – "+outer.toFixed(2)+" AU";
+
+ document.getElementById("hzDescription").textContent=
+  "Illustrative range around a star with "+L.toFixed(2)+
+  " times the Sun's luminosity.";
+}
+luminosity.addEventListener("input",updateHabitableZone);
+updateHabitableZone();
+
+/* KNOWLEDGE CHECK */
+document.querySelectorAll(".quiz-options button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const feedback=document.getElementById("quizFeedback");
+  if(button.dataset.answer==="correct"){
+   feedback.textContent="Correct! The transit method measures a dip in stellar brightness.";
+  }else{
+   feedback.textContent="Not quite. Think about the method that observes a planet passing in front of its star.";
+  }
+ });
+});
+</script>
+</body>
+</html>
