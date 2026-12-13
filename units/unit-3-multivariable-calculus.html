@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>Unit 03 | Multivariable Calculus — SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#050b18;--panel:#0b1629;--cyan:#52e5ff;--blue:#658cff;
+--violet:#a68aff;--text:#eaf3ff;--muted:#91a6c3;
+--border:rgba(130,180,255,.17);--green:#62e6ad;--gold:#eacb7a;
+--danger:#ff8194;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:
+radial-gradient(ellipse at 80% 0%,rgba(62,103,190,.16),transparent 38%),
+radial-gradient(ellipse at 10% 35%,rgba(60,200,255,.07),transparent 35%),
+var(--bg);
+color:var(--text);font-family:Inter,sans-serif;line-height:1.7
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.stars{
+position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:
+radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),
+radial-gradient(1px 1px at 100px 120px,#7edfff 99%,transparent),
+radial-gradient(1px 1px at 220px 70px,#fff 99%,transparent),
+radial-gradient(1px 1px at 300px 180px,#a9baff 99%,transparent);
+background-size:350px 250px;opacity:.35
+}
+header{
+position:sticky;top:0;z-index:20;background:rgba(5,11,24,.88);
+backdrop-filter:blur(18px);border-bottom:1px solid var(--border)
+}
+.nav{
+max-width:1250px;margin:auto;padding:15px 5%;
+display:flex;justify-content:space-between;align-items:center;gap:20px
+}
+.logo{font-family:Orbitron,sans-serif;font-size:17px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);font-size:12px}
+.navlinks a:hover{color:var(--cyan)}
+.container{max-width:1150px;margin:auto;padding:0 5%}
+.hero{padding:95px 0 65px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800}
+h1{
+font-family:Orbitron,sans-serif;font-size:clamp(34px,7vw,70px);
+line-height:1.15;margin:20px 0;letter-spacing:-2px
+}
+h1 span{
+background:linear-gradient(100deg,var(--cyan),#a9baff,var(--violet));
+-webkit-background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);max-width:720px;font-size:16px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{
+border:1px solid var(--border);border-radius:30px;padding:7px 13px;
+color:#c3d5f2;font-size:11px;background:rgba(16,31,54,.65)
+}
+.section{padding:55px 0}
+.section-head{margin-bottom:25px}
+.section-head small{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:10px}
+h2{font-family:Orbitron,sans-serif;font-size:clamp(23px,4vw,34px);margin:8px 0}
+h3{font-size:17px;margin-bottom:10px}
+p{color:#b4c4da;margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{
+background:linear-gradient(145deg,rgba(16,31,54,.94),rgba(8,19,35,.95));
+border:1px solid var(--border);border-radius:17px;padding:23px;
+box-shadow:0 15px 40px rgba(0,0,0,.12)
+}
+.card p{font-size:13px}
+.formula{
+background:#050d1b;border:1px solid rgba(82,229,255,.2);
+color:var(--cyan);border-radius:10px;padding:15px;margin:14px 0;
+overflow-x:auto;font-family:monospace;font-size:14px;text-align:center
+}
+.note{
+border-left:3px solid var(--cyan);background:rgba(82,229,255,.06);
+padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0
+}
+.note p{margin:0;font-size:13px}
+.gold{border-left-color:var(--gold);background:rgba(234,203,122,.06)}
+.example{
+margin-top:15px;padding:15px;border-radius:12px;
+background:rgba(5,13,27,.8);border:1px solid var(--border)
+}
+.example strong{color:var(--green)}
+ul{padding-left:20px;color:#b4c4da;font-size:13px}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:11px;text-align:center}
+th{color:var(--cyan);background:rgba(82,229,255,.05)}
+td{color:#c5d4e8}
+.input-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;margin:15px 0
+}
+.input-grid input{
+width:100%;min-width:0;padding:12px;border-radius:8px;
+border:1px solid var(--border);background:#050d1b;color:white
+}
+.btn{
+border:0;border-radius:9px;padding:12px 18px;
+background:linear-gradient(100deg,#27c8ed,#667fff);
+color:#06101e;font-weight:800;font-size:12px
+}
+.btn.secondary{background:#14243c;border:1px solid var(--border);color:var(--text)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.result{
+padding:15px;border-radius:10px;margin-top:15px;
+background:rgba(98,230,173,.07);border:1px solid rgba(98,230,173,.2);
+color:var(--green);min-height:50px;font-size:14px
+}
+.result.error{color:var(--danger);border-color:rgba(255,129,148,.3)}
+.plot-wrap{
+background:#050d1b;border:1px solid var(--border);
+border-radius:12px;padding:12px;margin-top:15px
+}
+canvas{width:100%;height:300px;display:block}
+.progress{height:5px;background:#17243a;border-radius:10px;overflow:hidden}
+.progress span{
+display:block;height:100%;width:60%;
+background:linear-gradient(90deg,var(--cyan),var(--violet))
+}
+.bottom-nav{
+display:flex;justify-content:space-between;gap:12px;
+margin-top:30px;flex-wrap:wrap
+}
+.bottom-nav a{
+border:1px solid var(--border);border-radius:10px;
+padding:12px 16px;font-size:12px;color:var(--cyan)
+}
+footer{
+border-top:1px solid var(--border);margin-top:55px;
+padding:35px 5%;text-align:center
+}
+footer strong{font-family:Orbitron,sans-serif;letter-spacing:2px}
+footer p{font-size:11px}
+@media(max-width:700px){
+.nav{align-items:flex-start;flex-direction:column}
+.navlinks{gap:13px}
+.grid{grid-template-columns:1fr}
+.hero{padding-top:65px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+<nav class="nav">
+<a class="logo" href="../index.html">SPACECORE <span>X</span></a>
+<div class="navlinks">
+<a href="../index.html">HOME</a>
+<a href="../mathematics.html">MATHEMATICS</a>
+<a href="../explorer.html">EXPLORER</a>
+<a href="../calculators.html">CALCULATORS</a>
+<a href="../team.html">TEAM</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero container">
+<div class="eyebrow">MATHEMATICAL KNOWLEDGE ARCHIVE · 003</div>
+<h1>THE DIMENSIONS<br>OF <span>CHANGE.</span></h1>
+<p>
+Explore functions involving multiple independent variables.
+Discover how partial derivatives, gradients, and directional
+derivatives describe changing quantities across multidimensional systems.
+</p>
+<div class="hero-meta">
+<span class="pill">UNIT 03</span>
+<span class="pill">U23MA102</span>
+<span class="pill">CALCULUS FOR ENGINEERS</span>
+<span class="pill">OCTANE DEMONS</span>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>01 / FOUNDATIONS</small>
+<h2>Functions of Several Variables</h2>
+</div>
+<div class="card">
+<p>
+A function of several variables assigns an output to two or more
+independent variables. Such functions are used to describe quantities
+that depend on multiple factors.
+</p>
+<div class="formula">z = f(x,y)</div>
+<p>
+For example, a temperature model may depend on position coordinates
+x and y. A mathematical model of a physical system may depend on
+position, time, and other parameters.
+</p>
+<div class="note">
+<p><b>SPACE CONNECTION:</b> A simplified temperature field around a
+region of space can be represented as a function of spatial coordinates.
+Its derivatives describe how the modelled temperature changes across
+different directions.</p>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>02 / PARTIAL DIFFERENTIATION</small>
+<h2>Partial Derivatives</h2>
+</div>
+<div class="card">
+<p>
+A partial derivative measures the rate of change of a multivariable
+function with respect to one variable while treating the other
+independent variables as constants.
+</p>
+<div class="formula">
+∂z/∂x = fₓ(x,y)<br>
+∂z/∂y = fᵧ(x,y)
+</div>
+<h3>Worked Example</h3>
+<div class="example">
+<strong>Given:</strong>
+<div class="formula">z = x²y + 3xy² + 5</div>
+<strong>Differentiate with respect to x:</strong>
+<p>Treat y as a constant.</p>
+<div class="formula">∂z/∂x = 2xy + 3y²</div>
+<strong>Differentiate with respect to y:</strong>
+<p>Treat x as a constant.</p>
+<div class="formula">∂z/∂y = x² + 6xy</div>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>03 / SECOND ORDER</small>
+<h2>Higher-Order Partial Derivatives</h2>
+</div>
+<div class="card">
+<p>
+Partial derivatives can be differentiated again to obtain
+second-order and higher-order partial derivatives.
+</p>
+<div class="formula">
+∂²z/∂x² &nbsp; | &nbsp; ∂²z/∂y²<br>
+∂²z/∂x∂y &nbsp; | &nbsp; ∂²z/∂y∂x
+</div>
+<p>
+The mixed partial derivatives describe how the rate of change
+with respect to one variable changes as another variable changes.
+</p>
+<div class="note gold">
+<p>
+Under suitable continuity conditions on the second partial
+derivatives, the mixed partial derivatives are equal:
+∂²z/∂x∂y = ∂²z/∂y∂x.
+</p>
+</div>
+<h3>Example</h3>
+<div class="formula">z = x²y³</div>
+<p>First partial derivative with respect to x:</p>
+<div class="formula">zₓ = 2xy³</div>
+<p>Second partial derivative with respect to x:</p>
+<div class="formula">zₓₓ = 2y³</div>
+<p>Mixed partial derivative:</p>
+<div class="formula">zₓᵧ = 6xy²</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>04 / TOTAL DIFFERENTIAL</small>
+<h2>Total Differential</h2>
+</div>
+<div class="card">
+<p>
+The total differential describes the first-order change in a
+function when all its independent variables change.
+</p>
+<div class="formula">
+dz = (∂z/∂x)dx + (∂z/∂y)dy
+</div>
+<p>
+For a function of three independent variables:
+</p>
+<div class="formula">
+du = uₓ dx + uᵧ dy + u_z dz
+</div>
+<div class="note">
+<p>
+The total differential is useful for approximating small changes
+in a multivariable function.
+</p>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>05 / CHAIN RULE</small>
+<h2>Multivariable Chain Rule</h2>
+</div>
+<div class="card">
+<p>
+The chain rule is used when a variable depends on other variables
+that themselves depend on a common independent variable.
+</p>
+<p>Suppose:</p>
+<div class="formula">z = f(x,y), &nbsp; x = x(t), &nbsp; y = y(t)</div>
+<p>Then:</p>
+<div class="formula">
+dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt)
+</div>
+<div class="example">
+<strong>Worked Example</strong>
+<p>Let z = x² + y², where x = 2t and y = 3t.</p>
+<p>Using the chain rule:</p>
+<p>dz/dt = 2x(2) + 2y(3)</p>
+<p>Substitute x = 2t and y = 3t:</p>
+<div class="formula">dz/dt = 8t + 18t = 26t</div>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>06 / GRADIENT</small>
+<h2>The Gradient Vector</h2>
+</div>
+<div class="card">
+<p>
+The gradient of a scalar-valued function is a vector containing
+its first-order partial derivatives.
+</p>
+<div class="formula">
+∇f = (∂f/∂x)i + (∂f/∂y)j
+</div>
+<p>
+For a function of three variables:
+</p>
+<div class="formula">
+∇f = (∂f/∂x)i + (∂f/∂y)j + (∂f/∂z)k
+</div>
+<p>
+The gradient points in the direction of the greatest instantaneous
+increase of a differentiable scalar field. Its magnitude gives the
+maximum directional rate of increase.
+</p>
+<div class="note">
+<p><b>SPACE CONNECTION:</b> Gradients can describe spatial changes
+in modelled scalar fields, including temperature, pressure, and
+gravitational potential.</p>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>07 / DIRECTIONAL DERIVATIVE</small>
+<h2>Rate of Change in a Given Direction</h2>
+</div>
+<div class="card">
+<p>
+A directional derivative measures how quickly a function changes
+at a point in a specified direction.
+</p>
+<div class="formula">
+Dᵤf = ∇f · u
+</div>
+<p>
+Here u is a unit vector in the chosen direction.
+</p>
+<div class="formula">
+u = (a,b)/√(a²+b²)
+</div>
+<div class="example">
+<strong>Example</strong>
+<p>Let f(x,y) = x² + y².</p>
+<p>Then ∇f = (2x,2y).</p>
+<p>At the point (1,2):</p>
+<div class="formula">∇f(1,2) = (2,4)</div>
+<p>For the unit direction u = (3/5,4/5):</p>
+<div class="formula">
+Dᵤf = (2)(3/5) + (4)(4/5) = 22/5
+</div>
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>08 / OPTIMISATION</small>
+<h2>Maxima and Minima</h2>
+</div>
+<div class="card">
+<p>
+Multivariable optimisation studies the maximum and minimum values
+of functions involving two or more independent variables.
+</p>
+<p>For a differentiable function f(x,y), stationary points satisfy:</p>
+<div class="formula">
+∂f/∂x = 0<br>
+∂f/∂y = 0
+</div>
+<p>
+These equations identify candidate stationary points. Further
+analysis is needed to classify them.
+</p>
+<h3>Second Derivative Test</h3>
+<div class="formula">
+D = fₓₓ fᵧᵧ − (fₓᵧ)²
+</div>
+<table>
+<thead><tr><th>Condition</th><th>Classification</th></tr></thead>
+<tbody>
+<tr><td>D &gt; 0 and fₓₓ &gt; 0</td><td>Local minimum</td></tr>
+<tr><td>D &gt; 0 and fₓₓ &lt; 0</td><td>Local maximum</td></tr>
+<tr><td>D &lt; 0</td><td>Saddle point</td></tr>
+<tr><td>D = 0</td><td>Test inconclusive</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>09 / SPACE AND ENGINEERING</small>
+<h2>Applications in Scientific Modelling</h2>
+</div>
+<div class="grid">
+<article class="card">
+<h3>Temperature Fields</h3>
+<p>
+A temperature distribution can be modelled as a function of
+spatial coordinates. Partial derivatives describe local changes
+in different directions.
+</p>
+</article>
+<article class="card">
+<h3>Gravitational Potential</h3>
+<p>
+A scalar potential field can be represented as a multivariable
+function. Its gradient is related to the corresponding field.
+</p>
+</article>
+<article class="card">
+<h3>Engineering Optimisation</h3>
+<p>
+Functions of several variables can model systems with multiple
+design parameters and performance measures.
+</p>
+</article>
+<article class="card">
+<h3>Scientific Simulations</h3>
+<p>
+Multivariable calculus forms part of the mathematical foundation
+of many numerical and physical simulation methods.
+</p>
+</article>
+</div>
+</section>
+
+<section class="container section" id="calculator">
+<div class="section-head">
+<small>10 / INTERACTIVE LABORATORY</small>
+<h2>Partial Derivative Calculator</h2>
+</div>
+<div class="card">
+<p>
+Explore the partial derivatives of the function:
+</p>
+<div class="formula">f(x,y) = ax² + bxy + cy²</div>
+<div class="input-grid">
+<input id="coefA" type="number" step="any" value="2" placeholder="Coefficient a" aria-label="Coefficient a">
+<input id="coefB" type="number" step="any" value="3" placeholder="Coefficient b" aria-label="Coefficient b">
+<input id="coefC" type="number" step="any" value="4" placeholder="Coefficient c" aria-label="Coefficient c">
+<input id="pointX" type="number" step="any" value="1" placeholder="Point x" aria-label="Point x">
+<input id="pointY" type="number" step="any" value="2" placeholder="Point y" aria-label="Point y">
+</div>
+<div class="actions">
+<button class="btn" onclick="calculatePartial()">CALCULATE</button>
+<button class="btn secondary" onclick="resetPartial()">RESET</button>
+</div>
+<div class="result" id="partialResult" aria-live="polite">
+Your partial derivatives will appear here.
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>11 / KNOWLEDGE CHECK</small>
+<h2>Test Your Understanding</h2>
+</div>
+<div class="card">
+<h3>For f(x,y) = x²y, what is ∂f/∂x?</h3>
+<div class="actions">
+<button class="btn secondary" onclick="checkQuiz(1)">2xy</button>
+<button class="btn secondary" onclick="checkQuiz(2)">x²</button>
+<button class="btn secondary" onclick="checkQuiz(3)">2x</button>
+<button class="btn secondary" onclick="checkQuiz(4)">xy²</button>
+</div>
+<div class="result" id="quizResult" aria-live="polite">
+Select an answer to check your understanding.
+</div>
+</div>
+</section>
+
+<section class="container section">
+<div class="section-head">
+<small>12 / UNIT NAVIGATION</small>
+<h2>Continue Your Journey</h2>
+</div>
+<div class="progress"><span></span></div>
+<div class="bottom-nav">
+<a href="unit-2-differential-calculus.html">← Unit 02: Differential Calculus</a>
+<a href="../mathematics.html">Mathematics Hub</a>
+<a href="unit-4-integral-calculus.html">Next: Integral Calculus →</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>SPACECORE <span style="color:var(--cyan)">X</span></strong>
+<p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE.</p>
+<p>UNIT 03 · MULTIVARIABLE CALCULUS · OCTANE DEMONS · 2026</p>
+<p>NEHRU INSTITUTE OF TECHNOLOGY · INFORMATION TECHNOLOGY</p>
+</footer>
+
+<script>
+function numberValue(id){
+  const raw=document.getElementById(id).value.trim();
+  if(raw==="")return null;
+  const value=Number(raw);
+  return Number.isFinite(value)?value:null;
+}
+
+function fmt(value){
+  if(Math.abs(value)<1e-10)value=0;
+  return Number(value.toFixed(6)).toString();
+}
+
+function calculatePartial(){
+  const a=numberValue("coefA");
+  const b=numberValue("coefB");
+  const c=numberValue("coefC");
+  const x=numberValue("pointX");
+  const y=numberValue("pointY");
+  const output=document.getElementById("partialResult");
+
+  if([a,b,c,x,y].some(v=>v===null)){
+    output.classList.add("error");
+    output.textContent="Please enter valid numbers in every field.";
+    return;
+  }
+
+  // f(x,y) = ax² + bxy + cy²
+  // fx = 2ax + by
+  // fy = bx + 2cy
+  const fx=2*a*x+b*y;
+  const fy=b*x+2*c*y;
+  const f=a*x*x+b*x*y+c*y*y;
+
+  output.classList.remove("error");
+  output.innerHTML=
+    "<strong>Function:</strong> f(x,y) = ax² + bxy + cy²"+
+    "<br><strong>At point:</strong> ("+fmt(x)+", "+fmt(y)+")"+
+    "<br><strong>Function value:</strong> "+fmt(f)+
+    "<br><strong>∂f/∂x = 2ax + by:</strong> "+fmt(fx)+
+    "<br><strong>∂f/∂y = bx + 2cy:</strong> "+fmt(fy)+
+    "<br><strong>Gradient:</strong> ("+fmt(fx)+", "+fmt(fy)+")";
+}
+
+function resetPartial(){
+  document.getElementById("coefA").value=2;
+  document.getElementById("coefB").value=3;
+  document.getElementById("coefC").value=4;
+  document.getElementById("pointX").value=1;
+  document.getElementById("pointY").value=2;
+  const output=document.getElementById("partialResult");
+  output.classList.remove("error");
+  output.textContent="Values reset. Press CALCULATE.";
+}
+
+function checkQuiz(answer){
+  const output=document.getElementById("quizResult");
+  if(answer===1){
+    output.classList.remove("error");
+    output.textContent="Correct! Treat y as constant: ∂(x²y)/∂x = 2xy.";
+  }else{
+    output.classList.add("error");
+    output.textContent="Not quite. Keep y constant and differentiate x².";
+  }
+}
+</script>
+</body>
+</html>
