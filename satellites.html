@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030611">
+<title>Satellite Systems | SPACECORE X</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#030611;
+--panel:#0b1428;
+--blue:#59aaff;
+--cyan:#68e5ff;
+--purple:#9a7bff;
+--text:#edf4ff;
+--muted:#91a0b9;
+--border:rgba(125,170,255,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(3,6,17,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+nav{max-width:1250px;margin:auto;padding:19px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.back{color:var(--cyan);font-size:12px}
+.hero{min-height:490px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 20px;background:radial-gradient(ellipse at 50% 50%,rgba(40,105,195,.22),transparent 65%)}
+.tag{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:10px;letter-spacing:4px;margin-bottom:25px}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(35px,7vw,75px);background:linear-gradient(110deg,#fff,#76baff,#a18aff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:25px auto;color:var(--muted);font-size:14px;line-height:1.9}
+.container{max-width:1200px;margin:auto;padding:65px 5%}
+.heading{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,34px);margin-bottom:15px}
+.description{max-width:750px;font-size:13px;line-height:1.9;color:var(--muted);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,#101d38,#080e1d);border:1px solid var(--border);padding:25px;border-radius:9px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.card h3{font-family:Orbitron,sans-serif;font-size:13px;margin-bottom:13px}
+.card p{font-size:12px;color:var(--muted);line-height:1.8}
+.icon{font-size:29px;margin-bottom:18px}
+.label{color:var(--cyan);font-size:10px;letter-spacing:2px;margin-bottom:14px}
+.visual{width:100%;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#09152a}
+.visual img{width:100%;height:330px;object-fit:cover;display:block}
+.equation{background:#050b19;border:1px solid var(--border);border-radius:7px;padding:18px;margin-top:17px;text-align:center;font-family:Georgia,serif;font-size:20px;color:#9edcff;overflow-wrap:anywhere}
+.lab{padding:30px;background:linear-gradient(145deg,#101c39,#090e20);border:1px solid var(--border);border-radius:10px;margin-top:30px}
+.lab h3{font-family:Orbitron,sans-serif;font-size:16px;margin-bottom:15px}
+.lab label{display:block;color:#b7c8df;font-size:12px;margin:18px 0 8px}
+.lab input,.lab select{width:100%;padding:13px;background:#050b19;border:1px solid var(--border);border-radius:5px;color:white;outline:none}
+.lab button{padding:13px 22px;margin-top:20px;background:linear-gradient(110deg,#347fe8,#7359e8);border:0;border-radius:5px;color:white;font-weight:700;cursor:pointer}
+.result{margin-top:20px;padding:18px;background:#050b19;border:1px solid var(--border);border-radius:6px;color:var(--cyan);font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+.note{padding:25px;border-left:3px solid var(--purple);background:#0b1428;color:var(--muted);font-size:12px;line-height:1.9;margin-top:30px}
+footer{border-top:1px solid var(--border);padding:35px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.container{padding:50px 6%}.visual img{height:230px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html" class="logo">SPACECORE<span> X</span></a>
+<a href="index.html" class="back">← MAIN CONTROL</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<div class="tag">SPACECORE X / ENGINEERING DIVISION</div>
+<h1>SATELLITE SYSTEMS</h1>
+<p>
+Discover the technology connecting our planet to space.
+Explore satellite engineering, orbital mechanics, navigation,
+communication and Earth observation.
+</p>
+</div>
+</section>
+
+<main>
+
+<section class="container">
+<div class="heading">01 / Satellite Architecture</div>
+<p class="description">
+A satellite is an engineered spacecraft designed to perform
+specific functions while operating in orbit around a celestial body.
+</p>
+
+<div class="visual">
+<img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200" alt="Earth from space" loading="lazy">
+</div>
+
+<div class="grid" style="margin-top:22px">
+
+<article class="card">
+<div class="icon">⚡</div>
+<h3>POWER SUBSYSTEM</h3>
+<p>Solar panels, batteries and power management systems provide electrical energy to satellite equipment.</p>
+</article>
+
+<article class="card">
+<div class="icon">📡</div>
+<h3>COMMUNICATION SUBSYSTEM</h3>
+<p>Antennas, transmitters and receivers exchange information with ground stations and other spacecraft.</p>
+</article>
+
+<article class="card">
+<div class="icon">🧭</div>
+<h3>ATTITUDE CONTROL</h3>
+<p>Sensors and actuators help determine and control satellite orientation.</p>
+</article>
+
+<article class="card">
+<div class="icon">💻</div>
+<h3>ONBOARD COMPUTERS</h3>
+<p>Computing systems manage commands, data processing and spacecraft operations.</p>
+</article>
+
+<article class="card">
+<div class="icon">🌡️</div>
+<h3>THERMAL CONTROL</h3>
+<p>Thermal systems manage the extreme temperature conditions experienced in space.</p>
+</article>
+
+<article class="card">
+<div class="icon">🔭</div>
+<h3>PAYLOAD</h3>
+<p>The mission-specific instruments perform observations, communication or scientific experiments.</p>
+</article>
+
+</div>
+</section>
+
+<section class="container">
+<div class="heading">02 / Satellite Classifications</div>
+<p class="description">
+Satellites are classified by their purpose, operating altitude
+and orbital characteristics.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">COMMUNICATION</div>
+<h3>COMMUNICATION SATELLITES</h3>
+<p>Relay television, telephone, internet and other communication signals across large geographical regions.</p>
+</article>
+
+<article class="card">
+<div class="label">EARTH SCIENCE</div>
+<h3>EARTH OBSERVATION</h3>
+<p>Collect images and measurements used in agriculture, environmental monitoring, mapping and disaster assessment.</p>
+</article>
+
+<article class="card">
+<div class="label">NAVIGATION</div>
+<h3>NAVIGATION SATELLITES</h3>
+<p>Provide positioning, navigation and timing services. Examples include GPS and India's NavIC.</p>
+</article>
+
+<article class="card">
+<div class="label">METEOROLOGY</div>
+<h3>WEATHER SATELLITES</h3>
+<p>Observe cloud systems, atmospheric conditions and weather patterns.</p>
+</article>
+
+<article class="card">
+<div class="label">ASTRONOMY</div>
+<h3>SPACE TELESCOPES</h3>
+<p>Observe celestial objects without many of the distortions caused by Earth's atmosphere.</p>
+</article>
+
+<article class="card">
+<div class="label">SCIENTIFIC RESEARCH</div>
+<h3>RESEARCH SATELLITES</h3>
+<p>Investigate Earth's environment, space weather and other scientific phenomena.</p>
+</article>
+
+</div>
+</section>
+
+<section class="container">
+<div class="heading">03 / Orbital Classifications</div>
+<p class="description">
+Different orbital regions are selected according to satellite
+mission requirements.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">LOW EARTH ORBIT</div>
+<h3>LEO</h3>
+<div class="equation">Approximately 160–2,000 km</div>
+<p>Used by many Earth observation satellites, crewed spacecraft and low-latency communication constellations.</p>
+</article>
+
+<article class="card">
+<div class="label">MEDIUM EARTH ORBIT</div>
+<h3>MEO</h3>
+<div class="equation">Above LEO and below GEO</div>
+<p>Used by navigation constellations such as GPS.</p>
+</article>
+
+<article class="card">
+<div class="label">GEOSTATIONARY ORBIT</div>
+<h3>GEO</h3>
+<div class="equation">Approximately 35,786 km</div>
+<p>A circular equatorial orbit with a period equal to Earth's sidereal rotation period.</p>
+</article>
+
+</div>
+
+<div class="note">
+Orbital altitude is measured above Earth's surface. The orbital
+radius used in gravitational calculations is measured from
+Earth's centre, so Earth's mean radius must be added to altitude.
+</div>
+</section>
+
+<section class="container">
+<div class="heading">04 / Orbital Mechanics</div>
+<p class="description">
+Orbital mechanics applies mathematical and physical principles
+to understand the movement of objects under gravitational influence.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">GRAVITATION</div>
+<h3>NEWTON'S LAW</h3>
+<div class="equation">F = GMm/r²</div>
+<p>Describes the gravitational attraction between two masses.</p>
+</article>
+
+<article class="card">
+<div class="label">ORBITAL VELOCITY</div>
+<h3>CIRCULAR ORBIT</h3>
+<div class="equation">v = √(GM/r)</div>
+<p>Ideal circular orbital speed for a satellite around a central body.</p>
+</article>
+
+<article class="card">
+<div class="label">ORBITAL PERIOD</div>
+<h3>KEPLER'S LAW</h3>
+<div class="equation">T = 2π√(r³/GM)</div>
+<p>Period of an ideal circular orbit around a central body.</p>
+</article>
+
+</div>
+</section>
+
+<section class="container">
+<div class="heading">05 / Orbital Calculator</div>
+<p class="description">
+Explore the relationship between orbital altitude, velocity
+and orbital period for an ideal circular orbit around Earth.
+</p>
+
+<div class="lab">
+<h3>EARTH ORBIT SIMULATOR</h3>
+
+<label>Orbital altitude above Earth's surface (km)</label>
+<input type="number" id="altitude" value="400" min="0" max="100000" step="10">
+
+<button onclick="calculateOrbit()">CALCULATE ORBIT</button>
+
+<div class="result" id="result">
+Enter an orbital altitude and calculate the ideal orbit.
+</div>
+</div>
+
+<div class="note">
+This calculator uses a simplified two-body Newtonian model
+with Earth's standard gravitational parameter. It does not
+simulate atmospheric drag, perturbations or spacecraft propulsion.
+</div>
+</section>
+
+<section class="container">
+<div class="heading">06 / Satellite Communication</div>
+<p class="description">
+Satellite communication enables information transfer between
+spacecraft and ground infrastructure.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="icon">📤</div>
+<h3>UPLINK</h3>
+<p>A ground station transmits a signal towards a satellite.</p>
+</article>
+
+<article class="card">
+<div class="icon">🛰️</div>
+<h3>TRANSPONDER</h3>
+<p>Satellite communication equipment receives, processes and relays signals.</p>
+</article>
+
+<article class="card">
+<div class="icon">📥</div>
+<h3>DOWNLINK</h3>
+<p>The satellite transmits information to a receiving station or user terminal.</p>
+</article>
+
+</div>
+</section>
+
+<section class="container">
+<div class="heading">07 / Space Technology & India</div>
+<p class="description">
+India has developed major capabilities in satellite engineering,
+launch vehicles, navigation and planetary exploration.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">EARTH OBSERVATION</div>
+<h3>IRS PROGRAMME</h3>
+<p>India's remote sensing satellite programme supports resource management and Earth observation.</p>
+</article>
+
+<article class="card">
+<div class="label">NAVIGATION</div>
+<h3>NAVIC</h3>
+<p>India's regional satellite navigation system provides positioning and timing services.</p>
+</article>
+
+<article class="card">
+<div class="label">COMMUNICATION</div>
+<h3>INSAT / GSAT</h3>
+<p>Satellite programmes supporting communication, broadcasting and meteorological applications.</p>
+</article>
+
+<article class="card">
+<div class="label">LUNAR EXPLORATION</div>
+<h3>CHANDRAYAAN</h3>
+<p>India's lunar exploration programme has advanced knowledge of the Moon.</p>
+</article>
+
+<article class="card">
+<div class="label">MARS EXPLORATION</div>
+<h3>MANGALYAAN</h3>
+<p>India's Mars Orbiter Mission demonstrated interplanetary mission capabilities.</p>
+</article>
+
+<article class="card">
+<div class="label">LAUNCH TECHNOLOGY</div>
+<h3>ISRO LAUNCH VEHICLES</h3>
+<p>Launch vehicle programmes support the deployment of satellites and exploration spacecraft.</p>
+</article>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+SPACECORE X · SATELLITE SYSTEMS DIVISION<br>
+OCTANE DEMONS · NEHRU INSTITUTE OF TECHNOLOGY<br>
+DESIGNED & DEVELOPED BY SABARISH P · 2026
+</footer>
+
+<script>
+function calculateOrbit(){
+
+const altitude=Number(document.getElementById("altitude").value);
+
+const result=document.getElementById("result");
+
+const earthRadius=6371000;
+const mu=3.986004418e14;
+
+if(!Number.isFinite(altitude)||altitude<0||altitude>100000){
+result.textContent="Please enter a valid altitude between 0 and 100,000 km.";
+return;
+}
+
+const radius=earthRadius+(altitude*1000);
+
+const velocity=Math.sqrt(mu/radius);
+
+const period=2*Math.PI*Math.sqrt(Math.pow(radius,3)/mu);
+
+const speedKm=velocity/1000;
+const periodHours=period/3600;
+const minutes=period/60;
+
+result.innerHTML=
+`<strong>ORBITAL RESULTS</strong><br>
+Orbital altitude: ${altitude.toLocaleString()} km<br>
+Distance from Earth's centre: ${(radius/1000).toFixed(2)} km<br>
+Circular orbital speed: <strong>${speedKm.toFixed(3)} km/s</strong><br>
+Orbital period: <strong>${periodHours.toFixed(3)} hours</strong><br>
+Orbital period in minutes: ${minutes.toFixed(2)} minutes`;
+}
+</script>
+
+</body>
+</html>
