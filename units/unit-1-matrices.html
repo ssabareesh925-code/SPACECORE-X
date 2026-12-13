@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>Unit 01 | Matrices — SPACECORE X</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #050b18;
+  --panel: #0b1629;
+  --panel2: #101f36;
+  --cyan: #52e5ff;
+  --blue: #658cff;
+  --violet: #a68aff;
+  --text: #eaf3ff;
+  --muted: #91a6c3;
+  --border: rgba(130,180,255,.17);
+  --gold: #eacb7a;
+  --green: #62e6ad;
+  --danger: #ff8194;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(62,103,190,.16),transparent 38%),
+    radial-gradient(ellipse at 10% 35%,rgba(60,200,255,.07),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.stars {
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 100px 120px,#7edfff 99%,transparent),
+    radial-gradient(1px 1px at 220px 70px,#fff 99%,transparent),
+    radial-gradient(1px 1px at 300px 180px,#a9baff 99%,transparent);
+  background-size:350px 250px;
+  opacity:.35;
+}
+header {
+  position:sticky; top:0; z-index:20;
+  background:rgba(5,11,24,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav {
+  max-width:1250px; margin:auto; padding:15px 5%;
+  display:flex; justify-content:space-between; align-items:center; gap:20px;
+}
+.logo {
+  font-family:Orbitron,sans-serif; font-size:17px;
+  font-weight:800; letter-spacing:2px;
+}
+.logo span { color:var(--cyan); }
+.navlinks { display:flex; gap:22px; flex-wrap:wrap; }
+.navlinks a { color:var(--muted); font-size:12px; transition:.2s; }
+.navlinks a:hover { color:var(--cyan); }
+.container { max-width:1150px; margin:auto; padding:0 5%; }
+.hero { padding:95px 0 65px; }
+.eyebrow {
+  color:var(--cyan); font-size:11px; letter-spacing:4px;
+  font-weight:800; text-transform:uppercase;
+}
+h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(35px,7vw,72px);
+  line-height:1.13; margin:20px 0;
+  letter-spacing:-2px;
+}
+h1 span {
+  background:linear-gradient(100deg,var(--cyan),#a9baff,var(--violet));
+  -webkit-background-clip:text; color:transparent;
+}
+.hero p { color:var(--muted); max-width:700px; font-size:16px; }
+.hero-meta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+.pill {
+  border:1px solid var(--border); border-radius:30px;
+  padding:7px 13px; color:#c3d5f2; font-size:11px;
+  background:rgba(16,31,54,.65);
+}
+.section { padding:55px 0; }
+.section-head { margin-bottom:25px; }
+.section-head small {
+  color:var(--cyan); font-weight:800;
+  letter-spacing:3px; font-size:10px;
+}
+h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(23px,4vw,34px); margin:8px 0;
+}
+h3 { font-size:17px; margin-bottom:10px; }
+p { color:#b4c4da; margin:9px 0; }
+.grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.card {
+  background:linear-gradient(145deg,rgba(16,31,54,.94),rgba(8,19,35,.95));
+  border:1px solid var(--border); border-radius:17px;
+  padding:23px; box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+.card p { font-size:13px; }
+.formula {
+  background:#050d1b; border:1px solid rgba(82,229,255,.2);
+  color:var(--cyan); border-radius:10px;
+  padding:15px; margin:14px 0; overflow-x:auto;
+  font-family:monospace; font-size:14px;
+  text-align:center;
+}
+.note {
+  border-left:3px solid var(--cyan);
+  background:rgba(82,229,255,.06);
+  padding:14px 17px; border-radius:0 10px 10px 0;
+  margin:16px 0;
+}
+.note p { margin:0; font-size:13px; }
+.gold { border-left-color:var(--gold); background:rgba(234,203,122,.06); }
+table { width:100%; border-collapse:collapse; margin:15px 0; font-size:13px; }
+th,td { border:1px solid var(--border); padding:11px; text-align:center; }
+th { color:var(--cyan); background:rgba(82,229,255,.05); }
+td { color:#c5d4e8; }
+.matrix {
+  display:inline-grid; gap:7px; padding:10px 17px;
+  border-left:2px solid var(--cyan); border-right:2px solid var(--cyan);
+  color:#e8f5ff; font-family:monospace; font-size:16px;
+}
+.matrix-row { display:flex; gap:18px; justify-content:center; }
+.example {
+  margin-top:15px; padding:15px; border-radius:12px;
+  background:rgba(5,13,27,.8); border:1px solid var(--border);
+}
+.example strong { color:var(--green); }
+ul { padding-left:20px; color:#b4c4da; font-size:13px; }
+li { margin:7px 0; }
+.calculator { margin-top:15px; }
+.input-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px; margin:15px 0;
+}
+.input-grid input {
+  width:100%; min-width:0; padding:12px;
+  border-radius:8px; border:1px solid var(--border);
+  background:#050d1b; color:white; text-align:center;
+}
+.btn {
+  border:0; border-radius:9px; padding:12px 18px;
+  background:linear-gradient(100deg,#27c8ed,#667fff);
+  color:#06101e; font-weight:800; font-size:12px;
+}
+.btn.secondary {
+  background:#14243c; border:1px solid var(--border); color:var(--text);
+}
+.actions { display:flex; gap:10px; flex-wrap:wrap; }
+.result {
+  padding:15px; border-radius:10px; margin-top:15px;
+  background:rgba(98,230,173,.07); border:1px solid rgba(98,230,173,.2);
+  color:var(--green); min-height:50px; font-size:14px;
+}
+.result.error { color:var(--danger); }
+.progress {
+  height:5px; background:#17243a; border-radius:10px; overflow:hidden;
+}
+.progress span {
+  display:block; height:100%; width:20%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+}
+footer {
+  border-top:1px solid var(--border); margin-top:55px;
+  padding:35px 5%; text-align:center;
+}
+footer strong { font-family:Orbitron,sans-serif; letter-spacing:2px; }
+footer p { font-size:11px; }
+.bottom-nav {
+  display:flex; justify-content:space-between; gap:12px;
+  margin-top:30px; flex-wrap:wrap;
+}
+.bottom-nav a {
+  border:1px solid var(--border); border-radius:10px;
+  padding:12px 16px; font-size:12px; color:var(--cyan);
+}
+@media(max-width:700px) {
+  .nav { align-items:flex-start; flex-direction:column; }
+  .navlinks { gap:13px; }
+  .grid { grid-template-columns:1fr; }
+  .hero { padding-top:65px; }
+  .input-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="../index.html">SPACECORE <span>X</span></a>
+    <div class="navlinks">
+      <a href="../index.html">HOME</a>
+      <a href="../mathematics.html">MATHEMATICS</a>
+      <a href="../explorer.html">EXPLORER</a>
+      <a href="../calculators.html">CALCULATORS</a>
+      <a href="../team.html">TEAM</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero container">
+  <div class="eyebrow">MATHEMATICAL KNOWLEDGE ARCHIVE · 001</div>
+  <h1>THE LANGUAGE<br>OF <span>MATRICES.</span></h1>
+  <p>
+    Discover how rectangular arrangements of numbers form the foundation
+    of transformations, engineering computation, scientific modelling,
+    and modern computational systems.
+  </p>
+  <div class="hero-meta">
+    <span class="pill">UNIT 01</span>
+    <span class="pill">U23MA102</span>
+    <span class="pill">CALCULUS FOR ENGINEERS</span>
+    <span class="pill">OCTANE DEMONS</span>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>01 / FOUNDATIONS</small>
+    <h2>What is a Matrix?</h2>
+  </div>
+  <div class="card">
+    <p>
+      A matrix is a rectangular arrangement of numbers or mathematical
+      elements organised into rows and columns. Matrices provide a compact
+      way to represent and process structured information.
+    </p>
+    <div class="formula">
+      A = [ aᵢⱼ ]ₘₓₙ
+    </div>
+    <p>
+      Here, <b>m</b> represents the number of rows and <b>n</b> represents
+      the number of columns. The element aᵢⱼ is located in row i and
+      column j.
+    </p>
+    <div class="note">
+      <p><b>SPACE CONNECTION:</b> Matrices are widely used in computer
+      graphics, coordinate transformations, scientific simulations,
+      and the processing of observational data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>02 / CLASSIFICATION</small>
+    <h2>Types of Matrices</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Row Matrix</h3>
+      <p>A matrix containing exactly one row.</p>
+      <div class="formula">A = [ 2  4  6 ]</div>
+    </article>
+    <article class="card">
+      <h3>Column Matrix</h3>
+      <p>A matrix containing exactly one column.</p>
+      <div class="formula">A = [ 2, 4, 6 ]ᵀ</div>
+    </article>
+    <article class="card">
+      <h3>Square Matrix</h3>
+      <p>A matrix with an equal number of rows and columns.</p>
+      <div class="formula">[ 1  2 ]<br>[ 3  4 ]</div>
+    </article>
+    <article class="card">
+      <h3>Rectangular Matrix</h3>
+      <p>A matrix whose row count differs from its column count.</p>
+      <div class="formula">[ 1  2  3 ]<br>[ 4  5  6 ]</div>
+    </article>
+    <article class="card">
+      <h3>Diagonal Matrix</h3>
+      <p>A square matrix whose off-diagonal entries are zero.</p>
+      <div class="formula">[ 3  0 ]<br>[ 0  5 ]</div>
+    </article>
+    <article class="card">
+      <h3>Identity Matrix</h3>
+      <p>A diagonal matrix with every main diagonal entry equal to one.</p>
+      <div class="formula">I = [ 1  0 ]<br>[ 0  1 ]</div>
+    </article>
+    <article class="card">
+      <h3>Zero Matrix</h3>
+      <p>A matrix in which every element is zero.</p>
+      <div class="formula">O = [ 0  0 ]<br>[ 0  0 ]</div>
+    </article>
+    <article class="card">
+      <h3>Symmetric Matrix</h3>
+      <p>A square matrix satisfying Aᵀ = A.</p>
+      <div class="formula">[ 2  3 ]<br>[ 3  5 ]</div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>03 / OPERATIONS</small>
+    <h2>Fundamental Matrix Operations</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Addition</h3>
+      <p>Two matrices can be added when they have the same dimensions.</p>
+      <div class="formula">
+        [ 1  2 ] + [ 3  4 ] = [ 4  6 ]<br>
+        [ 3  4 ]   [ 5  6 ]   [ 8 10 ]
+      </div>
+    </article>
+    <article class="card">
+      <h3>Subtraction</h3>
+      <p>Subtract corresponding elements of matrices with equal dimensions.</p>
+      <div class="formula">
+        [ 5  7 ] - [ 2  3 ] = [ 3  4 ]<br>
+        [ 8  9 ]   [ 4  5 ]   [ 4  4 ]
+      </div>
+    </article>
+    <article class="card">
+      <h3>Scalar Multiplication</h3>
+      <p>Multiply every element by the given scalar.</p>
+      <div class="formula">
+        2 × [ 1  3 ] = [ 2  6 ]<br>
+            [ 4  5 ]   [ 8 10 ]
+      </div>
+    </article>
+    <article class="card">
+      <h3>Matrix Multiplication</h3>
+      <p>
+        Matrix multiplication is possible when the number of columns
+        in the first matrix equals the number of rows in the second.
+      </p>
+      <div class="formula">
+        (m × n) × (n × p) = (m × p)
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>04 / DETERMINANTS</small>
+    <h2>Understanding Determinants</h2>
+  </div>
+  <div class="card">
+    <p>
+      The determinant is a scalar value associated with a square matrix.
+      It provides useful information about the matrix, including whether
+      it is invertible.
+    </p>
+    <h3>Determinant of a 2 × 2 Matrix</h3>
+    <div class="formula">
+      A = [ a  b ]<br>
+          [ c  d ]
+      <br><br>
+      det(A) = ad − bc
+    </div>
+    <div class="example">
+      <strong>Worked Example</strong>
+      <p>
+        Find the determinant of:
+      </p>
+      <div class="formula">
+        A = [ 4  2 ]<br>
+            [ 3  5 ]
+      </div>
+      <p>det(A) = (4 × 5) − (2 × 3)</p>
+      <p>det(A) = 20 − 6</p>
+      <p><b style="color:var(--green)">Answer: 14</b></p>
+    </div>
+    <div class="note gold">
+      <p>
+        A square matrix with a non-zero determinant is non-singular
+        and has an inverse. A zero determinant indicates a singular matrix.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>05 / MATRIX INVERSE</small>
+    <h2>The Inverse of a Matrix</h2>
+  </div>
+  <div class="card">
+    <p>
+      The inverse of a square matrix A is another matrix A⁻¹ such that
+      their product gives the identity matrix.
+    </p>
+    <div class="formula">A × A⁻¹ = A⁻¹ × A = I</div>
+    <h3>Inverse of a 2 × 2 Matrix</h3>
+    <div class="formula">
+      A = [ a  b ]<br>
+          [ c  d ]
+      <br><br>
+      A⁻¹ = 1/(ad − bc) [ d  −b ]<br>
+                       [ −c  a ]
+    </div>
+    <p>
+      This formula applies when ad − bc is not zero.
+    </p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>06 / APPLICATIONS</small>
+    <h2>Matrices Beyond the Classroom</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Computer Graphics</h3>
+      <p>
+        Matrices represent transformations such as rotation, scaling,
+        and translation in computer graphics.
+      </p>
+    </article>
+    <article class="card">
+      <h3>Satellite Data Processing</h3>
+      <p>
+        Matrix methods can organise observations and represent
+        coordinate transformations used in scientific data processing.
+      </p>
+    </article>
+    <article class="card">
+      <h3>Engineering Systems</h3>
+      <p>
+        Systems of linear equations can be represented and solved
+        using matrix methods.
+      </p>
+    </article>
+    <article class="card">
+      <h3>Scientific Computing</h3>
+      <p>
+        Matrices are central to numerical methods, simulations,
+        and large-scale computational models.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="container section" id="calculator">
+  <div class="section-head">
+    <small>07 / INTERACTIVE LABORATORY</small>
+    <h2>Matrix Determinant Calculator</h2>
+  </div>
+  <div class="card calculator">
+    <p>
+      Enter the values of a 2 × 2 matrix to calculate its determinant.
+    </p>
+    <div class="formula">
+      A = [ a  b ]<br>
+          [ c  d ]
+    </div>
+    <div class="input-grid">
+      <input id="a" type="number" step="any" value="4" aria-label="Matrix a">
+      <input id="b" type="number" step="any" value="2" aria-label="Matrix b">
+      <input id="c" type="number" step="any" value="3" aria-label="Matrix c">
+      <input id="d" type="number" step="any" value="5" aria-label="Matrix d">
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="calculateDeterminant()">CALCULATE</button>
+      <button class="btn secondary" onclick="resetMatrix()">RESET</button>
+    </div>
+    <div class="result" id="result" aria-live="polite">
+      Result will appear here.
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>08 / KNOWLEDGE CHECK</small>
+    <h2>Test Your Understanding</h2>
+  </div>
+  <div class="card">
+    <h3>What is the determinant of this matrix?</h3>
+    <div class="formula">
+      A = [ 2  3 ]<br>
+          [ 1  4 ]
+    </div>
+    <div class="actions">
+      <button class="btn secondary" onclick="checkAnswer(5)">5</button>
+      <button class="btn secondary" onclick="checkAnswer(8)">8</button>
+      <button class="btn secondary" onclick="checkAnswer(11)">11</button>
+      <button class="btn secondary" onclick="checkAnswer(4)">4</button>
+    </div>
+    <div class="result" id="quizResult" aria-live="polite">
+      Select an answer to check your understanding.
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <small>09 / UNIT NAVIGATION</small>
+    <h2>Continue Your Journey</h2>
+  </div>
+  <div class="progress"><span></span></div>
+  <div class="bottom-nav">
+    <a href="../mathematics.html">← Mathematics Hub</a>
+    <a href="unit-2-differential-calculus.html">Next: Differential Calculus →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SPACECORE <span style="color:var(--cyan)">X</span></strong>
+  <p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE.</p>
+  <p>UNIT 01 · MATRICES · OCTANE DEMONS · 2026</p>
+  <p>NEHRU INSTITUTE OF TECHNOLOGY · INFORMATION TECHNOLOGY</p>
+</footer>
+
+<script>
+function calculateDeterminant() {
+  const ids = ["a", "b", "c", "d"];
+  const values = ids.map(id => document.getElementById(id).value.trim());
+  const output = document.getElementById("result");
+
+  if (values.some(value => value === "" || !Number.isFinite(Number(value)))) {
+    output.classList.add("error");
+    output.textContent = "Please enter a valid number in every field.";
+    return;
+  }
+
+  const [a, b, c, d] = values.map(Number);
+  const determinant = a * d - b * c;
+
+  output.classList.remove("error");
+  output.innerHTML =
+    "<strong>det(A) = ad − bc</strong><br>" +
+    `= (${a} × ${d}) − (${b} × ${c})<br>` +
+    `<strong>Determinant = ${Number(determinant.toFixed(8))}</strong><br>` +
+    (determinant === 0
+      ? "This matrix is singular."
+      : "This matrix is non-singular and has an inverse.");
+}
+
+function resetMatrix() {
+  document.getElementById("a").value = 4;
+  document.getElementById("b").value = 2;
+  document.getElementById("c").value = 3;
+  document.getElementById("d").value = 5;
+  document.getElementById("result").classList.remove("error");
+  document.getElementById("result").textContent = "Values reset. Press CALCULATE.";
+}
+
+function checkAnswer(answer) {
+  const output = document.getElementById("quizResult");
+  if (answer === 5) {
+    output.classList.remove("error");
+    output.textContent = "Correct! det(A) = (2 × 4) − (3 × 1) = 5.";
+  } else {
+    output.classList.add("error");
+    output.textContent = "Not quite. Apply the formula ad − bc and try again.";
+  }
+}
+</script>
+</body>
+</html>
