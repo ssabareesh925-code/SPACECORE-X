@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Computational Lab | SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050711;--panel:#0d162a;--blue:#55b8ff;
+  --cyan:#6ce7ed;--violet:#a78bfa;--text:#edf4ff;
+  --muted:#98a8c2;--line:rgba(130,170,220,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,rgba(45,105,200,.16),transparent 40%),radial-gradient(ellipse at 85% 35%,rgba(120,65,190,.13),transparent 40%)}
+nav{position:sticky;top:0;z-index:20;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;background:rgba(5,7,17,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.logo{font:800 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{font-size:11px;color:var(--muted);transition:.2s}
+.navlinks a:hover,.navlinks .active{color:var(--cyan)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+.hero{padding:95px 8% 80px;position:relative;overflow:hidden}
+.hero-content{max-width:800px;position:relative;z-index:2}
+.eyebrow{font:600 11px Orbitron;letter-spacing:4px;color:var(--cyan);margin-bottom:18px}
+h1{font:800 clamp(40px,7vw,76px)/1.1 Orbitron;letter-spacing:-3px;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));color:transparent;background-clip:text;-webkit-background-clip:text}
+.hero p{max-width:690px;color:var(--muted);font-size:14px}
+.section{max-width:1500px;margin:auto;padding:60px 8%}
+.section-head{margin-bottom:30px}
+.kicker{font:600 10px Orbitron;letter-spacing:3px;color:var(--cyan);margin-bottom:10px}
+h2{font:700 clamp(24px,4vw,35px) Orbitron;margin-bottom:10px}
+.section-head p{color:var(--muted);font-size:13px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:35px}
+.stat{border:1px solid var(--line);background:rgba(13,22,42,.8);padding:18px;border-radius:12px}
+.stat strong{font:700 21px Orbitron;color:var(--cyan);display:block}
+.stat span{font-size:10px;color:var(--muted)}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.calc-card{background:linear-gradient(145deg,rgba(17,29,52,.96),rgba(8,13,27,.98));border:1px solid var(--line);border-radius:15px;padding:23px;transition:.25s}
+.calc-card:hover{border-color:rgba(85,184,255,.55);transform:translateY(-3px)}
+.calc-icon{font-size:26px;margin-bottom:10px}
+.calc-card h3{font:600 15px Orbitron;margin-bottom:7px}
+.calc-card>p{font-size:12px;color:var(--muted);margin-bottom:17px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;background:#070c19;color:white;border:1px solid var(--line);padding:11px 12px;border-radius:8px;outline:none;min-width:0}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field select option{background:#0d162a}
+.calc-btn{width:100%;background:linear-gradient(100deg,#237acb,#6552c9);border:0;color:white;padding:12px;border-radius:8px;font-weight:700;cursor:pointer;transition:.2s}
+.calc-btn:hover{filter:brightness(1.15)}
+.result{display:none;margin-top:14px;padding:14px;border:1px solid rgba(85,184,255,.25);background:rgba(85,184,255,.07);border-radius:9px}
+.result span{display:block;color:var(--muted);font-size:10px}
+.result strong{display:block;font:700 19px Orbitron;color:var(--cyan);overflow-wrap:anywhere}
+.result small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.error{color:#ff9a9a;font-size:11px;margin-top:10px;display:none}
+.formula{padding:12px;margin-top:14px;background:#070c19;border:1px solid var(--line);border-radius:8px;text-align:center;color:#a9dfff;font:17px Georgia,serif;overflow-wrap:anywhere}
+.note{margin-top:12px;color:var(--muted);font-size:10px}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#101b32,#090e1d);border-radius:15px;padding:24px}
+.panel h3{font:600 15px Orbitron;margin-bottom:10px}
+.panel p,.panel li{color:var(--muted);font-size:12px}
+.panel ul{padding-left:18px;margin-top:10px}
+.panel li{margin:6px 0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info-card{padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(13,22,42,.7)}
+.info-card h3{font:600 13px Orbitron;margin-bottom:7px}
+.info-card p{font-size:11px;color:var(--muted)}
+.callout{padding:17px 20px;border-left:3px solid var(--violet);background:rgba(167,139,250,.07);border-radius:0 10px 10px 0;color:var(--muted);font-size:12px;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:35px 8%;text-align:center;color:var(--muted);font-size:11px}
+footer strong{font-family:Orbitron;color:white}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.navlinks{gap:10px}.navlinks a{font-size:10px}.info-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ nav{padding:14px 5%}.menu{display:block}
+ .navlinks{display:none;position:absolute;top:59px;left:0;right:0;flex-direction:column;align-items:flex-start;padding:20px 7%;background:#080d1b;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}
+ .hero{padding:75px 7% 55px}.section{padding:48px 6%}
+ .calc-grid,.info-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">SPACECORE <span>X</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="navlinks" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="mathematics.html">Mathematics</a>
+    <a href="satellites.html">Satellites</a>
+    <a href="astrophysics.html">Astrophysics</a>
+    <a href="missions.html">Missions</a>
+    <a href="research.html">Research</a>
+    <a href="calculators.html" class="active">Calculators</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / COMPUTATIONAL DIVISION 07</div>
+    <h1>THE SCIENCE OF<br><span>CALCULATION.</span></h1>
+    <p>
+      Transform mathematical equations into scientific results.
+      Calculate orbital motion, gravitational forces, escape velocity,
+      light-travel time, redshift and astronomical distances.
+    </p>
+    <div class="stats">
+      <div class="stat"><strong>06</strong><span>INTERACTIVE CALCULATORS</span></div>
+      <div class="stat"><strong>SI</strong><span>STANDARD UNITS</span></div>
+      <div class="stat"><strong>LIVE</strong><span>IN-BROWSER RESULTS</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">01 / ORBITAL MECHANICS</div>
+    <h2>Spaceflight Calculators</h2>
+    <p>Idealised calculations based on classical Newtonian mechanics. These models do not replace professional mission-planning software.</p>
+  </div>
+
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-icon">🛰️</div>
+      <h3>Orbital Velocity</h3>
+      <p>Calculate the circular orbital speed at a specified altitude above Earth.</p>
+      <div class="field">
+        <label for="orbitAltitude">Altitude above Earth (km)</label>
+        <input id="orbitAltitude" type="number" min="0" step="any" value="400">
+      </div>
+      <button class="calc-btn" id="orbitBtn">Calculate velocity</button>
+      <div class="result" id="orbitResult" aria-live="polite"><span>Orbital velocity</span><strong id="orbitValue">—</strong><small id="orbitDetail"></small></div>
+      <div class="error" id="orbitError"></div>
+      <div class="formula">v = √(GM / r)</div>
+      <p class="note">Assumes a circular orbit around a spherical Earth, with no atmospheric drag or other perturbations.</p>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-icon">⏱️</div>
+      <h3>Orbital Period</h3>
+      <p>Calculate the time required for one ideal circular orbit around Earth.</p>
+      <div class="field">
+        <label for="periodAltitude">Altitude above Earth (km)</label>
+        <input id="periodAltitude" type="number" min="0" step="any" value="400">
+      </div>
+      <button class="calc-btn" id="periodBtn">Calculate period</button>
+      <div class="result" id="periodResult" aria-live="polite"><span>Orbital period</span><strong id="periodValue">—</strong><small id="periodDetail"></small></div>
+      <div class="error" id="periodError"></div>
+      <div class="formula">T = 2π √(r³ / GM)</div>
+      <p class="note">Ideal two-body circular orbit model.</p>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-icon">🌍</div>
+      <h3>Gravitational Force</h3>
+      <p>Calculate the gravitational attraction between two masses.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="massOne">Mass 1 (kg)</label>
+          <input id="massOne" type="number" min="0" step="any" value="1000">
+        </div>
+        <div class="field">
+          <label for="massTwo">Mass 2 (kg)</label>
+          <input id="massTwo" type="number" min="0" step="any" value="500">
+        </div>
+      </div>
+      <div class="field">
+        <label for="massDistance">Distance between centres (m)</label>
+        <input id="massDistance" type="number" min="0" step="any" value="10">
+      </div>
+      <button class="calc-btn" id="gravityBtn">Calculate force</button>
+      <div class="result" id="gravityResult" aria-live="polite"><span>Gravitational force</span><strong id="gravityValue">—</strong><small>Newtons (N)</small></div>
+      <div class="error" id="gravityError"></div>
+      <div class="formula">F = Gm₁m₂ / r²</div>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-icon">🚀</div>
+      <h3>Escape Velocity</h3>
+      <p>Calculate the ideal minimum speed needed to escape a body's gravity without further propulsion.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="escapeMass">Body mass (kg)</label>
+          <input id="escapeMass" type="number" min="0" step="any" value="5.9722e24">
+        </div>
+        <div class="field">
+          <label for="escapeRadius">Body radius (km)</label>
+          <input id="escapeRadius" type="number" min="0" step="any" value="6371">
+        </div>
+      </div>
+      <button class="calc-btn" id="escapeBtn">Calculate escape velocity</button>
+      <div class="result" id="escapeResult" aria-live="polite"><span>Escape velocity</span><strong id="escapeValue">—</strong><small id="escapeDetail"></small></div>
+      <div class="error" id="escapeError"></div>
+      <div class="formula">vₑ = √(2GM / R)</div>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">02 / ASTRONOMICAL MEASUREMENTS</div>
+    <h2>Cosmic Measurement Lab</h2>
+    <p>Explore how light and electromagnetic observations provide information about distant astronomical objects.</p>
+  </div>
+
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-icon">💡</div>
+      <h3>Light Travel Time</h3>
+      <p>Estimate how long light takes to travel a given distance.</p>
+      <div class="field">
+        <label for="lightDistance">Distance</label>
+        <input id="lightDistance" type="number" min="0" step="any" value="1">
+      </div>
+      <div class="field">
+        <label for="lightUnit">Distance unit</label>
+        <select id="lightUnit">
+          <option value="1">Metres</option>
+          <option value="1000">Kilometres</option>
+          <option value="149597870700">Astronomical units (AU)</option>
+          <option value="9460730472580800">Light-years</option>
+          <option value="3.085677581491367e16">Parsecs</option>
+        </select>
+      </div>
+      <button class="calc-btn" id="lightBtn">Calculate travel time</button>
+      <div class="result" id="lightResult" aria-live="polite"><span>Light travel time</span><strong id="lightValue">—</strong><small id="lightDetail"></small></div>
+      <div class="error" id="lightError"></div>
+      <div class="formula">t = d / c</div>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-icon">🌈</div>
+      <h3>Redshift Calculator</h3>
+      <p>Calculate the wavelength redshift from observed and reference wavelengths.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="restWavelength">Reference wavelength (nm)</label>
+          <input id="restWavelength" type="number" min="0" step="any" value="500">
+        </div>
+        <div class="field">
+          <label for="observedWavelength">Observed wavelength (nm)</label>
+          <input id="observedWavelength" type="number" min="0" step="any" value="550">
+        </div>
+      </div>
+      <button class="calc-btn" id="redshiftBtn">Calculate redshift</button>
+      <div class="result" id="redshiftResult" aria-live="polite"><span>Redshift parameter (z)</span><strong id="redshiftValue">—</strong><small id="redshiftDetail"></small></div>
+      <div class="error" id="redshiftError"></div>
+      <div class="formula">z = (λobs − λrest) / λrest</div>
+      <p class="note">A negative value indicates blueshift. Redshift alone does not establish a unique distance without additional assumptions.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">03 / PHYSICAL CONSTANTS</div>
+    <h2>Scientific Reference Values</h2>
+    <p>Constants used in the idealised calculations on this page.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Gravitational Constant</h3>
+      <p>G = 6.67430 × 10⁻¹¹ m³ kg⁻¹ s⁻²</p>
+    </div>
+    <div class="info-card">
+      <h3>Speed of Light</h3>
+      <p>c = 299,792,458 m/s</p>
+    </div>
+    <div class="info-card">
+      <h3>Earth Mass</h3>
+      <p>M = 5.9722 × 10²⁴ kg</p>
+    </div>
+    <div class="info-card">
+      <h3>Earth Mean Radius</h3>
+      <p>R = 6,371,000 m</p>
+    </div>
+    <div class="info-card">
+      <h3>Earth Gravitational Parameter</h3>
+      <p>GM = 3.986004418 × 10¹⁴ m³/s²</p>
+    </div>
+    <div class="info-card">
+      <h3>Astronomical Unit</h3>
+      <p>1 AU = 149,597,870,700 m</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    These are reference values for educational calculations. Real mission analysis may require more accurate geophysical models, orbital perturbations, atmospheric effects and measurement uncertainties.
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">04 / MATHEMATICAL CONNECTION</div>
+    <h2>From Equations to Exploration</h2>
+    <p>Every calculator is connected to mathematical ideas from engineering and physics.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Differential Calculus</h3>
+      <p>Velocity and acceleration are rates of change of position and velocity.</p>
+    </div>
+    <div class="info-card">
+      <h3>Integral Calculus</h3>
+      <p>Integration can determine displacement from velocity and accumulated physical quantities.</p>
+    </div>
+    <div class="info-card">
+      <h3>Differential Equations</h3>
+      <p>Equations of motion describe how spacecraft position and velocity evolve over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">05 / CONTINUE EXPLORING</div>
+    <h2>Beyond the Calculators</h2>
+    <p>Continue your journey through SPACECORE X.</p>
+  </div>
+  <div class="info-grid">
+    <a class="info-card" href="mathematics.html"><h3>Mathematical Universe ↗</h3><p>Explore the mathematics behind space science.</p></a>
+    <a class="info-card" href="satellites.html"><h3>Satellite Systems ↗</h3><p>Discover satellite technology and orbital systems.</p></a>
+    <a class="info-card" href="research.html"><h3>Research Centre ↗</h3><p>Investigate scientific research and data resources.</p></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>SPACECORE X</strong>
+  <p>BEYOND THE LIMITS OF THE UNIVERSE.</p>
+  <p style="margin-top:12px">Designed & Developed by Sabarish P · OCTANE DEMONS</p>
+  <p>U23MA102 — Calculus for Engineers · Nehru Institute of Technology</p>
+</footer>
+
+<script>
+const G = 6.67430e-11;
+const C = 299792458;
+const MU = 3.986004418e14;
+const EARTH_RADIUS = 6371000;
+const AU = 149597870700;
+
+const $ = id => document.getElementById(id);
+
+function readPositive(id){
+  const value = Number($(id).value);
+  if(!Number.isFinite(value) || value <= 0) throw new Error("Enter a valid number greater than zero.");
+  return value;
+}
+function showResult(resultId,errorId,message){
+  $(errorId).style.display = "none";
+  $(resultId).style.display = "block";
+  if(message) $(errorId).textContent = "";
+}
+function showError(resultId,errorId,error){
+  $(resultId).style.display = "none";
+  $(errorId).textContent = error.message || "Unable to calculate. Check your inputs.";
+  $(errorId).style.display = "block";
+}
+function fmt(value,digits=5){
+  return Number(value).toLocaleString("en-US",{maximumSignificantDigits:digits});
+}
+function bindCalculator(buttonId,resultId,errorId,callback){
+  $(buttonId).addEventListener("click",()=>{
+    try{
+      callback();
+      $(errorId).style.display = "none";
+      $(resultId).style.display = "block";
+    }catch(error){
+      showError(resultId,errorId,error);
+    }
+  });
+}
+
+/* Orbital velocity */
+bindCalculator("orbitBtn","orbitResult","orbitError",()=>{
+  const altitude = readPositive("orbitAltitude");
+  const r = EARTH_RADIUS + altitude*1000;
+  const velocity = Math.sqrt(MU/r);
+  $("orbitValue").textContent = fmt(velocity/1000)+" km/s";
+  $("orbitDetail").textContent = fmt(velocity)+" m/s · Radius from Earth's centre: "+fmt(r/1000)+" km";
+});
+
+/* Orbital period */
+bindCalculator("periodBtn","periodResult","periodError",()=>{
+  const altitude = readPositive("periodAltitude");
+  const r = EARTH_RADIUS + altitude*1000;
+  const period = 2*Math.PI*Math.sqrt(Math.pow(r,3)/MU);
+  $("periodValue").textContent = fmt(period/60)+" minutes";
+  $("periodDetail").textContent = fmt(period/3600)+" hours · "+fmt(period)+" seconds";
+});
+
+/* Newtonian gravitational force */
+bindCalculator("gravityBtn","gravityResult","gravityError",()=>{
+  const m1 = readPositive("massOne");
+  const m2 = readPositive("massTwo");
+  const r = readPositive("massDistance");
+  const force = G*m1*m2/(r*r);
+  $("gravityValue").textContent = fmt(force)+" N";
+});
+
+/* Escape velocity */
+bindCalculator("escapeBtn","escapeResult","escapeError",()=>{
+  const mass = readPositive("escapeMass");
+  const radius = readPositive("escapeRadius")*1000;
+  const velocity = Math.sqrt(2*G*mass/radius);
+  $("escapeValue").textContent = fmt(velocity/1000)+" km/s";
+  $("escapeDetail").textContent = fmt(velocity)+" m/s";
+});
+
+/* Light travel time */
+bindCalculator("lightBtn","lightResult","lightError",()=>{
+  const distance = readPositive("lightDistance");
+  const multiplier = Number($("lightUnit").value);
+  const metres = distance*multiplier;
+  if(!Number.isFinite(metres)) throw new Error("Distance is too large for this calculation.");
+  const seconds = metres/C;
+  let readable;
+
+  if(seconds < 60) readable = fmt(seconds)+" seconds";
+  else if(seconds < 3600) readable = fmt(seconds/60)+" minutes";
+  else if(seconds < 86400) readable = fmt(seconds/3600)+" hours";
+  else if(seconds < 31557600) readable = fmt(seconds/86400)+" days";
+  else readable = fmt(seconds/31557600)+" years";
+
+  $("lightValue").textContent = readable;
+  $("lightDetail").textContent = fmt(metres)+" metres · "+fmt(seconds)+" seconds";
+});
+
+/* Wavelength redshift */
+bindCalculator("redshiftBtn","redshiftResult","redshiftError",()=>{
+  const rest = readPositive("restWavelength");
+  const observed = readPositive("observedWavelength");
+  const z = (observed-rest)/rest;
+  $("redshiftValue").textContent = fmt(z,7);
+  $("redshiftDetail").textContent = z > 0 ? "Redshift" : z < 0 ? "Blueshift" : "No wavelength shift";
+});
+
+/* Mobile navigation */
+$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+document.querySelectorAll(".navlinks a").forEach(a=>{
+  a.addEventListener("click",()=>$("navLinks").classList.remove("open"));
+});
+
+/* Reveal animation */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* Animated starfield */
+const canvas=$("stars"),ctx=canvas.getContext("2d");
+let stars=[],width=0,height=0;
+
+function resizeStars(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  width=window.innerWidth;height=window.innerHeight;
+  canvas.width=width*dpr;canvas.height=height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(170,Math.floor(width*height/9000));
+  stars=Array.from({length:count},()=>({
+    x:Math.random()*width,y:Math.random()*height,
+    r:Math.random()*1.2+.2,a:Math.random()*.7+.2,
+    s:Math.random()*.15+.025
+  }));
+}
+function animateStars(){
+  ctx.clearRect(0,0,width,height);
+  stars.forEach(star=>{
+    star.a+=(Math.random()-.5)*.025;
+    star.a=Math.max(.15,Math.min(.9,star.a));
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(190,220,255,${star.a})`;
+    ctx.fill();
+    star.y+=star.s;
+    if(star.y>height){star.y=0;star.x=Math.random()*width;}
+  });
+  requestAnimationFrame(animateStars);
+}
+window.addEventListener("resize",resizeStars);
+resizeStars();
+animateStars();
+
+/* Show default example results */
+["orbitBtn","periodBtn","gravityBtn","escapeBtn","lightBtn","redshiftBtn"].forEach(id=>$(id).click());
+</script>
+</body>
+</html>
