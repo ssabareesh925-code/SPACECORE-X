@@ -2,1087 +2,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030611">
-<meta name="description" content="SPACECORE X - Explore the universe through mathematics, astronomy, astrophysics and space technology.">
-<title>SPACECORE X | Beyond the Universe</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030611">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SPACECORE X | Mathematics Meets the Universe</title>
 
-<style>
-:root {
-    --bg: #030611;
-    --panel: #0a1223;
-    --blue: #55aaff;
-    --cyan: #66e4ff;
-    --purple: #9874ff;
-    --text: #edf4ff;
-    --muted: #8998b3;
-    --border: rgba(130,170,255,.14);
-}
+    <meta name="description" content="Explore the universe through mathematics, astrophysics, cosmology, black holes, satellites and space missions. Welcome to SPACECORE X.">
+    <meta name="keywords" content="SPACECORE X, space exploration, mathematics, astrophysics, cosmology, black holes, astronomy, engineering mathematics">
+    <meta name="author" content="Sabarish P - OCTANE DEMONS">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-html {
-    scroll-behavior: smooth;
-}
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-}
-
-/* BACKGROUND */
-
-#stars {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-}
-
-.background-glow {
-    position: fixed;
-    width: 650px;
-    height: 650px;
-    border-radius: 50%;
-    background: radial-gradient(circle,
-        rgba(45,92,190,.13),
-        transparent 70%);
-    top: 5%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* NAVIGATION */
-
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(3,6,17,.82);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-}
-
-.navbar {
-    max-width: 1400px;
-    margin: auto;
-    padding: 19px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-.nav-links {
-    display: flex;
-    gap: 28px;
-    align-items: center;
-}
-
-.nav-links a {
-    color: #a9b6cc;
-    font-size: 12px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--cyan);
-}
-
-.nav-cta {
-    border: 1px solid rgba(85,170,255,.5);
-    padding: 10px 17px;
-    border-radius: 5px;
-    color: var(--cyan) !important;
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: 0;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 140px 20px 90px;
-    position: relative;
-}
-
-.hero-content {
-    max-width: 950px;
-}
-
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 17px;
-    border: 1px solid var(--border);
-    border-radius: 50px;
-    background: rgba(30,65,115,.13);
-    color: var(--cyan);
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 35px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #54e5b1;
-    box-shadow: 0 0 12px #54e5b1;
-}
-
-.hero h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(43px, 8vw, 100px);
-    font-weight: 800;
-    letter-spacing: 5px;
-    line-height: 1.15;
-    background: linear-gradient(
-        110deg,
-        #ffffff,
-        #7fc5ff,
-        #a18aff
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 60px rgba(80,140,255,.13);
-}
-
-.hero-subtitle {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(12px, 2vw, 19px);
-    letter-spacing: 5px;
-    color: #a9b8d3;
-    margin-top: 18px;
-}
-
-.hero-description {
-    max-width: 650px;
-    margin: 30px auto;
-    color: var(--muted);
-    line-height: 1.9;
-    font-size: 14px;
-}
-
-.hero-actions {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 35px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 15px 26px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-.btn-primary {
-    background: linear-gradient(110deg,#347fe8,#7359e8);
-    color: white;
-    box-shadow: 0 5px 30px rgba(70,110,255,.22);
-}
-
-.btn-secondary {
-    border: 1px solid var(--border);
-    color: #d8e6ff;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(70,130,255,.2);
-}
-
-.hero-bottom {
-    position: absolute;
-    bottom: 35px;
-    color: #62738e;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-/* COMMON */
-
-section {
-    padding: 100px 7%;
-}
-
-.container {
-    max-width: 1250px;
-    margin: auto;
-}
-
-.section-tag {
-    color: var(--cyan);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 17px;
-}
-
-.section-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(25px,4vw,42px);
-    line-height: 1.4;
-}
-
-.section-description {
-    color: var(--muted);
-    max-width: 650px;
-    font-size: 13px;
-    line-height: 1.9;
-    margin-top: 15px;
-}
-
-/* MISSION */
-
-.mission-section {
-    background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(12,27,55,.35),
-        transparent
-    );
-}
-
-.mission-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
-    align-items: center;
-}
-
-.mission-visual {
-    min-height: 370px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background:
-        radial-gradient(ellipse at 50% 50%,rgba(85,130,255,.2),transparent 50%),
-        linear-gradient(145deg,#101d39,#050a17);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-}
-
-.planet {
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 35% 30%,#a7dfff,#3771c4 35%,#101a54 75%);
-    box-shadow: 0 0 80px rgba(70,135,255,.45);
-    position: relative;
-}
-
-.planet::after {
-    content: "";
-    position: absolute;
-    width: 270px;
-    height: 65px;
-    border: 3px solid rgba(140,190,255,.6);
-    border-radius: 50%;
-    top: 60px;
-    left: -40px;
-    transform: rotate(-20deg);
-}
-
-.mission-points {
-    margin-top: 28px;
-    display: grid;
-    gap: 18px;
-}
-
-.mission-point {
-    display: flex;
-    gap: 14px;
-    color: #b4c3dc;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.point-icon {
-    color: var(--cyan);
-    font-size: 18px;
-}
-
-/* EXPLORATION */
-
-.explore-section {
-    background: rgba(5,10,23,.55);
-}
-
-.section-heading {
-    margin-bottom: 45px;
-}
-
-.explore-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 17px;
-}
-
-.explore-card {
-    min-height: 220px;
-    padding: 28px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: linear-gradient(145deg,rgba(17,31,57,.85),rgba(5,10,22,.9));
-    position: relative;
-    overflow: hidden;
-    transition: .35s;
-}
-
-.explore-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(90,180,255,.5);
-    background: linear-gradient(145deg,#12294a,#090e20);
-}
-
-.card-icon {
-    font-size: 29px;
-    margin-bottom: 22px;
-}
-
-.explore-card h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.explore-card p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-.card-link {
-    display: inline-block;
-    margin-top: 19px;
-    color: var(--cyan);
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-/* MATHEMATICS */
-
-.math-section {
-    background:
-        radial-gradient(ellipse at 80% 50%,rgba(91,65,190,.1),transparent 50%);
-}
-
-.math-box {
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 45px;
-    background: rgba(10,17,37,.8);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-}
-
-.equation {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(20px,3vw,36px);
-    color: #9ad9ff;
-    line-height: 2;
-    text-align: center;
-}
-
-.math-topics {
-    display: grid;
-    gap: 15px;
-}
-
-.math-topic {
-    border-left: 2px solid var(--purple);
-    padding: 7px 15px;
-    color: #c6d3e9;
-    font-size: 13px;
-}
-
-.math-topic small {
-    display: block;
-    color: var(--muted);
-    margin-top: 5px;
-    font-size: 11px;
-}
-
-/* FIVE UNITS */
-
-.units-section {
-    background: rgba(8,14,29,.7);
-}
-
-.unit-grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 13px;
-    margin-top: 35px;
-}
-
-.unit-card {
-    padding: 23px 16px;
-    background: #0b1428;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: .3s;
-}
-
-.unit-card:hover {
-    border-color: var(--blue);
-    transform: translateY(-5px);
-}
-
-.unit-number {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--cyan);
-    font-size: 11px;
-}
-
-.unit-card h3 {
-    font-size: 12px;
-    margin-top: 15px;
-    line-height: 1.6;
-}
-
-.unit-card p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 12px;
-    line-height: 1.7;
-}
-
-/* CTA */
-
-.cta-section {
-    text-align: center;
-    background:
-        radial-gradient(ellipse at center,rgba(60,100,210,.16),transparent 65%);
-}
-
-.cta-section p {
-    max-width: 600px;
-    margin: 20px auto 30px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 40px 7%;
-    background: #02040c;
-}
-
-.footer-content {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 18px;
-    letter-spacing: 2px;
-}
-
-.footer-brand span {
-    color: var(--blue);
-}
-
-.footer-text {
-    color: #75849d;
-    font-size: 11px;
-    line-height: 2;
-    margin-top: 12px;
-}
-
-.footer-credit {
-    text-align: right;
-    color: #8291aa;
-    font-size: 11px;
-    line-height: 2;
-}
-
-/* ANIMATION */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width:900px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        width: 100%;
-        background: #070d1c;
-        flex-direction: column;
-        padding: 25px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .mission-grid,
-    .math-box {
-        grid-template-columns: 1fr;
-    }
-
-    .explore-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .unit-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:550px) {
-    section {
-        padding: 75px 6%;
-    }
-
-    .explore-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .unit-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .math-box {
-        padding: 25px;
-    }
-
-    .footer-credit {
-        text-align: left;
-    }
-
-    .hero h1 {
-        letter-spacing: 2px;
-    }
-
-    .hero-subtitle {
-        letter-spacing: 2px;
-    }
-}
-</style>
+    <link rel="icon" href="assets/spacecore-icon.png" type="image/png">
 </head>
 
 <body>
 
-<canvas id="stars"></canvas>
-<div class="background-glow"></div>
+    <!-- BACKGROUND -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="background-glow" aria-hidden="true"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-<header>
-    <nav class="navbar">
-        <a href="index.html" class="logo">SPACECORE<span> X</span></a>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo" aria-label="SPACECORE X Home">
+            <span class="logo-symbol">✦</span>
+            SPACECORE <span class="logo-x">X</span>
+        </a>
 
-        <div class="nav-links" id="navLinks">
-            <a href="#mission">Mission</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="#home">Home</a>
             <a href="#explore">Explore</a>
             <a href="#mathematics">Mathematics</a>
             <a href="#academy">Academy</a>
-            <a href="team.html">Team</a>
-            <a href="#explore" class="nav-cta">ENTER PLATFORM ↗</a>
-        </div>
+            <a href="missions.html">Missions</a>
+            <a href="team.html">Our Team</a>
+        </nav>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
-    </nav>
-</header>
+        <a href="explorer.html" class="nav-cta">ENTER UNIVERSE <span>↗</span></a>
 
-<main>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
 
-<!-- HERO -->
 
-<section class="hero">
-    <div class="hero-content">
+    <main>
 
-        <div class="status">
-            <span class="status-dot"></span>
-            EXPLORE • DISCOVER • UNDERSTAND
-        </div>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
 
-        <h1>SPACECORE X</h1>
+            <div class="hero-content reveal">
 
-        <div class="hero-subtitle">
-            BEYOND THE LIMITS OF THE UNIVERSE
-        </div>
-
-        <p class="hero-description">
-            A scientific journey through the cosmos, where mathematics
-            meets space exploration. Discover galaxies, understand
-            celestial mechanics, explore satellite technology and
-            uncover the mathematical foundations of our universe.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#explore" class="btn btn-primary">
-                BEGIN EXPLORATION ↗
-            </a>
-
-            <a href="#mathematics" class="btn btn-secondary">
-                DISCOVER THE SCIENCE
-            </a>
-        </div>
-    </div>
-
-    <div class="hero-bottom">
-        INFINITY IS ONLY THE BEGINNING
-    </div>
-</section>
-
-<!-- MISSION -->
-
-<section class="mission-section" id="mission">
-    <div class="container mission-grid">
-
-        <div class="mission-visual reveal">
-            <div class="planet"></div>
-        </div>
-
-        <div class="reveal">
-            <div class="section-tag">01 / OUR MISSION</div>
-
-            <h2 class="section-title">
-                Understanding the universe through science.
-            </h2>
-
-            <p class="section-description">
-                SPACECORE X brings together mathematical knowledge,
-                astronomical discoveries and modern space engineering
-                in one integrated scientific platform.
-            </p>
-
-            <div class="mission-points">
-                <div class="mission-point">
-                    <span class="point-icon">✦</span>
-                    <span>Explore the structure and mysteries of the cosmos.</span>
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    BEYOND THE KNOWN UNIVERSE
                 </div>
 
-                <div class="mission-point">
-                    <span class="point-icon">✦</span>
-                    <span>Understand the mathematics behind space phenomena.</span>
+                <p class="hero-eyebrow">A NEW DIMENSION OF DISCOVERY</p>
+
+                <h1>
+                    EXPLORE THE
+                    <span class="gradient-text">INFINITE.</span>
+                </h1>
+
+                <p class="hero-description">
+                    From the mathematics of motion to the mysteries of black holes,
+                    discover how mathematics helps us understand the universe.
+                    Your journey into space begins here.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#explore" class="primary-btn">
+                        BEGIN EXPLORATION <span>↗</span>
+                    </a>
+
+                    <a href="#academy" class="secondary-btn">
+                        DISCOVER THE ACADEMY
+                    </a>
                 </div>
 
-                <div class="mission-point">
-                    <span class="point-icon">✦</span>
-                    <span>Discover satellite systems and space technologies.</span>
-                </div>
-
-                <div class="mission-point">
-                    <span class="point-icon">✦</span>
-                    <span>Connect engineering mathematics with real-world science.</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- EXPLORATION -->
-
-<section class="explore-section" id="explore">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <div class="section-tag">02 / DISCOVERY ZONE</div>
-
-            <h2 class="section-title">Explore the unknown.</h2>
-
-            <p class="section-description">
-                Navigate through different scientific domains and
-                discover the technology and mathematics of the universe.
-            </p>
-        </div>
-
-        <div class="explore-grid">
-
-            <a href="explorer.html" class="explore-card reveal">
-                <div class="card-icon">🌌</div>
-                <h3>COSMIC EXPLORER</h3>
-                <p>Discover galaxies, nebulae, stars, planets and the structure of the observable universe.</p>
-                <span class="card-link">EXPLORE SPACE ↗</span>
-            </a>
-
-            <a href="astrophysics.html" class="explore-card reveal">
-                <div class="card-icon">🪐</div>
-                <h3>ASTROPHYSICS</h3>
-                <p>Understand gravity, black holes, stellar evolution and the physics of celestial objects.</p>
-                <span class="card-link">DISCOVER PHYSICS ↗</span>
-            </a>
-
-            <a href="satellites.html" class="explore-card reveal">
-                <div class="card-icon">🛰️</div>
-                <h3>SATELLITE SYSTEMS</h3>
-                <p>Explore satellite architecture, communication, navigation and orbital systems.</p>
-                <span class="card-link">VIEW SYSTEMS ↗</span>
-            </a>
-
-            <a href="missions.html" class="explore-card reveal">
-                <div class="card-icon">🚀</div>
-                <h3>SPACE MISSIONS</h3>
-                <p>Learn about spacecraft, planetary exploration and historic and ongoing missions.</p>
-                <span class="card-link">VIEW MISSIONS ↗</span>
-            </a>
-
-            <a href="research.html" class="explore-card reveal">
-                <div class="card-icon">🔭</div>
-                <h3>COSMIC RESEARCH</h3>
-                <p>Explore scientific discoveries, astronomical observations and emerging theories.</p>
-                <span class="card-link">ENTER RESEARCH ↗</span>
-            </a>
-
-            <a href="calculators.html" class="explore-card reveal">
-                <div class="card-icon">∑</div>
-                <h3>SCIENTIFIC CALCULATORS</h3>
-                <p>Explore mathematical tools and calculations related to engineering and space science.</p>
-                <span class="card-link">OPEN CALCULATORS ↗</span>
-            </a>
-
-        </div>
-    </div>
-</section>
-
-<!-- MATHEMATICS -->
-
-<section class="math-section" id="mathematics">
-    <div class="container">
-
-        <div class="section-tag">03 / MATHEMATICAL UNIVERSE</div>
-
-        <h2 class="section-title">The mathematics behind infinity.</h2>
-
-        <p class="section-description">
-            Mathematics is one of the fundamental languages used
-            to describe motion, gravity, trajectories and the
-            behaviour of celestial systems.
-        </p>
-
-        <div class="math-box reveal">
-
-            <div>
-                <div class="equation">
-                    ∫ f(x) dx
-                    <br>
-                    ∇ · F
-                    <br>
-                    F = Gm₁m₂ / r²
-                </div>
-            </div>
-
-            <div class="math-topics">
-
-                <div class="math-topic">
-                    DIFFERENTIAL CALCULUS
-                    <small>Rates of change and motion.</small>
-                </div>
-
-                <div class="math-topic">
-                    MULTIVARIABLE CALCULUS
-                    <small>Functions involving multiple variables.</small>
-                </div>
-
-                <div class="math-topic">
-                    INTEGRAL CALCULUS
-                    <small>Accumulation, areas and physical quantities.</small>
-                </div>
-
-                <div class="math-topic">
-                    DIFFERENTIAL EQUATIONS
-                    <small>Modelling dynamic systems and motion.</small>
+                <div class="hero-meta">
+                    <div>
+                        <strong>01</strong>
+                        <span>EXPLORE</span>
+                    </div>
+                    <div>
+                        <strong>02</strong>
+                        <span>UNDERSTAND</span>
+                    </div>
+                    <div>
+                        <strong>03</strong>
+                        <span>DISCOVER</span>
+                    </div>
                 </div>
 
             </div>
 
-        </div>
+            <!-- HERO PLANET -->
+            <div class="hero-visual reveal" aria-label="Decorative planetary illustration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
 
-    </div>
-</section>
+                <div class="planet">
+                    <div class="planet-surface"></div>
+                    <div class="planet-highlight"></div>
+                </div>
 
-<!-- ENGINEERING ACADEMY -->
+                <div class="planet-moon"></div>
+                <div class="planet-label">
+                    <span>UNKNOWN FRONTIERS</span>
+                    <strong>THE COSMOS AWAITS</strong>
+                </div>
+            </div>
 
-<section class="units-section" id="academy">
-    <div class="container">
-
-        <div class="section-tag">04 / ENGINEERING ACADEMY</div>
-
-        <h2 class="section-title">U23MA102 — Calculus for Engineers</h2>
-
-        <p class="section-description">
-            Five syllabus units integrated into the SPACECORE X
-            scientific learning experience.
-        </p>
-
-        <div class="unit-grid">
-
-            <a href="units/unit-1-matrices.html" class="unit-card">
-                <div class="unit-number">UNIT 01</div>
-                <h3>Matrices</h3>
-                <p>Matrix operations, systems and engineering applications.</p>
+            <a href="#mission" class="scroll-indicator" aria-label="Scroll to discover">
+                <span></span>
+                SCROLL TO DISCOVER
             </a>
 
-            <a href="units/unit-2-differential-calculus.html" class="unit-card">
-                <div class="unit-number">UNIT 02</div>
-                <h3>Differential Calculus</h3>
-                <p>Derivatives, differentiation and applications.</p>
-            </a>
+        </section>
 
-            <a href="units/unit-3-multivariable-calculus.html" class="unit-card">
-                <div class="unit-number">UNIT 03</div>
-                <h3>Multivariable Calculus</h3>
-                <p>Partial derivatives and multiple variables.</p>
-            </a>
 
-            <a href="units/unit-4-integral-calculus.html" class="unit-card">
-                <div class="unit-number">UNIT 04</div>
-                <h3>Integral Calculus</h3>
-                <p>Integration techniques and applications.</p>
-            </a>
+        <!-- INTRODUCTION -->
+        <section class="section mission-section" id="mission">
 
-            <a href="units/unit-5-differential-equations.html" class="unit-card">
-                <div class="unit-number">UNIT 05</div>
-                <h3>Differential Equations</h3>
-                <p>Mathematical modelling and dynamic systems.</p>
-            </a>
+            <div class="section-heading reveal">
+                <span class="section-kicker">THE PURPOSE</span>
+                <h2>THE UNIVERSE IS OUR <span class="gradient-text">LABORATORY.</span></h2>
+                <p>
+                    SPACECORE X brings together the science of space and the language
+                    of mathematics. Explore cosmic phenomena, understand scientific
+                    principles and discover the equations behind the universe.
+                </p>
+            </div>
 
-        </div>
+            <div class="mission-layout">
 
-        <div style="margin-top:35px;">
-            <a href="labs.html" class="btn btn-secondary">
-                ENTER MATHEMATICAL LABORATORY ↗
-            </a>
-        </div>
+                <div class="mission-visual reveal">
+                    <div class="mission-orbit">
+                        <div class="mission-planet"></div>
+                        <div class="mission-orbit-ring"></div>
+                    </div>
+                    <div class="mission-caption">
+                        <span>SPACECORE X / EXPLORATION SYSTEM</span>
+                        <strong>INFINITE POSSIBILITIES</strong>
+                    </div>
+                </div>
 
-    </div>
-</section>
+                <div class="mission-copy reveal">
+                    <span class="section-kicker">OUR VISION</span>
+                    <h3>Where equations meet the extraordinary.</h3>
 
-<!-- CALL TO ACTION -->
+                    <p>
+                        The cosmos is full of questions. How do planets move?
+                        What happens near a black hole? How do scientists estimate
+                        the age and expansion of the universe?
+                    </p>
 
-<section class="cta-section">
-    <div class="container reveal">
+                    <p>
+                        Mathematics gives us tools to investigate these questions.
+                        SPACECORE X connects engineering mathematics with the
+                        fascinating world of space science.
+                    </p>
 
-        <div class="section-tag">05 / THE JOURNEY CONTINUES</div>
+                    <a href="mathematics.html" class="text-link">
+                        EXPLORE THE MATHEMATICS <span>→</span>
+                    </a>
+                </div>
 
-        <h2 class="section-title">
-            The universe has no final chapter.
-        </h2>
+            </div>
+        </section>
 
-        <p>
-            Every equation opens a new possibility.
-            Every discovery reveals another question.
-            Begin your journey into the mathematics and science
-            of the cosmos.
-        </p>
 
-        <a href="explorer.html" class="btn btn-primary">
-            EXPLORE THE UNIVERSE ↗
-        </a>
+        <!-- EXPLORATION HUB -->
+        <section class="section explore-section" id="explore">
 
-    </div>
-</section>
+            <div class="section-heading reveal">
+                <span class="section-kicker">THE EXPLORATION HUB</span>
+                <h2>CHOOSE YOUR <span class="gradient-text">DESTINATION.</span></h2>
+                <p>
+                    Travel through the major discoveries, objects and ideas
+                    that shape our understanding of the universe.
+                </p>
+            </div>
 
-</main>
+            <div class="explore-grid">
 
-<!-- FOOTER -->
+                <a href="blackholes.html" class="explore-card reveal">
+                    <div class="card-image blackhole-image">
+                        <span class="card-number">01</span>
+                        <span class="card-symbol">◉</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">EXTREME GRAVITY</span>
+                        <h3>Black Holes</h3>
+                        <p>Explore event horizons, gravity, spacetime and singularities.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
 
-<footer>
-    <div class="footer-content">
+                <a href="cosmology.html" class="explore-card reveal">
+                    <div class="card-image cosmology-image">
+                        <span class="card-number">02</span>
+                        <span class="card-symbol">✧</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">ORIGIN OF EVERYTHING</span>
+                        <h3>Cosmology</h3>
+                        <p>Investigate the Big Bang, cosmic expansion and the structure of the universe.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
 
-        <div>
+                <a href="astrophysics.html" class="explore-card reveal">
+                    <div class="card-image astrophysics-image">
+                        <span class="card-number">03</span>
+                        <span class="card-symbol">✦</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">PHYSICS OF SPACE</span>
+                        <h3>Astrophysics</h3>
+                        <p>Understand stars, galaxies, radiation and the physical laws of space.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+                <a href="explorer.html" class="explore-card reveal">
+                    <div class="card-image explorer-image">
+                        <span class="card-number">04</span>
+                        <span class="card-symbol">◎</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">COSMIC JOURNEY</span>
+                        <h3>Universe Explorer</h3>
+                        <p>Navigate through the cosmic neighbourhood and explore celestial objects.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+                <a href="missions.html" class="explore-card reveal">
+                    <div class="card-image missions-image">
+                        <span class="card-number">05</span>
+                        <span class="card-symbol">⌁</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">HUMAN ACHIEVEMENT</span>
+                        <h3>Space Missions</h3>
+                        <p>Discover humanity's journey through spacecraft, probes and exploration.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+                <a href="satellites.html" class="explore-card reveal">
+                    <div class="card-image satellites-image">
+                        <span class="card-number">06</span>
+                        <span class="card-symbol">⌖</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">ORBITAL TECHNOLOGY</span>
+                        <h3>Satellites</h3>
+                        <p>Explore orbital motion, communication systems and satellite technology.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+                <a href="research.html" class="explore-card reveal">
+                    <div class="card-image research-image">
+                        <span class="card-number">07</span>
+                        <span class="card-symbol">⌬</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">SCIENTIFIC FRONTIERS</span>
+                        <h3>Research Centre</h3>
+                        <p>Explore scientific questions, discoveries and advanced space concepts.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+                <a href="calculators.html" class="explore-card reveal">
+                    <div class="card-image calculators-image">
+                        <span class="card-number">08</span>
+                        <span class="card-symbol">∑</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">MATHEMATICAL TOOLS</span>
+                        <h3>Cosmic Calculators</h3>
+                        <p>Investigate scientific relationships with interactive mathematical tools.</p>
+                        <span class="card-link">ENTER DISCOVERY <b>↗</b></span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- MATHEMATICS -->
+        <section class="section mathematics-section" id="mathematics">
+
+            <div class="math-box reveal">
+
+                <div class="math-content">
+                    <span class="section-kicker">THE LANGUAGE OF THE COSMOS</span>
+
+                    <h2>MATHEMATICS IS THE <span class="gradient-text">KEY.</span></h2>
+
+                    <p>
+                        Behind every orbit, every wave, every gravitational interaction
+                        and every model of cosmic expansion lies a mathematical idea.
+                    </p>
+
+                    <p>
+                        Discover how calculus, matrices, differential equations and
+                        multivariable mathematics connect with engineering and space science.
+                    </p>
+
+                    <a href="mathematics.html" class="primary-btn">
+                        ENTER MATHEMATICS CENTRE <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="math-equation" aria-label="Mathematical equation">
+                    <div class="equation-main">E = mc²</div>
+                    <div class="equation-line"></div>
+                    <div class="equation-secondary">∇ · E = ρ / ε₀</div>
+                    <div class="equation-secondary">F = Gm₁m₂ / r²</div>
+                    <div class="equation-secondary">dy / dx = f(x,y)</div>
+                    <span class="equation-caption">THE UNIVERSAL LANGUAGE</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MATHEMATICS ACADEMY -->
+        <section class="section academy-section" id="academy">
+
+            <div class="section-heading reveal">
+                <span class="section-kicker">U23MA102 / CALCULUS FOR ENGINEERS</span>
+                <h2>THE MATHEMATICS <span class="gradient-text">ACADEMY.</span></h2>
+                <p>
+                    Explore all five units of the engineering mathematics curriculum
+                    through concepts, equations, derivations and applications.
+                </p>
+            </div>
+
+            <div class="unit-grid">
+
+                <a href="units/unit-1-matrices.html" class="unit-card reveal">
+                    <span class="unit-number">UNIT 01</span>
+                    <div class="unit-icon">▦</div>
+                    <h3>Matrices</h3>
+                    <p>Matrix operations, transformations, systems and applications.</p>
+                    <span class="unit-link">OPEN UNIT <b>↗</b></span>
+                </a>
+
+                <a href="units/unit-2-differential-calculus.html" class="unit-card reveal">
+                    <span class="unit-number">UNIT 02</span>
+                    <div class="unit-icon">∂</div>
+                    <h3>Differential Calculus</h3>
+                    <p>Limits, derivatives, rates of change and engineering applications.</p>
+                    <span class="unit-link">OPEN UNIT <b>↗</b></span>
+                </a>
+
+                <a href="units/unit-3-multivariable-calculus.html" class="unit-card reveal">
+                    <span class="unit-number">UNIT 03</span>
+                    <div class="unit-icon">∇</div>
+                    <h3>Multivariable Calculus</h3>
+                    <p>Partial derivatives, gradients and functions of several variables.</p>
+                    <span class="unit-link">OPEN UNIT <b>↗</b></span>
+                </a>
+
+                <a href="units/unit-4-integral-calculus.html" class="unit-card reveal">
+                    <span class="unit-number">UNIT 04</span>
+                    <div class="unit-icon">∫</div>
+                    <h3>Integral Calculus</h3>
+                    <p>Integration, multiple integrals and mathematical applications.</p>
+                    <span class="unit-link">OPEN UNIT <b>↗</b></span>
+                </a>
+
+                <a href="units/unit-5-differential-equations.html" class="unit-card reveal">
+                    <span class="unit-number">UNIT 05</span>
+                    <div class="unit-icon">ⅆ</div>
+                    <h3>Differential Equations</h3>
+                    <p>Model changing systems through differential equations and solutions.</p>
+                    <span class="unit-link">OPEN UNIT <b>↗</b></span>
+                </a>
+
+            </div>
+
+            <div class="academy-footer reveal">
+                <span>FIVE UNITS. ONE MATHEMATICAL UNIVERSE.</span>
+                <a href="labs.html" class="text-link">VISIT MATHEMATICS LABORATORY →</a>
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CALL TO ACTION -->
+        <section class="section final-section">
+
+            <div class="final-content reveal">
+                <span class="section-kicker">YOUR JOURNEY STARTS HERE</span>
+
+                <h2>THE UNIVERSE HAS <span class="gradient-text">NO LIMITS.</span></h2>
+
+                <p>
+                    Question the unknown. Understand the science.
+                    Discover the mathematics behind the cosmos.
+                </p>
+
+                <a href="explorer.html" class="primary-btn">
+                    LAUNCH SPACE EXPLORER <span>↗</span>
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
             <div class="footer-brand">
-                SPACECORE<span> X</span>
+                <a href="index.html" class="logo">
+                    <span class="logo-symbol">✦</span>
+                    SPACECORE <span class="logo-x">X</span>
+                </a>
+
+                <p>
+                    Mathematics Meets the Mysteries of the Universe.
+                    A journey through science, technology and discovery.
+                </p>
             </div>
 
-            <p class="footer-text">
-                BEYOND THE LIMITS OF THE UNIVERSE.<br>
-                A Mathematical Gateway to Space Exploration.<br>
-                Nehru Institute of Technology · 2026
-            </p>
+            <div class="footer-column">
+                <h4>EXPLORE</h4>
+                <a href="blackholes.html">Black Holes</a>
+                <a href="cosmology.html">Cosmology</a>
+                <a href="astrophysics.html">Astrophysics</a>
+                <a href="explorer.html">Universe Explorer</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>DISCOVER</h4>
+                <a href="missions.html">Space Missions</a>
+                <a href="satellites.html">Satellites</a>
+                <a href="research.html">Research Centre</a>
+                <a href="calculators.html">Cosmic Calculators</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>ACADEMY</h4>
+                <a href="mathematics.html">Mathematics Centre</a>
+                <a href="labs.html">Laboratory</a>
+                <a href="#academy">Five Units</a>
+                <a href="team.html">Our Team</a>
+            </div>
+
         </div>
 
-        <div class="footer-credit">
-            OCTANE DEMONS<br>
-            DESIGNED & DEVELOPED BY SABARISH P<br>
-            B.TECH INFORMATION TECHNOLOGY<br>
-            © 2026 SPACECORE X
+        <div class="footer-bottom">
+            <span>© 2026 SPACECORE X. ALL RIGHTS RESERVED.</span>
+            <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+            <span>OCTANE DEMONS · B.TECH INFORMATION TECHNOLOGY</span>
+            <span>NEHRU INSTITUTE OF TECHNOLOGY</span>
         </div>
 
-    </div>
-</footer>
+    </footer>
 
-<script>
 
-/* MOBILE NAVIGATION */
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-    });
-});
-
-/* REVEAL ANIMATION */
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, {
-    threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-/* STAR FIELD */
-
-const canvas = document.getElementById("stars");
-const ctx = canvas.getContext("2d");
-
-let stars = [];
-
-function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = window.innerWidth * ratio;
-    canvas.height = window.innerHeight * ratio;
-
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    stars = [];
-
-    const count = Math.min(
-        180,
-        Math.floor(window.innerWidth * window.innerHeight / 7000)
-    );
-
-    for (let i = 0; i < count; i++) {
-        stars.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            radius: Math.random() * 1.4 + .3,
-            opacity: Math.random() * .7 + .2,
-            speed: Math.random() * .15 + .03
-        });
-    }
-}
-
-function animateStars() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    stars.forEach(star => {
-        star.y += star.speed;
-
-        if (star.y > window.innerHeight) {
-            star.y = 0;
-            star.x = Math.random() * window.innerWidth;
-        }
-
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-
-        ctx.fillStyle = `rgba(180,210,255,${star.opacity})`;
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animateStars);
-}
-
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
-animateStars();
-
-</script>
+    <!-- Main JavaScript -->
+    <script src="js/script.js" defer></script>
 
 </body>
 </html>
