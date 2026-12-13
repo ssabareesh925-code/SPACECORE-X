@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030611">
+<title>Mathematical Universe | SPACECORE X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#030611;
+--panel:#0b1428;
+--blue:#59aaff;
+--cyan:#68e5ff;
+--purple:#9a7bff;
+--text:#edf4ff;
+--muted:#91a0b9;
+--border:rgba(125,170,255,.17);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Inter,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(3,6,17,.94);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--border);
+}
+
+nav{
+max-width:1250px;
+margin:auto;
+padding:19px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-family:Orbitron,sans-serif;
+font-size:19px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.logo span{color:var(--blue)}
+
+.back{
+font-size:12px;
+color:var(--cyan);
+}
+
+.hero{
+min-height:480px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:90px 20px;
+background:
+radial-gradient(ellipse at 50% 50%,rgba(82,75,180,.2),transparent 65%);
+}
+
+.tag{
+font-family:Orbitron,sans-serif;
+color:var(--cyan);
+font-size:10px;
+letter-spacing:4px;
+margin-bottom:25px;
+}
+
+h1{
+font-family:Orbitron,sans-serif;
+font-size:clamp(35px,7vw,75px);
+background:linear-gradient(110deg,#fff,#76baff,#a18aff);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:680px;
+margin:25px auto;
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:65px 5%;
+}
+
+.heading{
+font-family:Orbitron,sans-serif;
+font-size:clamp(23px,4vw,35px);
+margin-bottom:15px;
+}
+
+.description{
+max-width:750px;
+font-size:13px;
+line-height:1.9;
+color:var(--muted);
+margin-bottom:35px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.card{
+background:linear-gradient(145deg,#101d38,#080e1d);
+border:1px solid var(--border);
+padding:25px;
+border-radius:9px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--blue);
+}
+
+.number{
+font-family:Orbitron,sans-serif;
+color:var(--cyan);
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+
+.card h3{
+font-family:Orbitron,sans-serif;
+font-size:14px;
+margin-bottom:12px;
+}
+
+.card p{
+font-size:12px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.equation{
+margin:20px 0;
+padding:16px;
+background:#050b19;
+border:1px solid var(--border);
+border-radius:6px;
+color:#9edcff;
+font-family:Georgia,serif;
+font-size:19px;
+text-align:center;
+overflow-wrap:anywhere;
+}
+
+.application{
+margin-top:17px;
+font-size:11px;
+color:#b7c8e2;
+line-height:1.8;
+}
+
+.application span{
+color:var(--cyan);
+}
+
+.lab{
+margin-top:35px;
+padding:30px;
+background:linear-gradient(145deg,#101c39,#090e20);
+border:1px solid var(--border);
+border-radius:10px;
+}
+
+.lab h3{
+font-family:Orbitron,sans-serif;
+font-size:17px;
+margin-bottom:15px;
+}
+
+.lab label{
+display:block;
+color:#aebed6;
+font-size:12px;
+margin:18px 0 8px;
+}
+
+.lab input,.lab select{
+width:100%;
+padding:13px;
+border-radius:5px;
+border:1px solid var(--border);
+background:#050b19;
+color:white;
+outline:none;
+}
+
+.lab button{
+margin-top:20px;
+padding:13px 22px;
+background:linear-gradient(110deg,#347fe8,#7359e8);
+color:white;
+border:0;
+border-radius:5px;
+cursor:pointer;
+font-weight:700;
+}
+
+.result{
+margin-top:20px;
+padding:17px;
+background:#050b19;
+border:1px solid var(--border);
+border-radius:6px;
+color:var(--cyan);
+font-size:13px;
+line-height:1.8;
+min-height:55px;
+}
+
+.unit-list{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:12px;
+}
+
+.unit{
+padding:20px;
+border:1px solid var(--border);
+background:#0b1428;
+border-radius:7px;
+}
+
+.unit strong{
+display:block;
+font-family:Orbitron,sans-serif;
+font-size:11px;
+color:var(--cyan);
+margin-bottom:12px;
+}
+
+.unit p{
+font-size:11px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.note{
+padding:25px;
+border-left:3px solid var(--purple);
+background:#0b1428;
+color:var(--muted);
+font-size:12px;
+line-height:1.9;
+margin-top:35px;
+}
+
+footer{
+border-top:1px solid var(--border);
+padding:35px;
+text-align:center;
+color:var(--muted);
+font-size:11px;
+line-height:2;
+}
+
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.unit-list{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px){
+.grid{grid-template-columns:1fr}
+.container{padding:50px 6%}
+.unit-list{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html" class="logo">SPACECORE<span> X</span></a>
+<a href="index.html" class="back">← MAIN CONTROL</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<div class="tag">SCIENTIFIC DIVISION / 02</div>
+<h1>MATHEMATICAL UNIVERSE</h1>
+<p>
+Mathematics is the language through which we describe
+motion, gravity, orbital trajectories and the structure
+of physical systems. Discover the equations that help
+scientists understand the cosmos.
+</p>
+</div>
+</section>
+
+<main>
+
+<section class="container">
+
+<h2 class="heading">The Mathematical Foundations</h2>
+
+<p class="description">
+Explore mathematical concepts and understand their connections
+to engineering, astronomy and space science.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="number">DOMAIN 01</div>
+<h3>LINEAR ALGEBRA</h3>
+<p>Study vectors, matrices, transformations and systems of linear equations.</p>
+<div class="equation">AX = B</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Coordinate transformations and spacecraft attitude calculations.
+</div>
+</article>
+
+<article class="card">
+<div class="number">DOMAIN 02</div>
+<h3>DIFFERENTIAL CALCULUS</h3>
+<p>Understand derivatives and how quantities change with respect to variables.</p>
+<div class="equation">dy / dx</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Velocity and acceleration from changing position.
+</div>
+</article>
+
+<article class="card">
+<div class="number">DOMAIN 03</div>
+<h3>MULTIVARIABLE CALCULUS</h3>
+<p>Study functions of several variables, partial derivatives and gradients.</p>
+<div class="equation">∇f</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Understanding spatial fields and variations in physical quantities.
+</div>
+</article>
+
+<article class="card">
+<div class="number">DOMAIN 04</div>
+<h3>INTEGRAL CALCULUS</h3>
+<p>Explore integration, accumulated quantities and continuous mathematical models.</p>
+<div class="equation">∫ f(x) dx</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Calculating displacement from velocity and accumulated physical quantities.
+</div>
+</article>
+
+<article class="card">
+<div class="number">DOMAIN 05</div>
+<h3>DIFFERENTIAL EQUATIONS</h3>
+<p>Model systems whose behaviour changes over time.</p>
+<div class="equation">dy/dt = f(t,y)</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Modelling spacecraft trajectories and dynamic systems.
+</div>
+</article>
+
+<article class="card">
+<div class="number">DOMAIN 06</div>
+<h3>VECTOR CALCULUS</h3>
+<p>Explore vector fields, divergence, curl and spatial derivatives.</p>
+<div class="equation">∇ · F</div>
+<div class="application">
+<span>SPACE APPLICATION</span><br>
+Studying gravitational and electromagnetic fields.
+</div>
+</article>
+
+</div>
+
+</section>
+
+<!-- ORBITAL MATHEMATICS -->
+
+<section class="container">
+
+<h2 class="heading">Orbital Mathematics</h2>
+
+<p class="description">
+A simplified introduction to the mathematical relationships
+governing circular orbits around a central celestial body.
+</p>
+
+<div class="grid">
+
+<article class="card">
+<div class="number">EQUATION 01</div>
+<h3>NEWTON'S GRAVITATION</h3>
+<div class="equation">F = GMm / r²</div>
+<p>Describes the gravitational force between two masses separated by a distance.</p>
+</article>
+
+<article class="card">
+<div class="number">EQUATION 02</div>
+<h3>CIRCULAR ORBIT SPEED</h3>
+<div class="equation">v = √(GM/r)</div>
+<p>Gives the speed required for an ideal circular orbit under a central gravitational field.</p>
+</article>
+
+<article class="card">
+<div class="number">EQUATION 03</div>
+<h3>KEPLER'S THIRD LAW</h3>
+<div class="equation">T² = 4π²a³ / GM</div>
+<p>Relates the orbital period to the semi-major axis of an orbit.</p>
+</article>
+
+</div>
+
+<div class="note">
+These equations use idealised Newtonian models. Real spacecraft
+trajectories can require additional factors such as orbital
+eccentricity, atmospheric drag, perturbations and relativistic effects.
+</div>
+
+</section>
+
+<!-- INTERACTIVE LAB -->
+
+<section class="container">
+
+<h2 class="heading">Interactive Mathematics Laboratory</h2>
+
+<p class="description">
+Experiment with basic mathematical models using the calculators below.
+</p>
+
+<div class="lab">
+
+<h3>01 / DIFFERENTIATION</h3>
+
+<p class="description">
+For the function f(x) = ax² + bx + c, calculate its derivative
+at a selected value of x.
+</p>
+
+<label>Coefficient a</label>
+<input type="number" id="a" value="2" step="any">
+
+<label>Coefficient b</label>
+<input type="number" id="b" value="3" step="any">
+
+<label>Coefficient c</label>
+<input type="number" id="c" value="1" step="any">
+
+<label>Value of x</label>
+<input type="number" id="x" value="4" step="any">
+
+<button onclick="differentiate()">CALCULATE DERIVATIVE</button>
+
+<div class="result" id="diffResult">
+Your result will appear here.
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>02 / CIRCULAR ORBIT MODEL</h3>
+
+<p class="description">
+Calculate the theoretical circular orbital speed using
+v = √(GM/r). This is an idealised two-body model.
+</p>
+
+<label>Central body mass (kg)</label>
+<input type="number" id="mass" value="5.972e24" step="any">
+
+<label>Orbital radius from body centre (metres)</label>
+<input type="number" id="radius" value="7000000" step="any">
+
+<button onclick="calculateOrbit()">CALCULATE ORBIT SPEED</button>
+
+<div class="result" id="orbitResult">
+Your result will appear here.
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>03 / INTEGRATION</h3>
+
+<p class="description">
+For the function f(x) = ax², calculate the definite integral
+between two limits.
+</p>
+
+<label>Coefficient a</label>
+<input type="number" id="ia" value="2" step="any">
+
+<label>Lower limit</label>
+<input type="number" id="lower" value="0" step="any">
+
+<label>Upper limit</label>
+<input type="number" id="upper" value="3" step="any">
+
+<button onclick="integrate()">CALCULATE INTEGRAL</button>
+
+<div class="result" id="intResult">
+Your result will appear here.
+</div>
+
+</div>
+
+</section>
+
+<!-- SYLLABUS -->
+
+<section class="container">
+
+<h2 class="heading">Engineering Mathematics Academy</h2>
+
+<p class="description">
+The complete U23MA102 syllabus remains an essential
+academic component of SPACECORE X.
+</p>
+
+<div class="unit-list">
+
+<a href="units/unit-1-matrices.html" class="unit">
+<strong>UNIT 01</strong>
+<p>Matrices and their engineering applications.</p>
+</a>
+
+<a href="units/unit-2-differential-calculus.html" class="unit">
+<strong>UNIT 02</strong>
+<p>Differential Calculus and applications.</p>
+</a>
+
+<a href="units/unit-3-multivariable-calculus.html" class="unit">
+<strong>UNIT 03</strong>
+<p>Multivariable Calculus.</p>
+</a>
+
+<a href="units/unit-4-integral-calculus.html" class="unit">
+<strong>UNIT 04</strong>
+<p>Integral Calculus.</p>
+</a>
+
+<a href="units/unit-5-differential-equations.html" class="unit">
+<strong>UNIT 05</strong>
+<p>Differential Equations.</p>
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+SPACECORE X · MATHEMATICAL UNIVERSE<br>
+OCTANE DEMONS · NEHRU INSTITUTE OF TECHNOLOGY<br>
+DESIGNED & DEVELOPED BY SABARISH P · 2026
+</footer>
+
+<script>
+
+function differentiate(){
+
+const a=Number(document.getElementById("a").value);
+const b=Number(document.getElementById("b").value);
+const x=Number(document.getElementById("x").value);
+
+if(![a,b,x].every(Number.isFinite)){
+document.getElementById("diffResult").textContent="Enter valid numerical values.";
+return;
+}
+
+const derivative=2*a*x+b;
+
+document.getElementById("diffResult").innerHTML=
+`<strong>f'(x) = 2ax + b</strong><br>
+At x = ${x}<br>
+Derivative = <strong>${derivative.toLocaleString(undefined,{maximumFractionDigits:6})}</strong>`;
+}
+
+function calculateOrbit(){
+
+const G=6.67430e-11;
+const mass=Number(document.getElementById("mass").value);
+const radius=Number(document.getElementById("radius").value);
+
+if(!Number.isFinite(mass)||!Number.isFinite(radius)||mass<=0||radius<=0){
+document.getElementById("orbitResult").textContent="Enter positive valid mass and radius values.";
+return;
+}
+
+const velocity=Math.sqrt(G*mass/radius);
+const period=2*Math.PI*radius/velocity;
+
+document.getElementById("orbitResult").innerHTML=
+`Circular orbital speed: <strong>${(velocity/1000).toFixed(3)} km/s</strong><br>
+Ideal circular period: <strong>${(period/3600).toFixed(3)} hours</strong><br>
+Model: Newtonian two-body approximation.`;
+}
+
+function integrate(){
+
+const a=Number(document.getElementById("ia").value);
+const lower=Number(document.getElementById("lower").value);
+const upper=Number(document.getElementById("upper").value);
+
+if(![a,lower,upper].every(Number.isFinite)){
+document.getElementById("intResult").textContent="Enter valid numerical values.";
+return;
+}
+
+const result=(a/3)*(Math.pow(upper,3)-Math.pow(lower,3));
+
+document.getElementById("intResult").innerHTML=
+`Function: f(x) = ${a}x²<br>
+Limits: ${lower} to ${upper}<br>
+Definite integral: <strong>${result.toLocaleString(undefined,{maximumFractionDigits:6})}</strong>`;
+}
+
+</script>
+
+</body>
+</html>
