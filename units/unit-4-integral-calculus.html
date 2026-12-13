@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="SPACECORE X — Unit 4 Integral Calculus. Explore integration, its methods, applications and mathematical connections to space science.">
+<title>Unit 04 | Integral Calculus — SPACECORE X</title>
+
+<style>
+:root{
+  --bg:#050914;
+  --panel:#0b1425;
+  --panel2:#101d32;
+  --cyan:#5de5ff;
+  --blue:#688cff;
+  --violet:#a78bfa;
+  --text:#e9f3ff;
+  --muted:#94a7c2;
+  --border:rgba(120,180,255,.16);
+  --gold:#f4cf83;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(43,94,180,.16),transparent 38%),
+    radial-gradient(ellipse at 90% 30%,rgba(103,65,190,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 80% 30%,#9ddcff 50%,transparent),
+    radial-gradient(2px 2px at 45% 75%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 70% 90%,#fff 50%,transparent),
+    radial-gradient(1px 1px at 25% 55%,#8ebaff 50%,transparent);
+  background-size:260px 260px;
+  opacity:.45;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(5,9,20,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  min-height:68px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;
+}
+.brand{font-weight:900;letter-spacing:2px;font-size:1.05rem}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:.83rem;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;background:transparent;color:var(--text);
+  border:1px solid var(--border);padding:7px 11px;border-radius:8px;
+}
+
+.hero{
+  padding:78px 0 58px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"∫";position:absolute;right:8%;top:8px;
+  font-size:19rem;font-weight:200;color:rgba(93,229,255,.045);
+  line-height:1;pointer-events:none;
+}
+.eyebrow{
+  color:var(--cyan);font-size:.75rem;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:1.08;margin:15px 0;
+  letter-spacing:-2px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:680px;color:var(--muted);font-size:1.05rem}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.pill{
+  border:1px solid var(--border);background:rgba(12,25,45,.7);
+  color:#c7d9f0;padding:7px 13px;border-radius:30px;font-size:.77rem;
+}
+
+main{padding:48px 0 80px}
+.section{margin-bottom:54px;scroll-margin-top:90px}
+.section-heading{margin-bottom:20px}
+.section-heading small{
+  color:var(--cyan);letter-spacing:2px;text-transform:uppercase;
+  font-size:.7rem;font-weight:800;
+}
+.section-heading h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:5px 0}
+.section-heading p{color:var(--muted);max-width:720px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(16,29,50,.92),rgba(8,16,31,.92));
+  border:1px solid var(--border);border-radius:17px;padding:23px;
+  transition:transform .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(93,229,255,.4)}
+.card h3{font-size:1.08rem;margin-bottom:10px;color:#dceeff}
+.card p,.card li{color:var(--muted);font-size:.92rem}
+.card ul{padding-left:20px;margin-top:10px}
+.formula{
+  margin:14px 0;padding:14px 16px;border-radius:10px;
+  background:rgba(93,229,255,.055);
+  border:1px solid rgba(93,229,255,.17);
+  color:#a9edff;font-size:1.02rem;overflow-x:auto;
+}
+.formula strong{color:#fff}
+.note{
+  margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);
+  background:rgba(244,207,131,.055);color:#d8c9a7;
+  font-size:.86rem;border-radius:0 8px 8px 0;
+}
+.wide{grid-column:1/-1}
+
+.steps{counter-reset:step}
+.step{
+  position:relative;padding:4px 0 18px 43px;
+  border-left:1px solid rgba(93,229,255,.25);margin-left:13px;
+}
+.step:last-child{border-left-color:transparent}
+.step:before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:-14px;top:0;width:27px;height:27px;
+  display:grid;place-items:center;border-radius:50%;
+  background:#102d42;border:1px solid var(--cyan);
+  color:var(--cyan);font-size:.8rem;font-weight:800;
+}
+.step h3{font-size:1rem;margin-bottom:5px}
+.step p{color:var(--muted);font-size:.9rem}
+
+.calculator{
+  background:linear-gradient(145deg,#101f37,#091323);
+  border:1px solid rgba(93,229,255,.3);border-radius:20px;
+  padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.calculator h3{margin-bottom:8px}
+.calculator p{color:var(--muted);font-size:.9rem}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:17px}
+.field label{display:block;color:var(--muted);font-size:.78rem;margin-bottom:5px}
+.field input{
+  width:100%;padding:11px 12px;border-radius:9px;
+  background:#07101e;border:1px solid var(--border);
+  color:white;outline:none;
+}
+.field input:focus{border-color:var(--cyan)}
+.action{
+  margin-top:15px;padding:11px 18px;border:0;border-radius:9px;
+  background:linear-gradient(90deg,#38cce9,#758cff);
+  color:#06101d;font-weight:900;cursor:pointer;
+}
+.action:hover{filter:brightness(1.1)}
+.result{
+  margin-top:15px;padding:15px;border-radius:10px;
+  background:rgba(93,229,255,.07);border:1px solid var(--border);
+  min-height:68px;color:#c8f5ff;overflow-wrap:anywhere;
+}
+.result strong{display:block;color:var(--cyan);margin-bottom:5px}
+
+.example{
+  background:#07101e;border:1px solid var(--border);
+  padding:17px;border-radius:12px;margin-top:13px;
+}
+.example p{margin:5px 0}
+
+.quiz-option{
+  display:block;width:100%;text-align:left;padding:13px 15px;
+  margin-top:9px;border:1px solid var(--border);
+  background:#0a1527;color:var(--text);border-radius:9px;cursor:pointer;
+}
+.quiz-option:hover{border-color:var(--cyan)}
+.quiz-option.correct{border-color:#4ade80;background:rgba(74,222,128,.09)}
+.quiz-option.wrong{border-color:#fb7185;background:rgba(251,113,133,.08)}
+#quiz-feedback{margin-top:14px;color:var(--muted);min-height:28px}
+
+.unit-nav{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:45px;padding-top:22px;border-top:1px solid var(--border);
+}
+.unit-nav a{
+  padding:11px 15px;border:1px solid var(--border);
+  border-radius:9px;color:#c9e8ff;font-size:.86rem;
+}
+.unit-nav a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+footer{
+  border-top:1px solid var(--border);padding:28px 0;
+  color:var(--muted);font-size:.8rem;text-align:center;
+}
+footer strong{color:var(--cyan);letter-spacing:2px}
+
+@media(max-width:760px){
+  .grid,.calculator{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    padding:18px 5%;background:#081222;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex;flex-direction:column;align-items:flex-start}
+  .menu-btn{display:block}
+  .hero{padding:58px 0 45px}
+  .hero:after{font-size:12rem;right:-10px;top:20px}
+  .unit-nav{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">SPACECORE <span>X</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../explorer.html">Explorer</a>
+      <a href="../mathematics.html">Mathematics</a>
+      <a href="../missions.html">Missions</a>
+      <a href="../team.html">Team</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">SPACECORE X / MATHEMATICAL SCIENCES</div>
+    <h1>UNIT 04<br><span>Integral Calculus</span></h1>
+    <p>
+      Discover the mathematics of accumulation, area and change.
+      From calculating regions beneath curves to understanding
+      continuous physical quantities, integration connects
+      mathematical theory with the universe.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">U23MA102</span>
+      <span class="pill">Calculus for Engineers</span>
+      <span class="pill">Unit 04 / 05</span>
+      <span class="pill">OCTANE DEMONS</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- INTRODUCTION -->
+  <section class="section" id="introduction">
+    <div class="section-heading">
+      <small>01 / Foundations</small>
+      <h2>Introduction to Integration</h2>
+      <p>Understand the reverse process of differentiation and its importance in mathematics and science.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>What is Integration?</h3>
+        <p>
+          Integration is a fundamental operation of calculus.
+          It is commonly introduced as the reverse process of
+          differentiation. It is also used to calculate accumulated
+          quantities, areas and other continuous totals.
+        </p>
+        <div class="formula">
+          If F'(x) = f(x), then<br>
+          <strong>∫ f(x) dx = F(x) + C</strong>
+        </div>
+        <p>Here, C represents the arbitrary constant of integration.</p>
+      </article>
+
+      <article class="card">
+        <h3>Why is Integration Important?</h3>
+        <ul>
+          <li>Calculating area under a curve.</li>
+          <li>Finding displacement from velocity.</li>
+          <li>Calculating accumulated quantities.</li>
+          <li>Modelling continuous physical systems.</li>
+          <li>Studying energy and scientific measurements.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h3>Differentiation vs Integration</h3>
+        <div class="grid">
+          <div>
+            <p><strong style="color:var(--cyan)">Differentiation</strong></p>
+            <div class="formula">f(x) → f'(x)</div>
+            <p>Measures the rate at which a quantity changes.</p>
+          </div>
+          <div>
+            <p><strong style="color:var(--cyan)">Integration</strong></p>
+            <div class="formula">f'(x) → f(x) + C</div>
+            <p>Recovers an antiderivative and describes accumulation.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- INDEFINITE INTEGRALS -->
+  <section class="section" id="indefinite">
+    <div class="section-heading">
+      <small>02 / Core Concepts</small>
+      <h2>Indefinite Integrals</h2>
+      <p>An indefinite integral represents a family of antiderivatives.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>General Form</h3>
+        <div class="formula">∫ f(x) dx = F(x) + C</div>
+        <p>
+          The symbol ∫ represents integration, f(x) is the
+          integrand, dx identifies the variable, and C is the
+          constant of integration.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Power Rule of Integration</h3>
+        <div class="formula">
+          ∫ xⁿ dx = xⁿ⁺¹ / (n+1) + C
+        </div>
+        <p>Valid for n ≠ −1.</p>
+        <div class="note">
+          When n = −1, the corresponding integral is
+          ∫(1/x) dx = ln|x| + C.
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>Standard Integration Formulae</h3>
+        <div class="grid">
+          <div>
+            <div class="formula">∫ 1 dx = x + C</div>
+            <div class="formula">∫ x dx = x²/2 + C</div>
+            <div class="formula">∫ x² dx = x³/3 + C</div>
+            <div class="formula">∫ eˣ dx = eˣ + C</div>
+          </div>
+          <div>
+            <div class="formula">∫ cos x dx = sin x + C</div>
+            <div class="formula">∫ sin x dx = −cos x + C</div>
+            <div class="formula">∫ sec²x dx = tan x + C</div>
+            <div class="formula">∫ 1/x dx = ln|x| + C</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- METHODS -->
+  <section class="section" id="methods">
+    <div class="section-heading">
+      <small>03 / Techniques</small>
+      <h2>Methods of Integration</h2>
+      <p>Different mathematical expressions require different integration techniques.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>1. Direct Integration</h3>
+        <p>Apply known standard formulae and integration rules directly.</p>
+        <div class="example">
+          <p>Evaluate: ∫ (3x² + 2x + 4) dx</p>
+          <div class="formula">
+            = 3(x³/3) + 2(x²/2) + 4x + C
+          </div>
+          <div class="formula">= x³ + x² + 4x + C</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. Substitution Method</h3>
+        <p>
+          Substitution simplifies an integral by replacing a
+          complicated expression with a new variable.
+        </p>
+        <div class="example">
+          <p>Evaluate: ∫ 2x(x² + 1)⁵ dx</p>
+          <div class="formula">Let u = x² + 1</div>
+          <div class="formula">du = 2x dx</div>
+          <div class="formula">∫ u⁵ du = u⁶/6 + C</div>
+          <div class="formula">(x² + 1)⁶/6 + C</div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>3. Integration by Parts</h3>
+        <p>
+          Integration by parts is useful when the integrand is
+          a product of two functions.
+        </p>
+        <div class="formula">
+          ∫ u dv = uv − ∫ v du
+        </div>
+        <p>Choose u and dv so that the remaining integral becomes simpler.</p>
+        <div class="example">
+          <p><strong>Example:</strong> Evaluate ∫ x eˣ dx</p>
+          <div class="formula">Let u = x, dv = eˣ dx</div>
+          <div class="formula">du = dx, v = eˣ</div>
+          <div class="formula">= xeˣ − ∫ eˣ dx</div>
+          <div class="formula"><strong>= xeˣ − eˣ + C</strong></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DEFINITE INTEGRALS -->
+  <section class="section" id="definite">
+    <div class="section-heading">
+      <small>04 / Bounded Integration</small>
+      <h2>Definite Integrals</h2>
+      <p>Definite integration evaluates the accumulated value over a specified interval.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Definition</h3>
+        <div class="formula">
+          ∫ₐᵇ f(x) dx = F(b) − F(a)
+        </div>
+        <p>
+          Here, a is the lower limit, b is the upper limit,
+          and F is an antiderivative of f.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Fundamental Theorem of Calculus</h3>
+        <p>
+          The Fundamental Theorem of Calculus establishes
+          the relationship between differentiation and
+          definite integration.
+        </p>
+        <div class="formula">
+          d/dx [ ∫ₐˣ f(t) dt ] = f(x)
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>Worked Example</h3>
+        <p>Evaluate the definite integral:</p>
+        <div class="formula">∫₀² x² dx</div>
+        <div class="formula">= [x³/3]₀²</div>
+        <div class="formula">= 8/3 − 0</div>
+        <div class="formula"><strong>= 8/3 square units</strong></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="section" id="applications">
+    <div class="section-heading">
+      <small>05 / Engineering Connections</small>
+      <h2>Applications of Integration</h2>
+      <p>Integration helps engineers and scientists model accumulated quantities in real-world systems.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Area Under a Curve</h3>
+        <p>
+          Definite integration can calculate the signed area
+          between a function and the x-axis over an interval.
+        </p>
+        <div class="formula">A = ∫ₐᵇ f(x) dx</div>
+      </article>
+
+      <article class="card">
+        <h3>Motion and Displacement</h3>
+        <p>
+          When velocity is known as a function of time,
+          integration can determine displacement.
+        </p>
+        <div class="formula">s = ∫ v(t) dt</div>
+      </article>
+
+      <article class="card">
+        <h3>Accumulated Quantity</h3>
+        <p>
+          If a quantity changes continuously at a known rate,
+          integration can determine its total change.
+        </p>
+        <div class="formula">Total change = ∫ rate dt</div>
+      </article>
+
+      <article class="card">
+        <h3>Orbital and Space Science</h3>
+        <p>
+          Integration is used in mathematical modelling of
+          motion, accumulated effects and physical quantities
+          in celestial mechanics.
+        </p>
+        <div class="formula">Δr = ∫ v(t) dt</div>
+        <p>
+          In a simplified one-dimensional model, integrating
+          velocity over time gives displacement.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator">
+    <div class="section-heading">
+      <small>06 / Interactive Mathematics Lab</small>
+      <h2>Integration Calculator</h2>
+      <p>
+        Calculate the indefinite integral of a polynomial
+        using the power rule.
+      </p>
+    </div>
+
+    <div class="calculator">
+      <div>
+        <h3>Polynomial Function</h3>
+        <p>
+          Enter the coefficients for:<br>
+          f(x) = ax³ + bx² + cx + d
+        </p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="coefA">Coefficient a</label>
+            <input id="coefA" type="number" step="any" value="3">
+          </div>
+          <div class="field">
+            <label for="coefB">Coefficient b</label>
+            <input id="coefB" type="number" step="any" value="2">
+          </div>
+          <div class="field">
+            <label for="coefC">Coefficient c</label>
+            <input id="coefC" type="number" step="any" value="4">
+          </div>
+          <div class="field">
+            <label for="coefD">Constant d</label>
+            <input id="coefD" type="number" step="any" value="5">
+          </div>
+        </div>
+
+        <button class="action" id="calculateBtn">Calculate Integral ↗</button>
+      </div>
+
+      <div>
+        <h3>Mathematical Output</h3>
+        <p>
+          The calculator applies the integration power rule
+          separately to each polynomial term.
+        </p>
+        <div class="result" id="integralResult" aria-live="polite">
+          <strong>Result</strong>
+          ∫ f(x) dx = 0.75x⁴ + 0.667x³ + 2x² + 5x + C
+        </div>
+        <div class="result" id="workingResult" aria-live="polite">
+          <strong>Working</strong>
+          Each power is increased by one and divided by its new exponent.
+        </div>
+        <div class="note">
+          This calculator handles polynomial functions of the
+          specified cubic form. It is an educational tool.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <div class="section-heading">
+      <small>07 / Knowledge Check</small>
+      <h2>Test Your Understanding</h2>
+      <p>Answer the question to check your understanding of integration.</p>
+    </div>
+
+    <div class="card">
+      <h3>Question 01</h3>
+      <p>
+        What is the indefinite integral of 6x² with respect to x?
+      </p>
+
+      <button class="quiz-option" data-answer="wrong">A. 6x³ + C</button>
+      <button class="quiz-option" data-answer="correct">B. 2x³ + C</button>
+      <button class="quiz-option" data-answer="wrong">C. 3x² + C</button>
+      <button class="quiz-option" data-answer="wrong">D. 12x + C</button>
+
+      <div id="quiz-feedback" aria-live="polite">
+        Select an answer to see your result.
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="section" id="summary">
+    <div class="section-heading">
+      <small>08 / Mission Summary</small>
+      <h2>What You Explored</h2>
+    </div>
+
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <h3>Integration Fundamentals</h3>
+          <p>Understood integration as an inverse process of differentiation.</p>
+        </div>
+        <div class="step">
+          <h3>Indefinite Integrals</h3>
+          <p>Studied standard integration formulae and the constant of integration.</p>
+        </div>
+        <div class="step">
+          <h3>Integration Techniques</h3>
+          <p>Explored direct integration, substitution and integration by parts.</p>
+        </div>
+        <div class="step">
+          <h3>Definite Integration</h3>
+          <p>Learned limits of integration and the Fundamental Theorem of Calculus.</p>
+        </div>
+        <div class="step">
+          <h3>Engineering Applications</h3>
+          <p>Connected integration with area, motion, accumulation and space science.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATION -->
+  <div class="unit-nav">
+    <a href="unit-3-multivariable-calculus.html">← Previous: Unit 03</a>
+    <a href="unit-5-differential-equations.html">Next: Unit 05 →</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SPACECORE X</strong>
+    <p>Mathematics meets the mysteries of the universe.</p>
+    <p>Designed &amp; Developed by OCTANE DEMONS · 2026</p>
+    <p>U23MA102 · Calculus for Engineers · Nehru Institute of Technology</p>
+  </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+/* NUMBER FORMATTING */
+function cleanNumber(value){
+  if(Math.abs(value) < 1e-10) return "0";
+  return Number(value.toPrecision(8)).toString();
+}
+
+/* POLYNOMIAL TERM FORMATTER */
+function polynomialTerm(coefficient, power, variable = "x"){
+  if(Math.abs(coefficient) < 1e-10) return "";
+
+  const absCoefficient = Math.abs(coefficient);
+  const coefficientText =
+    (Math.abs(absCoefficient - 1) < 1e-10 && power !== 0)
+      ? ""
+      : cleanNumber(absCoefficient);
+
+  let variableText = "";
+  if(power === 1) variableText = variable;
+  else if(power !== 0) variableText = variable + "⁰¹²³⁴⁵⁶⁷⁸⁹"[power] || variable + "^" + power;
+
+  return coefficientText + variableText;
+}
+
+/* SAFER POLYNOMIAL FORMATTER */
+function formatPolynomial(terms){
+  let output = "";
+
+  terms.forEach(term => {
+    const coefficient = term.coefficient;
+    const power = term.power;
+
+    if(Math.abs(coefficient) < 1e-10) return;
+
+    const absCoefficient = Math.abs(coefficient);
+    let part = "";
+
+    if(power === 0){
+      part = cleanNumber(absCoefficient);
+    }else{
+      const variablePart = power === 1 ? "x" : "x^" + power;
+      const coefficientPart =
+        Math.abs(absCoefficient - 1) < 1e-10
+          ? ""
+          : cleanNumber(absCoefficient);
+
+      part = coefficientPart + variablePart;
+    }
+
+    if(output === ""){
+      output = coefficient < 0 ? "-" + part : part;
+    }else{
+      output += coefficient < 0 ? " - " + part : " + " + part;
+    }
+  });
+
+  return output || "0";
+}
+
+/* INTEGRATION CALCULATOR */
+function calculateIntegral(){
+  const a = Number(document.getElementById("coefA").value);
+  const b = Number(document.getElementById("coefB").value);
+  const c = Number(document.getElementById("coefC").value);
+  const d = Number(document.getElementById("coefD").value);
+
+  const resultBox = document.getElementById("integralResult");
+  const workingBox = document.getElementById("workingResult");
+
+  if(![a,b,c,d].every(Number.isFinite)){
+    resultBox.innerHTML = "<strong>Invalid input</strong>Please enter valid numerical coefficients.";
+    workingBox.innerHTML = "<strong>Working</strong>Check all four coefficient fields.";
+    return;
+  }
+
+  /*
+    Integral of:
+    ax^3 + bx^2 + cx + d
+
+    = (a/4)x^4 + (b/3)x^3
+      + (c/2)x^2 + dx + C
+  */
+
+  const integratedTerms = [
+    {coefficient:a/4,power:4},
+    {coefficient:b/3,power:3},
+    {coefficient:c/2,power:2},
+    {coefficient:d,power:1}
+  ];
+
+  const answer = formatPolynomial(integratedTerms) + " + C";
+
+  resultBox.innerHTML =
+    "<strong>Integrated Function</strong>" +
+    "∫ f(x) dx = " + answer;
+
+  const working =
+    "a x³ → (" + cleanNumber(a/4) + ")x⁴" +
+    "<br>b x² → (" + cleanNumber(b/3) + ")x³" +
+    "<br>c x → (" + cleanNumber(c/2) + ")x²" +
+    "<br>d → " + cleanNumber(d) + "x";
+
+  workingBox.innerHTML =
+    "<strong>Step-by-Step Working</strong>" + working +
+    "<br><br>Final answer includes the arbitrary constant C.";
+}
+
+document.getElementById("calculateBtn")
+  .addEventListener("click", calculateIntegral);
+
+["coefA","coefB","coefC","coefD"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown", event => {
+    if(event.key === "Enter") calculateIntegral();
+  });
+});
+
+calculateIntegral();
+
+/* QUIZ */
+const quizOptions = document.querySelectorAll(".quiz-option");
+const feedback = document.getElementById("quiz-feedback");
+let quizAnswered = false;
+
+quizOptions.forEach(option => {
+  option.addEventListener("click", () => {
+    if(quizAnswered) return;
+    quizAnswered = true;
+
+    const isCorrect = option.dataset.answer === "correct";
+
+    option.classList.add(isCorrect ? "correct" : "wrong");
+
+    if(isCorrect){
+      feedback.textContent =
+        "Correct! ∫ 6x² dx = 6 × (x³/3) + C = 2x³ + C.";
+      feedback.style.color = "#4ade80";
+    }else{
+      feedback.textContent =
+        "Not quite. Apply the power rule: increase the exponent by one and divide by the new exponent. The correct answer is 2x³ + C.";
+      feedback.style.color = "#fb9aaa";
+
+      quizOptions.forEach(item => {
+        if(item.dataset.answer === "correct"){
+          item.classList.add("correct");
+        }
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
