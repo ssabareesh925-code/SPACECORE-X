@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030611">
+<title>Cosmic Explorer | SPACECORE X</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#030611;
+    --panel:#0b1428;
+    --blue:#59aaff;
+    --cyan:#68e5ff;
+    --purple:#9a7bff;
+    --text:#edf4ff;
+    --muted:#91a0b9;
+    --border:rgba(125,170,255,.17);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(3,6,17,.92);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+}
+
+nav{
+    max-width:1250px;
+    margin:auto;
+    padding:19px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:Orbitron,sans-serif;
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{color:var(--blue)}
+
+.back{
+    color:var(--cyan);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.hero{
+    min-height:530px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+    background:
+    radial-gradient(ellipse at 50% 50%,rgba(82,75,180,.25),transparent 60%),
+    radial-gradient(ellipse at 20% 20%,rgba(38,110,190,.13),transparent 50%);
+}
+
+.tag{
+    color:var(--cyan);
+    font-family:Orbitron,sans-serif;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+h1{
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(38px,7vw,76px);
+    background:linear-gradient(110deg,#fff,#75baff,#a58aff);
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:670px;
+    margin:25px auto;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:65px 5%;
+}
+
+.section-title{
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(22px,4vw,34px);
+    margin-bottom:15px;
+}
+
+.description{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:13px;
+    max-width:720px;
+    margin-bottom:30px;
+}
+
+.search{
+    width:100%;
+    padding:16px 20px;
+    background:#0b1428;
+    border:1px solid var(--border);
+    color:white;
+    border-radius:7px;
+    outline:none;
+    margin-bottom:25px;
+    font-size:13px;
+}
+
+.search:focus{border-color:var(--blue)}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.filter{
+    padding:10px 17px;
+    border:1px solid var(--border);
+    background:#0b1428;
+    color:#b8c7df;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:11px;
+}
+
+.filter.active,.filter:hover{
+    background:#17345b;
+    color:var(--cyan);
+    border-color:var(--blue);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    background:linear-gradient(145deg,#101d38,#080e1d);
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:var(--blue);
+}
+
+.card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+    background:#111a30;
+}
+
+.card-content{padding:22px}
+
+.category{
+    color:var(--cyan);
+    font-size:9px;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    font-family:Orbitron,sans-serif;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.card p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.read{
+    margin-top:18px;
+    display:inline-block;
+    color:var(--cyan);
+    font-size:11px;
+    cursor:pointer;
+    background:none;
+    border:0;
+    font-weight:600;
+}
+
+.fact{
+    margin-top:70px;
+    padding:35px;
+    background:linear-gradient(110deg,#101c39,#11152d);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.fact h2{
+    font-family:Orbitron,sans-serif;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.fact p{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:13px;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.82);
+}
+
+.modal.show{display:flex}
+
+.modal-content{
+    width:100%;
+    max-width:650px;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:30px;
+    background:#0b1428;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.modal-content h2{
+    font-family:Orbitron,sans-serif;
+    font-size:21px;
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:13px;
+}
+
+.close{
+    float:right;
+    background:none;
+    color:var(--cyan);
+    border:0;
+    cursor:pointer;
+    font-size:23px;
+}
+
+footer{
+    padding:35px 5%;
+    text-align:center;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:11px;
+    line-height:2;
+}
+
+@media(max-width:850px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px){
+    .grid{grid-template-columns:1fr}
+    .card img{height:210px}
+    .container{padding:50px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html" class="logo">SPACECORE<span> X</span></a>
+<a href="index.html" class="back">← MAIN CONTROL</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<div class="tag">SPACECORE X / EXPLORATION DIVISION</div>
+<h1>COSMIC EXPLORER</h1>
+<p>
+Travel across the observable universe. Discover galaxies,
+understand stellar systems, investigate extreme cosmic objects
+and explore the science behind our universe.
+</p>
+</div>
+</section>
+
+<main class="container">
+
+<div class="section-title">Explore the Cosmos</div>
+
+<p class="description">
+Select a cosmic category or search for an object.
+Each discovery opens a scientific information panel.
+</p>
+
+<input id="search" class="search" type="search"
+placeholder="Search galaxies, planets, stars, black holes...">
+
+<div class="filters">
+<button class="filter active" data-filter="all">ALL</button>
+<button class="filter" data-filter="galaxy">GALAXIES</button>
+<button class="filter" data-filter="stars">STARS</button>
+<button class="filter" data-filter="planet">PLANETS</button>
+<button class="filter" data-filter="extreme">EXTREME OBJECTS</button>
+</div>
+
+<div class="grid" id="explorerGrid"></div>
+
+<div class="fact">
+<h2>THE OBSERVABLE UNIVERSE</h2>
+<p>
+The observable universe is the region of the universe from which
+light has had time to reach us since the early universe.
+Its present-day diameter is estimated at approximately
+93 billion light-years. The universe is still expanding,
+and its full extent may be much larger than what we can observe.
+</p>
+</div>
+
+</main>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close" id="closeModal">×</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<footer>
+SPACECORE X · COSMIC EXPLORATION DIVISION<br>
+OCTANE DEMONS · NEHRU INSTITUTE OF TECHNOLOGY<br>
+DESIGNED & DEVELOPED BY SABARISH P · 2026
+</footer>
+
+<script>
+
+const objects = [
+
+{
+name:"Milky Way",
+category:"galaxy",
+type:"SPIRAL GALAXY",
+image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",
+description:"Our home galaxy, containing hundreds of billions of stars, gas, dust and dark matter.",
+details:"The Milky Way is a barred spiral galaxy. Our Solar System lies in the Orion Arm, approximately 26,000 light-years from the galactic centre. Its central region contains the supermassive black hole Sagittarius A*."
+},
+
+{
+name:"Andromeda Galaxy",
+category:"galaxy",
+type:"SPIRAL GALAXY",
+image:"https://images.unsplash.com/photo-1464802686167-b939a6910659?w=900",
+description:"A large neighbouring spiral galaxy and one of the major galaxies in the Local Group.",
+details:"Andromeda, also called M31, is approximately 2.5 million light-years from Earth. It is approaching the Milky Way, and the two galaxies are expected to interact over billions of years."
+},
+
+{
+name:"Orion Nebula",
+category:"galaxy",
+type:"STAR-FORMING REGION",
+image:"https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=900",
+description:"A nearby stellar nursery where new stars are forming inside clouds of gas and dust.",
+details:"The Orion Nebula, also known as M42, is a major star-forming region in the constellation Orion. It allows astronomers to study how stars and planetary systems form."
+},
+
+{
+name:"The Sun",
+category:"stars",
+type:"G-TYPE MAIN-SEQUENCE STAR",
+image:"https://images.unsplash.com/photo-1614642264762-d0a3b8bf3700?w=900",
+description:"The star at the centre of our Solar System and the main source of energy for Earth.",
+details:"The Sun is a G-type main-sequence star. Its energy is produced by nuclear fusion in its core, where hydrogen is converted into helium. It is approximately 4.6 billion years old."
+},
+
+{
+name:"Sirius",
+category:"stars",
+type:"BINARY STAR SYSTEM",
+image:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=900",
+description:"The brightest star in Earth's night sky, visible from many locations around the world.",
+details:"Sirius is a binary star system in the constellation Canis Major. It contains Sirius A, a main-sequence star, and Sirius B, a white dwarf."
+},
+
+{
+name:"Betelgeuse",
+category:"stars",
+type:"RED SUPERGIANT",
+image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900",
+description:"A massive red supergiant star in the constellation Orion.",
+details:"Betelgeuse is an evolved massive star. Its size and brightness vary over time. It is expected to end its life in a supernova, although its exact timeline is uncertain."
+},
+
+{
+name:"Earth",
+category:"planet",
+type:"TERRESTRIAL PLANET",
+image:"https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900",
+description:"Our home planet, with liquid surface water and an atmosphere that supports life.",
+details:"Earth is the third planet from the Sun. It has a complex climate system, a magnetic field and a natural satellite, the Moon."
+},
+
+{
+name:"Mars",
+category:"planet",
+type:"TERRESTRIAL PLANET",
+image:"https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=900",
+description:"A rocky planet with ancient river valleys, polar ice and evidence of past liquid water.",
+details:"Mars has two small moons, Phobos and Deimos. Robotic missions study its geology, climate and potential habitability."
+},
+
+{
+name:"Saturn",
+category:"planet",
+type:"GAS GIANT",
+image:"https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=900",
+description:"A giant planet famous for its extensive and visually striking ring system.",
+details:"Saturn is primarily composed of hydrogen and helium. Its rings consist mainly of particles of water ice and rocky material."
+},
+
+{
+name:"Sagittarius A*",
+category:"extreme",
+type:"SUPERMASSIVE BLACK HOLE",
+image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900",
+description:"The supermassive black hole located at the centre of the Milky Way.",
+details:"Sagittarius A* has a mass of approximately four million Suns. Astronomers study its gravitational influence on nearby stars and gas."
+},
+
+{
+name:"Neutron Stars",
+category:"extreme",
+type:"STELLAR REMNANT",
+image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900",
+description:"Extremely dense stellar remnants formed from the collapsed cores of massive stars.",
+details:"Neutron stars can contain more mass than the Sun within a sphere only a few tens of kilometres across. Some rotate rapidly and produce detectable beams of radiation called pulsars."
+},
+
+{
+name:"Quasars",
+category:"extreme",
+type:"ACTIVE GALACTIC NUCLEI",
+image:"https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=900",
+description:"Extremely luminous galactic centres powered by matter surrounding supermassive black holes.",
+details:"Quasars can outshine their host galaxies. They provide valuable information about the early universe and the growth of supermassive black holes."
+}
+
+];
+
+const grid=document.getElementById("explorerGrid");
+const search=document.getElementById("search");
+const filters=document.querySelectorAll(".filter");
+
+let activeFilter="all";
+
+function render(){
+
+const query=search.value.toLowerCase();
+
+const filtered=objects.filter(obj=>{
+const matchesCategory=
+activeFilter==="all" || obj.category===activeFilter;
+
+const matchesSearch=
+(obj.name+" "+obj.type+" "+obj.description)
+.toLowerCase().includes(query);
+
+return matchesCategory && matchesSearch;
+});
+
+grid.innerHTML="";
+
+if(!filtered.length){
+grid.innerHTML="<p style='color:#91a0b9'>No matching cosmic objects found.</p>";
+return;
+}
+
+filtered.forEach(obj=>{
+
+const card=document.createElement("article");
+card.className="card";
+
+const image=document.createElement("img");
+image.src=obj.image;
+image.alt=obj.name;
+image.loading="lazy";
+image.onerror=()=>{image.style.display="none"};
+
+const content=document.createElement("div");
+content.className="card-content";
+
+const category=document.createElement("div");
+category.className="category";
+category.textContent=obj.type;
+
+const heading=document.createElement("h3");
+heading.textContent=obj.name;
+
+const description=document.createElement("p");
+description.textContent=obj.description;
+
+const button=document.createElement("button");
+button.className="read";
+button.textContent="READ DISCOVERY →";
+button.addEventListener("click",()=>openDetails(obj));
+
+content.append(category,heading,description,button);
+card.append(image,content);
+grid.appendChild(card);
+
+});
+
+}
+
+function openDetails(obj){
+
+const body=document.getElementById("modalBody");
+body.replaceChildren();
+
+const category=document.createElement("div");
+category.className="category";
+category.textContent=obj.type;
+
+const heading=document.createElement("h2");
+heading.textContent=obj.name;
+
+const paragraph=document.createElement("p");
+paragraph.textContent=obj.details;
+
+body.append(category,heading,paragraph);
+
+document.getElementById("modal").classList.add("show");
+
+}
+
+filters.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+filters.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+activeFilter=button.dataset.filter;
+
+render();
+
+});
+
+});
+
+search.addEventListener("input",render);
+
+document.getElementById("closeModal").addEventListener("click",()=>{
+document.getElementById("modal").classList.remove("show");
+});
+
+document.getElementById("modal").addEventListener("click",e=>{
+if(e.target.id==="modal"){
+e.currentTarget.classList.remove("show");
+}
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+document.getElementById("modal").classList.remove("show");
+}
+});
+
+render();
+
+</script>
+
+</body>
+</html>
