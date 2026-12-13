@@ -4,625 +4,1282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050812">
-<title>BLACK HOLE LAB | SPACECORE X</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap');
+<meta name="theme-color" content="#03040a">
+<title>BLACK HOLE | SPACECORE X</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
 :root{
-  --bg:#050812;
-  --panel:#0b1222;
-  --panel2:#0e192c;
-  --cyan:#5cecff;
-  --blue:#658cff;
-  --violet:#a58bff;
-  --text:#edf5ff;
-  --muted:#91a3bb;
-  --line:rgba(130,175,255,.15);
+ --black:#03040a;
+ --deep:#070a13;
+ --panel:#0b101d;
+ --cyan:#8beaff;
+ --blue:#537cff;
+ --violet:#a48aff;
+ --orange:#ff9b55;
+ --white:#f4f6ff;
+ --muted:#929caf;
+ --line:rgba(165,190,255,.15);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(ellipse at 75% 5%,rgba(72,76,180,.15),transparent 35%),
-    radial-gradient(ellipse at 5% 40%,rgba(0,183,220,.08),transparent 35%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  line-height:1.65;
-  overflow-x:hidden;
+ background:var(--black);
+ color:var(--white);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
 }
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
-::selection{background:var(--cyan);color:#04101a}
-nav{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 6%;
-  background:rgba(5,8,18,.84);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(18px);
+::selection{background:var(--cyan);color:#02040a}
+
+#stars{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-2;pointer-events:none;
 }
-.logo{font-size:19px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--cyan)}
-.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.navlinks a{font-size:12px;color:var(--muted);transition:.2s}
+.ambient{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 80% 25%,rgba(39,49,120,.12),transparent 40%),
+ radial-gradient(ellipse at 10% 80%,rgba(0,150,190,.06),transparent 38%);
+}
+.noise{
+ position:fixed;inset:0;z-index:30;pointer-events:none;
+ opacity:.035;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:50;
+ height:76px;padding:0 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(180deg,rgba(3,4,10,.95),rgba(3,4,10,.45));
+ border-bottom:1px solid rgba(255,255,255,.07);
+ backdrop-filter:blur(16px);
+}
+.brand{
+ font-size:17px;font-weight:900;letter-spacing:3px;
+}
+.brand span{color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:27px}
+.navlinks a{
+ font:10px "DM Mono",monospace;
+ letter-spacing:1px;color:#aab3c5;
+ transition:.25s;
+}
 .navlinks a:hover{color:var(--cyan)}
-.back{
-  border:1px solid var(--line);padding:8px 13px;border-radius:8px;
-  color:var(--cyan)!important;
+.nav-return{
+ border:1px solid rgba(139,234,255,.35);
+ padding:10px 14px;border-radius:3px;
+ color:var(--cyan)!important;
+}
+.menu-button{
+ display:none;background:none;border:1px solid var(--line);
+ color:white;padding:8px 11px;
 }
 .hero{
-  min-height:610px;padding:100px 7% 85px;
-  display:flex;align-items:center;position:relative;overflow:hidden;
-}
-.hero:before{
-  content:"";position:absolute;width:520px;height:520px;
-  right:5%;top:45px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,0,0,1) 0 22%,rgba(0,0,0,.95) 25%,rgba(79,100,255,.25) 37%,rgba(27,218,255,.16) 45%,transparent 68%);
-  filter:blur(1px);
-  animation:orbitGlow 7s ease-in-out infinite alternate;
+ min-height:100svh;position:relative;overflow:hidden;
+ display:flex;align-items:center;padding:130px 8% 80px;
 }
 .hero:after{
-  content:"";position:absolute;width:440px;height:125px;
-  right:7%;top:240px;border:2px solid rgba(89,225,255,.48);
-  border-radius:50%;transform:rotate(-22deg);
-  box-shadow:0 0 25px rgba(67,167,255,.28),inset 0 0 25px rgba(67,167,255,.16);
-  pointer-events:none;
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#03040a 0%,rgba(3,4,10,.92) 32%,rgba(3,4,10,.25) 75%,rgba(3,4,10,.1));
 }
-@keyframes orbitGlow{from{transform:scale(.94)}to{transform:scale(1.07)}}
-.hero-content{position:relative;z-index:2;max-width:720px}
-.eyebrow,.mono{
-  font-family:"DM Mono",monospace;color:var(--cyan);
-  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+.hero-content{position:relative;z-index:4;max-width:650px}
+.kicker{
+ color:var(--cyan);font:11px "DM Mono",monospace;
+ letter-spacing:4px;text-transform:uppercase;
+ display:flex;align-items:center;gap:12px;
 }
+.kicker:before{content:"";width:32px;height:1px;background:var(--cyan)}
 .hero h1{
-  font-size:clamp(48px,8vw,94px);line-height:.98;
-  letter-spacing:-5px;margin:24px 0;
+ font-family:"Barlow Condensed",sans-serif;
+ font-size:clamp(76px,12vw,158px);
+ line-height:.78;font-weight:900;letter-spacing:-3px;
+ margin:32px 0 27px;text-transform:uppercase;
 }
 .hero h1 span{
-  display:block;
-  background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+ display:block;
+ color:transparent;
+ -webkit-text-stroke:1px rgba(225,237,255,.8);
 }
-.hero p{max-width:570px;color:var(--muted);font-size:16px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:12px 18px;border-radius:9px;font-weight:700;font-size:12px;
-  border:1px solid var(--line);transition:.2s;
+.hero h1 .accent{
+ color:var(--white);
+ -webkit-text-stroke:0;
 }
-.btn.primary{background:var(--cyan);color:#06121b;border-color:var(--cyan)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(65,211,255,.15)}
-section{padding:80px 7%}
-.section-head{max-width:700px;margin-bottom:32px}
-.section-head .eyebrow{margin-bottom:12px}
-.section-head h2{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-1.5px}
-.section-head p{color:var(--muted);margin-top:14px}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-  margin-top:-25px;position:relative;z-index:3;padding:0 7%;
+.hero-description{
+ color:#a4adbf;font-size:14px;line-height:2;
+ max-width:470px;font-weight:300;
 }
-.stat{
-  background:rgba(12,21,39,.9);border:1px solid var(--line);
-  padding:22px;border-radius:13px;
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.action{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:15px 22px;font:11px "DM Mono",monospace;
+ letter-spacing:1.5px;text-transform:uppercase;
+ border:1px solid rgba(255,255,255,.2);
+ transition:.3s;
 }
-.stat strong{display:block;font-size:27px;color:var(--cyan)}
-.stat small{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  background:linear-gradient(145deg,rgba(16,29,51,.95),rgba(8,14,27,.95));
-  border:1px solid var(--line);border-radius:15px;padding:24px;
-  transition:.25s;position:relative;overflow:hidden;
+.action.primary{background:var(--cyan);color:#041019;border-color:var(--cyan)}
+.action:hover{transform:translateY(-4px);box-shadow:0 10px 35px rgba(90,205,255,.17)}
+.hero-meta{
+ display:flex;gap:35px;margin-top:65px;
+ border-top:1px solid var(--line);padding-top:20px;
 }
-.card:hover{transform:translateY(-5px);border-color:rgba(92,236,255,.45)}
-.card .number{font:12px "DM Mono";color:var(--cyan)}
-.card h3{font-size:18px;margin:12px 0 8px}
-.card p{color:var(--muted);font-size:13px}
-.tag{
-  display:inline-block;margin-top:17px;padding:5px 9px;
-  border:1px solid var(--line);border-radius:20px;
-  color:var(--cyan);font:10px "DM Mono";
+.meta-item small{
+ display:block;color:#758198;font:9px "DM Mono",monospace;
+ letter-spacing:1.5px;margin-bottom:6px;
 }
-.anatomy{
-  display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+.meta-item strong{font-size:12px;font-weight:500;letter-spacing:1px}
+.hero-number{
+ position:absolute;right:5%;bottom:45px;z-index:4;
+ color:rgba(255,255,255,.2);font:11px "DM Mono",monospace;
+ letter-spacing:3px;
 }
-.blackhole-art{
-  min-height:330px;border:1px solid var(--line);border-radius:18px;
-  background:radial-gradient(circle at center,rgba(0,0,0,1) 0 18%,rgba(0,0,0,.8) 22%,transparent 24%),
-  radial-gradient(ellipse at center,rgba(255,145,65,.5),rgba(76,103,255,.22) 35%,transparent 65%),
-  #080e1c;
-  display:grid;place-items:center;position:relative;overflow:hidden;
+
+/* BLACK HOLE VISUAL */
+.blackhole-scene{
+ position:absolute;z-index:2;
+ width:min(67vw,850px);aspect-ratio:1;
+ right:-2%;top:50%;transform:translateY(-50%);
+ display:grid;place-items:center;
 }
-.blackhole-art:before,.blackhole-art:after{
-  content:"";position:absolute;width:78%;height:27%;
-  border:2px solid rgba(255,170,92,.6);border-radius:50%;
-  transform:rotate(-20deg);box-shadow:0 0 20px rgba(255,128,57,.3);
+.blackhole-scene canvas{
+ width:100%;height:100%;
+ filter:drop-shadow(0 0 35px rgba(70,130,255,.13));
 }
-.blackhole-art:after{width:90%;height:38%;border-color:rgba(89,225,255,.35);transform:rotate(20deg)}
-.hole{
-  width:120px;height:120px;border-radius:50%;background:#000;
-  box-shadow:0 0 35px 15px rgba(0,0,0,.9);z-index:2;
+.scene-label{
+ position:absolute;right:8%;top:23%;
+ color:rgba(177,208,255,.55);
+ font:9px "DM Mono",monospace;letter-spacing:2px;
 }
-.art-label{position:absolute;bottom:17px;left:18px;color:var(--muted);font:10px "DM Mono";letter-spacing:1px}
-.anatomy-list{display:grid;gap:14px}
-.anatomy-item{border-bottom:1px solid var(--line);padding:0 0 14px}
-.anatomy-item h3{font-size:15px;color:var(--cyan);margin-bottom:4px}
-.anatomy-item p{font-size:13px;color:var(--muted)}
-.calculator{
-  display:grid;grid-template-columns:1fr 1fr;gap:28px;
-  padding:30px;background:linear-gradient(140deg,#101d34,#09101e);
-  border:1px solid var(--line);border-radius:18px;
+.scene-label:before{
+ content:"";position:absolute;width:60px;height:1px;
+ background:rgba(139,234,255,.45);right:100%;top:50%;margin-right:12px;
 }
-.calc-controls label{display:block;font-size:12px;color:var(--muted);margin:18px 0 8px}
-.calc-controls input{
-  width:100%;padding:13px;background:#050b16;color:white;
-  border:1px solid var(--line);border-radius:9px;outline:none;
+.scene-caption{
+ position:absolute;left:5%;bottom:20%;
+ color:rgba(177,208,255,.6);
+ font:9px "DM Mono",monospace;letter-spacing:2px;
 }
-.calc-controls input:focus{border-color:var(--cyan)}
-.calc-result{
-  display:flex;flex-direction:column;justify-content:center;
-  background:rgba(0,0,0,.25);border:1px solid var(--line);
-  border-radius:14px;padding:25px;
+
+.scroll-cue{
+ position:absolute;bottom:28px;left:8%;z-index:5;
+ color:#7c879c;font:9px "DM Mono",monospace;letter-spacing:3px;
 }
-.calc-result .value{font-size:clamp(30px,5vw,48px);font-weight:800;color:var(--cyan);line-height:1.2;overflow-wrap:anywhere}
-.calc-result p{color:var(--muted);font-size:12px;margin-top:10px}
+.scroll-cue:after{
+ content:"";display:inline-block;width:48px;height:1px;
+ margin-left:13px;vertical-align:middle;background:var(--cyan);
+ animation:lineMove 2s infinite;
+}
+@keyframes lineMove{0%,100%{width:25px}50%{width:65px}}
+
+section{padding:115px 8%;position:relative}
+.section-top{
+ display:flex;align-items:center;gap:14px;
+ font:10px "DM Mono",monospace;color:var(--cyan);
+ letter-spacing:3px;margin-bottom:20px;
+}
+.section-top:before{content:"";width:28px;height:1px;background:var(--cyan)}
+.section-title{
+ font-family:"Barlow Condensed",sans-serif;
+ font-size:clamp(43px,7vw,83px);
+ line-height:.95;font-weight:700;text-transform:uppercase;
+ letter-spacing:-1px;
+}
+.section-title span{color:var(--cyan)}
+.section-intro{
+ color:var(--muted);font-size:14px;line-height:2;
+ max-width:650px;margin-top:20px;
+}
+.section-heading{margin-bottom:55px}
+.section-index{
+ position:absolute;right:8%;top:110px;
+ font:11px "DM Mono",monospace;color:rgba(255,255,255,.22);
+ letter-spacing:2px;
+}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+/* INTRO */
+.intro-layout{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:65px;align-items:center;
+}
+.intro-copy p{
+ color:#a4adbd;font-size:14px;line-height:2.1;margin-bottom:18px;
+}
+.highlight{color:var(--cyan)}
+.quote{
+ border-left:2px solid var(--cyan);padding:14px 20px;
+ color:#d6e2f3;font-size:13px;line-height:1.9;
+ background:linear-gradient(90deg,rgba(139,234,255,.06),transparent);
+}
+.fact-panel{
+ border:1px solid var(--line);padding:30px;
+ background:linear-gradient(145deg,rgba(17,26,47,.85),rgba(5,8,17,.9));
+ position:relative;overflow:hidden;
+}
+.fact-panel:after{
+ content:"";position:absolute;width:200px;height:200px;
+ border:1px solid rgba(139,234,255,.12);
+ border-radius:50%;right:-100px;top:-100px;
+ box-shadow:0 0 0 30px rgba(139,234,255,.025),0 0 0 60px rgba(139,234,255,.02);
+}
+.fact-label{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
+.fact-number{
+ font:clamp(45px,6vw,70px) "Barlow Condensed",sans-serif;
+ margin:16px 0 4px;
+}
+.fact-panel p{font-size:12px;color:var(--muted);line-height:1.9}
+
+/* ANATOMY */
+.anatomy-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.anatomy-card{
+ position:relative;padding:30px;
+ min-height:205px;background:#080d18;
+ border:1px solid var(--line);overflow:hidden;
+ transition:.3s;
+}
+.anatomy-card:hover{border-color:rgba(139,234,255,.5);transform:translateY(-4px)}
+.anatomy-card .index{
+ color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:2px;
+}
+.anatomy-card h3{
+ font:30px "Barlow Condensed",sans-serif;
+ text-transform:uppercase;margin:17px 0 8px;
+}
+.anatomy-card p{font-size:12px;color:var(--muted);line-height:1.9;max-width:470px}
+.anatomy-card .symbol{
+ position:absolute;right:22px;top:15px;
+ font:70px "Barlow Condensed",sans-serif;
+ color:rgba(139,234,255,.06);
+}
+
+/* TYPES */
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.type-card{
+ border:1px solid var(--line);background:#080d18;
+ padding:27px 23px;min-height:250px;
+ position:relative;overflow:hidden;
+}
+.type-card:before{
+ content:"";position:absolute;bottom:-80px;right:-70px;
+ width:180px;height:180px;border:1px solid rgba(139,234,255,.1);
+ border-radius:50%;box-shadow:0 0 0 20px rgba(139,234,255,.025),0 0 0 40px rgba(139,234,255,.02);
+}
+.type-card .tag{
+ color:var(--cyan);font:9px "DM Mono",monospace;letter-spacing:2px;
+}
+.type-card h3{
+ font:30px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:18px 0 10px;
+}
+.type-card p{font-size:12px;color:var(--muted);line-height:1.9;position:relative;z-index:2}
+
+/* TIMELINE */
+.timeline{max-width:850px;position:relative}
+.timeline:before{
+ content:"";position:absolute;left:8px;top:5px;bottom:0;width:1px;
+ background:linear-gradient(var(--cyan),var(--violet),transparent);
+}
+.timeline-item{position:relative;padding:0 0 36px 42px}
+.timeline-item:before{
+ content:"";position:absolute;left:3px;top:7px;
+ width:11px;height:11px;border-radius:50%;
+ background:var(--cyan);box-shadow:0 0 15px rgba(139,234,255,.5);
+}
+.timeline-item .time{
+ color:var(--cyan);font:10px "DM Mono",monospace;letter-spacing:2px;
+}
+.timeline-item h3{
+ font:27px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0;
+}
+.timeline-item p{font-size:12px;color:var(--muted);line-height:1.9;max-width:650px}
+
+/* CALCULATOR */
+.lab{
+ border:1px solid rgba(139,234,255,.2);
+ background:
+ radial-gradient(ellipse at 100% 0%,rgba(71,104,190,.13),transparent 45%),
+ #080d18;
+ padding:clamp(23px,5vw,50px);
+}
+.lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.lab-label{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
+.field{margin-top:25px}
+.field label{
+ display:block;font-size:11px;color:#aab5c8;margin-bottom:10px;
+}
+.field input{
+ width:100%;padding:16px;background:#030711;
+ border:1px solid rgba(255,255,255,.15);
+ color:white;outline:none;border-radius:2px;
+}
+.field input:focus{border-color:var(--cyan)}
+.quick-values{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick-values button{
+ background:transparent;border:1px solid var(--line);
+ padding:8px 11px;color:#aab5c8;font:10px "DM Mono",monospace;
+}
+.quick-values button:hover{border-color:var(--cyan);color:var(--cyan)}
 .formula{
-  font-family:"DM Mono",monospace;color:var(--cyan);
-  background:rgba(92,236,255,.06);padding:12px;border-radius:8px;
-  margin-top:16px;font-size:13px;
+ font:15px "DM Mono",monospace;color:var(--cyan);
+ background:rgba(139,234,255,.055);padding:17px;margin-top:24px;
 }
-.note{font-size:11px;color:var(--muted);margin-top:15px}
-.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.method{padding:20px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.method h3{font-size:15px;margin-bottom:7px}
-.method p{font-size:12px;color:var(--muted)}
+.result-box{
+ min-height:310px;display:flex;flex-direction:column;
+ justify-content:center;padding:30px;
+ border:1px solid var(--line);
+ background:rgba(1,3,9,.6);
+ position:relative;overflow:hidden;
+}
+.result-box:after{
+ content:"";position:absolute;width:210px;height:210px;
+ border:1px solid rgba(139,234,255,.08);
+ border-radius:50%;right:-100px;bottom:-100px;
+ box-shadow:0 0 0 20px rgba(139,234,255,.025),0 0 0 45px rgba(139,234,255,.02);
+}
+.result-heading{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:2px}
+.result-number{
+ font:clamp(40px,6vw,70px) "Barlow Condensed",sans-serif;
+ color:var(--cyan);margin:15px 0;overflow-wrap:anywhere;
+}
+.result-sub{font-size:12px;color:var(--muted);line-height:1.9}
+.result-detail{
+ margin-top:25px;border-top:1px solid var(--line);padding-top:17px;
+ font:11px "DM Mono",monospace;color:#bac5d8;
+}
+.warning{font-size:10px;color:#7f8ca3;line-height:1.8;margin-top:20px}
+
+/* DISCOVERY */
+.discovery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.discovery{
+ padding:24px;border:1px solid var(--line);background:#080d18;
+}
+.discovery .n{font:10px "DM Mono",monospace;color:var(--cyan)}
+.discovery h3{font:25px "Barlow Condensed",sans-serif;margin:12px 0 8px;text-transform:uppercase}
+.discovery p{font-size:12px;color:var(--muted);line-height:1.9}
+
+/* QUIZ */
 .quiz{
-  background:linear-gradient(145deg,rgba(22,32,62,.9),rgba(9,15,29,.95));
-  border:1px solid var(--line);border-radius:16px;padding:26px;
+ max-width:780px;border:1px solid var(--line);
+ background:#080d18;padding:30px;
 }
-.quiz h3{font-size:20px;margin-bottom:18px}
-.quiz-options{display:grid;gap:9px}
+.quiz-progress{font:10px "DM Mono",monospace;color:var(--cyan);letter-spacing:2px}
+.quiz h3{font-size:20px;line-height:1.5;margin:22px 0}
+.quiz-options{display:grid;gap:10px}
 .quiz-options button{
-  padding:12px;text-align:left;border-radius:9px;
-  background:#080f1d;color:var(--text);border:1px solid var(--line);
+ text-align:left;background:#050914;color:#dce7f5;
+ border:1px solid var(--line);padding:14px;
+ font-size:12px;transition:.2s;
 }
-.quiz-options button:hover{border-color:var(--cyan)}
-.quiz-options button.correct{border-color:#5de0a3;background:rgba(40,180,120,.1)}
-.quiz-options button.wrong{border-color:#ff7777;background:rgba(255,70,70,.08)}
-#quizFeedback{font-size:13px;color:var(--muted);margin-top:14px;min-height:24px}
-.sources{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.sources a{font-size:12px;color:var(--cyan);border-bottom:1px solid var(--line)}
+.quiz-options button:hover:not(:disabled){border-color:var(--cyan)}
+.quiz-options button.correct{border-color:#60e3ac;color:#60e3ac}
+.quiz-options button.wrong{border-color:#ff7777;color:#ff9999}
+.quiz-feedback{min-height:40px;color:var(--muted);font-size:12px;margin-top:15px}
+.quiz-next{
+ background:var(--cyan);color:#031018;border:0;padding:13px 19px;
+ font:10px "DM Mono",monospace;letter-spacing:1px;
+}
+.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+
+/* FOOTER */
 footer{
-  border-top:1px solid var(--line);padding:30px 7%;
-  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
-  color:var(--muted);font-size:11px;
+ padding:50px 8%;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
-footer strong{color:var(--cyan);letter-spacing:2px}
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .hero:before{right:-180px;opacity:.6}
-  .hero:after{right:-150px;opacity:.5}
+.footer-brand{font-size:17px;font-weight:900;letter-spacing:3px}
+.footer-brand span{color:var(--cyan)}
+footer p{font:9px "DM Mono",monospace;color:#768198;line-height:2;letter-spacing:1px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font:10px "DM Mono",monospace;color:#8994a8}
+.footer-links a:hover{color:var(--cyan)}
+
+.reveal{
+ opacity:0;transform:translateY(28px);
+ transition:opacity .8s ease,transform .8s ease;
 }
-@media(max-width:620px){
-  nav{align-items:flex-start;gap:12px;flex-direction:column}
-  .navlinks{gap:13px}
-  .hero{min-height:570px;padding-top:75px}
-  .hero h1{letter-spacing:-2px}
-  .stats{grid-template-columns:1fr;margin-top:0;padding-top:15px}
-  .grid,.anatomy,.calculator,.methods{grid-template-columns:1fr}
-  section{padding:60px 6%}
-  .blackhole-art{min-height:260px}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#topButton{
+ position:fixed;right:22px;bottom:22px;z-index:40;
+ background:rgba(8,15,29,.9);color:var(--cyan);
+ border:1px solid var(--line);padding:12px 15px;
+ opacity:0;pointer-events:none;transition:.3s;
+}
+#topButton.show{opacity:1;pointer-events:auto}
+
+@media(max-width:900px){
+ .navlinks{gap:14px}
+ .blackhole-scene{right:-22%;opacity:.8;width:78vw}
+ .hero:after{background:linear-gradient(90deg,#03040a 0%,rgba(3,4,10,.7) 50%,transparent)}
+ .intro-layout{gap:25px}
+}
+@media(max-width:700px){
+ nav{height:65px;padding:0 5%}
+ .menu-button{display:block}
+ .navlinks{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  padding:22px 6%;background:#070b16;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:flex-start;
+ }
+ .navlinks.open{display:flex}
+ .hero{padding:130px 7% 90px;min-height:850px;align-items:flex-start}
+ .hero-content{margin-top:20px}
+ .hero h1{font-size:clamp(76px,18vw,120px)}
+ .blackhole-scene{
+  width:115vw;right:-27%;top:67%;
+  transform:translateY(-50%);opacity:.75;
+ }
+ .hero:after{background:linear-gradient(180deg,#03040a 0%,rgba(3,4,10,.55) 48%,transparent 100%)}
+ .hero-meta{gap:18px;flex-wrap:wrap;margin-top:35px}
+ .hero-number{bottom:20px}
+ .scroll-cue{bottom:20px}
+ section{padding:80px 7%}
+ .section-index{top:85px}
+ .intro-layout,.lab-layout{grid-template-columns:1fr}
+ .anatomy-grid,.type-grid,.discovery-grid{grid-template-columns:1fr}
+ .result-box{min-height:250px}
+ footer{padding:40px 7%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
+
 <body>
+<canvas id="stars"></canvas>
+<div class="ambient"></div>
+<div class="noise"></div>
 
 <nav>
-  <a class="logo" href="index.html">SPACECORE<span> X</span></a>
-  <div class="navlinks">
-    <a href="explorer.html">EXPLORER</a>
-    <a href="astrophysics.html">ASTROPHYSICS</a>
-    <a href="mathematics.html">MATHEMATICS</a>
-    <a href="missions.html">MISSIONS</a>
-    <a class="back" href="index.html">← MAIN HUB</a>
-  </div>
+ <a href="index.html" class="brand">SPACECORE<span> X</span></a>
+ <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="#overview">OVERVIEW</a>
+  <a href="#anatomy">ANATOMY</a>
+  <a href="#types">TYPES</a>
+  <a href="#cosmic">COSMOS</a>
+  <a href="#research">RESEARCH</a>
+  <a href="index.html" class="nav-return">← MAIN HUB</a>
+ </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">SPACECORE X / DEEP SPACE RESEARCH / 008</div>
-    <h1>BEYOND THE <span>EVENT HORIZON.</span></h1>
-    <p>
-      Enter the physics of black holes. Explore extreme gravity,
-      curved spacetime, cosmic observation, and the mathematics
-      used to describe some of the universe's most fascinating objects.
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#research">BEGIN RESEARCH ↗</a>
-      <a class="btn" href="#calculator">OPEN THE CALCULATOR</a>
-    </div>
+<header class="hero" id="top">
+ <div class="blackhole-scene">
+  <canvas id="blackholeCanvas"></canvas>
+  <div class="scene-label">GRAVITATIONAL FIELD / 01</div>
+  <div class="scene-caption">CONCEPTUAL SCIENTIFIC VISUALIZATION</div>
+ </div>
+
+ <div class="hero-content">
+  <div class="kicker">SPACECORE X · DEEP SPACE DIVISION</div>
+  <h1>
+   BEYOND
+   <span>THE</span>
+   <span class="accent">DARK.</span>
+  </h1>
+  <p class="hero-description">
+   An exploration of extreme gravity, distorted spacetime and
+   the mysterious objects that challenge our understanding
+   of the universe.
+  </p>
+  <div class="hero-buttons">
+   <a href="#overview" class="action primary">ENTER THE RESEARCH ↗</a>
+   <a href="#calculator" class="action">EXPLORE THE PHYSICS</a>
   </div>
+  <div class="hero-meta">
+   <div class="meta-item">
+    <small>RESEARCH FIELD</small>
+    <strong>ASTROPHYSICS</strong>
+   </div>
+   <div class="meta-item">
+    <small>CORE EQUATION</small>
+    <strong>rₛ = 2GM / c²</strong>
+   </div>
+   <div class="meta-item">
+    <small>CLASSIFICATION</small>
+    <strong>EXTREME GRAVITY</strong>
+   </div>
+  </div>
+ </div>
+ <div class="scroll-cue">SCROLL TO EXPLORE</div>
+ <div class="hero-number">SCX / BH-001</div>
 </header>
 
-<div class="stats">
-  <div class="stat">
-    <strong>3</strong>
-    <small>Common mass categories</small>
-  </div>
-  <div class="stat">
-    <strong>c</strong>
-    <small>Speed of light</small>
-  </div>
-  <div class="stat">
-    <strong>2GM/c²</strong>
-    <small>Schwarzschild radius</small>
-  </div>
-</div>
+<div class="divider"></div>
 
-<section id="research">
-  <div class="section-head">
-    <div class="eyebrow">01 / FUNDAMENTALS</div>
-    <h2>What is a black hole?</h2>
-    <p>
-      A black hole is a region of spacetime where gravity is so intense
-      that, inside its event horizon, nothing can escape to the distant
-      universe — not even light.
-    </p>
+<section id="overview">
+ <div class="section-index">01 / OVERVIEW</div>
+ <div class="section-heading reveal">
+  <div class="section-top">THE UNKNOWN</div>
+  <h2 class="section-title">WHERE <span>LIGHT</span><br>MEETS GRAVITY.</h2>
+  <p class="section-intro">
+   A black hole is a region of spacetime with gravity so intense
+   that, within its event horizon, escape to the distant universe
+   is impossible. It is not a cosmic vacuum cleaner. It is an
+   extraordinary prediction of gravitational physics.
+  </p>
+ </div>
+
+ <div class="intro-layout reveal">
+  <div class="intro-copy">
+   <p>
+    In Einstein's theory of general relativity, gravity is described
+    through the curvature of spacetime. Concentrate enough mass
+    into a sufficiently compact region and an event horizon can form.
+   </p>
+   <p>
+    The event horizon is not a solid surface. It is a boundary in
+    spacetime. Once something passes inward through it, it cannot
+    send a signal back to distant observers.
+   </p>
+   <p>
+    Astronomers investigate black holes by studying their surroundings:
+    the motion of nearby stars, hot accreting matter, gravitational
+    lensing and gravitational waves.
+   </p>
+   <div class="quote">
+    "Black holes are laboratories for testing gravity under
+    some of the most extreme conditions known in physics."
+   </div>
   </div>
 
-  <div class="grid">
-    <article class="card">
-      <div class="number">01 — STELLAR MASS</div>
-      <h3>Stellar Black Holes</h3>
-      <p>
-        These can form when the core of a sufficiently massive star
-        collapses at the end of its life. They typically contain
-        several to dozens of solar masses.
-      </p>
-      <span class="tag">STELLAR EVOLUTION</span>
-    </article>
-    <article class="card">
-      <div class="number">02 — INTERMEDIATE</div>
-      <h3>Intermediate-Mass</h3>
-      <p>
-        This category occupies the mass range between stellar-mass
-        and supermassive black holes. Researchers continue studying
-        candidates and their formation.
-      </p>
-      <span class="tag">ACTIVE RESEARCH</span>
-    </article>
-    <article class="card">
-      <div class="number">03 — SUPERMASSIVE</div>
-      <h3>Supermassive Black Holes</h3>
-      <p>
-        These contain hundreds of thousands to billions of solar
-        masses and are found at the centres of many large galaxies.
-      </p>
-      <span class="tag">GALACTIC CENTRES</span>
-    </article>
+  <div class="fact-panel">
+   <div class="fact-label">THE SCHWARZSCHILD RADIUS</div>
+   <div class="fact-number">2GM / c²</div>
+   <p>
+    A mathematical expression for the event-horizon radius of an
+    idealised, non-rotating and uncharged black hole.
+   </p>
+   <div class="formula">G = gravitational constant<br>M = mass<br>c = speed of light</div>
   </div>
+ </div>
 </section>
 
-<section>
-  <div class="section-head">
-    <div class="eyebrow">02 / STRUCTURE</div>
-    <h2>Anatomy of a black hole</h2>
-    <p>
-      The black hole itself is not directly visible. Astronomers
-      study its surroundings and the effects of its gravity.
-    </p>
-  </div>
+<div class="divider"></div>
 
-  <div class="anatomy">
-    <div class="blackhole-art">
-      <div class="hole"></div>
-      <div class="art-label">CONCEPTUAL ILLUSTRATION · NOT TO SCALE</div>
-    </div>
-    <div class="anatomy-list">
-      <div class="anatomy-item">
-        <h3>Event Horizon</h3>
-        <p>
-          The boundary beyond which escape to the distant outside
-          is impossible. It is not a solid physical surface.
-        </p>
-      </div>
-      <div class="anatomy-item">
-        <h3>Accretion Disk</h3>
-        <p>
-          A disk of hot gas and dust orbiting the black hole.
-          Friction and other processes can heat this material,
-          making it glow brightly.
-        </p>
-      </div>
-      <div class="anatomy-item">
-        <h3>Gravitational Lensing</h3>
-        <p>
-          Gravity curves the paths of light. Light from behind
-          the black hole can be distorted, producing striking
-          visual effects.
-        </p>
-      </div>
-      <div class="anatomy-item">
-        <h3>Relativistic Jets</h3>
-        <p>
-          Some systems launch powerful jets of particles from
-          regions near the black hole, generally along its
-          rotation axis.
-        </p>
-      </div>
-    </div>
-  </div>
+<section id="anatomy">
+ <div class="section-index">02 / STRUCTURE</div>
+ <div class="section-heading reveal">
+  <div class="section-top">INSIDE THE PHENOMENON</div>
+  <h2 class="section-title">ANATOMY OF<br><span>A BLACK HOLE.</span></h2>
+  <p class="section-intro">
+   The dark region is only part of the story. Its surroundings
+   reveal the powerful physical processes taking place nearby.
+  </p>
+ </div>
+
+ <div class="anatomy-grid">
+  <article class="anatomy-card reveal">
+   <div class="index">01 / BOUNDARY</div>
+   <div class="symbol">◉</div>
+   <h3>Event Horizon</h3>
+   <p>
+    The boundary beyond which signals cannot escape to distant
+    observers. It is not a physical shell or solid surface.
+   </p>
+  </article>
+
+  <article class="anatomy-card reveal">
+   <div class="index">02 / ENERGY</div>
+   <div class="symbol">◎</div>
+   <h3>Accretion Disk</h3>
+   <p>
+    A rotating structure of gas and dust. Friction and other
+    physical processes heat the material, causing it to emit radiation.
+   </p>
+  </article>
+
+  <article class="anatomy-card reveal">
+   <div class="index">03 / LIGHT</div>
+   <div class="symbol">◌</div>
+   <h3>Photon Region</h3>
+   <p>
+    In the idealised Schwarzschild geometry, photons can travel
+    on unstable circular orbits at a particular radius outside
+    the event horizon.
+   </p>
+  </article>
+
+  <article class="anatomy-card reveal">
+   <div class="index">04 / RELATIVITY</div>
+   <div class="symbol">∞</div>
+   <h3>Spacetime Curvature</h3>
+   <p>
+    Mass and energy influence spacetime geometry. The resulting
+    curvature changes how objects and light travel nearby.
+   </p>
+  </article>
+ </div>
 </section>
+
+<div class="divider"></div>
+
+<section id="types">
+ <div class="section-index">03 / CLASSIFICATION</div>
+ <div class="section-heading reveal">
+  <div class="section-top">COSMIC CATEGORIES</div>
+  <h2 class="section-title">NOT ALL <span>BLACK HOLES</span><br>ARE THE SAME.</h2>
+  <p class="section-intro">
+   Black holes are commonly grouped by their masses. Their
+   formation histories and environments can be very different.
+  </p>
+ </div>
+
+ <div class="type-grid">
+  <article class="type-card reveal">
+   <div class="tag">CLASS 01 / STELLAR</div>
+   <h3>Stellar Mass</h3>
+   <p>
+    Can form from the gravitational collapse of the cores of
+    sufficiently massive stars. They are studied through
+    X-ray binaries, stellar motion and gravitational waves.
+   </p>
+  </article>
+
+  <article class="type-card reveal">
+   <div class="tag">CLASS 02 / INTERMEDIATE</div>
+   <h3>Intermediate Mass</h3>
+   <p>
+    An important mass range between stellar-mass and
+    supermassive black holes. Their formation pathways
+    and population remain active research topics.
+   </p>
+  </article>
+
+  <article class="type-card reveal">
+   <div class="tag">CLASS 03 / SUPERMASSIVE</div>
+   <h3>Supermassive</h3>
+   <p>
+    Contain millions or billions of solar masses and are
+    found in the central regions of many galaxies.
+   </p>
+  </article>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="cosmic">
+ <div class="section-index">04 / COSMIC CONNECTION</div>
+ <div class="section-heading reveal">
+  <div class="section-top">THE UNIVERSE AROUND THEM</div>
+  <h2 class="section-title">A BLACK HOLE<br>IS <span>NEVER</span><br>JUST A DOT.</h2>
+  <p class="section-intro">
+   Its environment can reveal information about gravity,
+   matter, energy and the evolution of galaxies.
+  </p>
+ </div>
+
+ <div class="timeline">
+  <article class="timeline-item reveal">
+   <div class="time">OBSERVATION 01</div>
+   <h3>Stellar Orbits</h3>
+   <p>
+    Stars orbiting an unseen compact object can reveal its
+    gravitational influence. Measuring their motion helps
+    astronomers estimate the object's mass.
+   </p>
+  </article>
+  <article class="timeline-item reveal">
+   <div class="time">OBSERVATION 02</div>
+   <h3>Accretion Radiation</h3>
+   <p>
+    Gas heated in an accretion disk can radiate energy.
+    Observations at different wavelengths help scientists
+    understand the material and environment.
+   </p>
+  </article>
+  <article class="timeline-item reveal">
+   <div class="time">OBSERVATION 03</div>
+   <h3>Gravitational Lensing</h3>
+   <p>
+    Curved spacetime changes the path of light. This can
+    distort and magnify the appearance of background objects.
+   </p>
+  </article>
+  <article class="timeline-item reveal">
+   <div class="time">OBSERVATION 04</div>
+   <h3>Gravitational Waves</h3>
+   <p>
+    Accelerating massive objects can produce gravitational
+    waves. Detectors have observed signals from compact-object
+    mergers, including black-hole mergers.
+   </p>
+  </article>
+ </div>
+</section>
+
+<div class="divider"></div>
 
 <section id="calculator">
-  <div class="section-head">
-    <div class="eyebrow">03 / MATHEMATICAL LAB</div>
-    <h2>Schwarzschild Radius Calculator</h2>
-    <p>
-      Calculate the Schwarzschild radius for an idealised,
-      non-rotating and uncharged black hole using its mass.
-    </p>
-  </div>
+ <div class="section-index">05 / MATHEMATICAL LAB</div>
+ <div class="section-heading reveal">
+  <div class="section-top">INTERACTIVE PHYSICS</div>
+  <h2 class="section-title">CALCULATE THE<br><span>EVENT HORIZON.</span></h2>
+  <p class="section-intro">
+   Explore how mass determines the Schwarzschild radius
+   in a simplified black-hole model.
+  </p>
+ </div>
 
-  <div class="calculator">
-    <div class="calc-controls">
-      <div class="mono">INPUT PARAMETERS</div>
-      <label for="mass">Black hole mass (in solar masses)</label>
-      <input id="mass" type="number" min="0.000001" max="1000000000000"
-        step="any" value="10" placeholder="Enter mass">
-      <div class="formula">rₛ = 2GM / c²</div>
-      <p class="note">
-        G = gravitational constant · c = speed of light ·
-        M = mass of the object
-      </p>
+ <div class="lab reveal">
+  <div class="lab-layout">
+   <div>
+    <div class="lab-label">INPUT / MASS PARAMETER</div>
+    <div class="field">
+     <label for="massInput">Black hole mass (solar masses)</label>
+     <input id="massInput" type="number" value="10" min="0.000001"
+      max="1000000000000" step="any">
     </div>
 
-    <div class="calc-result">
-      <div class="mono">CALCULATED RADIUS</div>
-      <div class="value" id="radius">29.53 km</div>
-      <p id="radiusMetres">29,530 metres approximately</p>
-      <p class="note">
-        This is the radius of the event horizon in the
-        Schwarzschild idealisation, not the radius of an
-        accretion disk or the visible shadow.
-      </p>
+    <div class="quick-values">
+     <button type="button" data-mass="1">1 SOLAR MASS</button>
+     <button type="button" data-mass="10">10 SOLAR MASSES</button>
+     <button type="button" data-mass="100">100 SOLAR MASSES</button>
+     <button type="button" data-mass="1000000">1 MILLION</button>
     </div>
-  </div>
-</section>
 
-<section>
-  <div class="section-head">
-    <div class="eyebrow">04 / OBSERVATIONAL ASTROPHYSICS</div>
-    <h2>How do we detect something invisible?</h2>
-    <p>
-      Black holes do not emit or reflect light in the usual way.
-      Scientists investigate their gravitational influence and
-      the radiation from nearby matter.
+    <div class="formula">rₛ = 2GM / c²</div>
+    <p class="warning">
+     Model assumptions: non-rotating, uncharged black hole.
+     The solar-mass conversion uses an approximate
+     Schwarzschild radius of 2.953 kilometres per solar mass.
     </p>
-  </div>
+   </div>
 
-  <div class="methods">
-    <article class="method">
-      <h3>01. Accretion Disk Observations</h3>
-      <p>
-        Hot material around a black hole can emit radiation
-        across multiple wavelengths, including X-rays.
-      </p>
-    </article>
-    <article class="method">
-      <h3>02. Stellar Orbits</h3>
-      <p>
-        Tracking the movement of stars near an unseen massive
-        object helps astronomers estimate its mass.
-      </p>
-    </article>
-    <article class="method">
-      <h3>03. Gravitational Lensing</h3>
-      <p>
-        A black hole's gravity can bend light from a more
-        distant background star or galaxy.
-      </p>
-    </article>
-    <article class="method">
-      <h3>04. Gravitational Waves</h3>
-      <p>
-        Merging compact objects can produce ripples in spacetime.
-        Instruments can measure these signals.
-      </p>
-    </article>
-  </div>
-</section>
-
-<section>
-  <div class="section-head">
-    <div class="eyebrow">05 / KNOWLEDGE CHECK</div>
-    <h2>Black Hole Challenge</h2>
-    <p>Test your understanding of the concepts explored in this lab.</p>
-  </div>
-
-  <div class="quiz">
-    <div class="mono">QUESTION 01 / 03</div>
-    <h3 id="question">What is the event horizon?</h3>
-    <div class="quiz-options" id="options"></div>
-    <div id="quizFeedback" aria-live="polite"></div>
-    <button class="btn primary" id="nextQuestion" style="margin-top:16px" disabled>
-      NEXT QUESTION →
-    </button>
-  </div>
-</section>
-
-<section>
-  <div class="section-head">
-    <div class="eyebrow">06 / FURTHER EXPLORATION</div>
-    <h2>Continue your research</h2>
-    <p>
-      Explore trusted scientific resources for deeper explanations,
-      visualisations, and discoveries.
-    </p>
-    <div class="sources">
-      <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener">NASA — Black Holes ↗</a>
-      <a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener">NASA — Anatomy ↗</a>
-      <a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener">NASA — Types ↗</a>
-      <a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-do-we-know-there-are-black-holes/" target="_blank" rel="noopener">NASA — Detection ↗</a>
+   <div class="result-box">
+    <div class="result-heading">CALCULATED SCHWARZSCHILD RADIUS</div>
+    <div class="result-number" id="radiusOutput">29.53 km</div>
+    <div class="result-sub" id="radiusMetres">
+     Approximately 29,530 metres.
     </div>
+    <div class="result-detail" id="massOutput">
+     INPUT MASS: 10 SOLAR MASSES
+    </div>
+   </div>
   </div>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="research">
+ <div class="section-index">06 / DETECTION</div>
+ <div class="section-heading reveal">
+  <div class="section-top">HOW SCIENCE SEES THE INVISIBLE</div>
+  <h2 class="section-title">THE EVIDENCE<br>BEHIND THE <span>UNKNOWN.</span></h2>
+  <p class="section-intro">
+   Scientists combine observations, mathematics and instruments
+   to investigate black holes.
+  </p>
+ </div>
+
+ <div class="discovery-grid">
+  <article class="discovery reveal">
+   <div class="n">METHOD / 001</div>
+   <h3>Radio Astronomy</h3>
+   <p>
+    Radio observations can reveal structures around black holes.
+    The Event Horizon Telescope collaboration produced
+    horizon-scale images of M87* and Sagittarius A*.
+   </p>
+  </article>
+  <article class="discovery reveal">
+   <div class="n">METHOD / 002</div>
+   <h3>X-Ray Astronomy</h3>
+   <p>
+    High-energy radiation from hot material near compact objects
+    provides clues about accretion and extreme environments.
+   </p>
+  </article>
+  <article class="discovery reveal">
+   <div class="n">METHOD / 003</div>
+   <h3>Orbital Measurements</h3>
+   <p>
+    Observing the movement of stars and gas helps estimate
+    the mass of an unseen central object.
+   </p>
+  </article>
+  <article class="discovery reveal">
+   <div class="n">METHOD / 004</div>
+   <h3>Wave Detection</h3>
+   <p>
+    Gravitational-wave observatories measure tiny changes
+    associated with passing waves in spacetime.
+   </p>
+  </article>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="challenge">
+ <div class="section-index">07 / KNOWLEDGE TEST</div>
+ <div class="section-heading reveal">
+  <div class="section-top">TEST YOUR UNDERSTANDING</div>
+  <h2 class="section-title">THE <span>RESEARCH</span><br>CHALLENGE.</h2>
+  <p class="section-intro">
+   Three questions. Three concepts. Test what you have learned.
+  </p>
+ </div>
+
+ <div class="quiz reveal">
+  <div class="quiz-progress" id="quizProgress">QUESTION 01 / 03</div>
+  <h3 id="quizQuestion">What is the event horizon?</h3>
+  <div class="quiz-options" id="quizOptions"></div>
+  <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+  <button class="quiz-next" id="quizNext" disabled>NEXT QUESTION →</button>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="resources">
+ <div class="section-heading reveal">
+  <div class="section-top">GO BEYOND THIS LAB</div>
+  <h2 class="section-title">CONTINUE THE<br><span>EXPLORATION.</span></h2>
+  <p class="section-intro">
+   Explore scientific explanations and research from space
+   agencies and astronomy collaborations.
+  </p>
+ </div>
+
+ <div class="discovery-grid reveal">
+  <article class="discovery">
+   <div class="n">NASA / SCIENCE</div>
+   <h3>Black Holes</h3>
+   <p>Explore NASA's black-hole science and educational resources.</p>
+   <br><a class="action" target="_blank" rel="noopener" href="https://science.nasa.gov/universe/black-holes/">OPEN NASA ↗</a>
+  </article>
+  <article class="discovery">
+   <div class="n">EVENT HORIZON TELESCOPE</div>
+   <h3>Imaging the Invisible</h3>
+   <p>Discover the international collaboration behind black-hole images.</p>
+   <br><a class="action" target="_blank" rel="noopener" href="https://eventhorizontelescope.org/">EXPLORE EHT ↗</a>
+  </article>
+  <article class="discovery">
+   <div class="n">LIGO / CALTECH / MIT</div>
+   <h3>Gravitational Waves</h3>
+   <p>Learn how gravitational-wave observatories study the universe.</p>
+   <br><a class="action" target="_blank" rel="noopener" href="https://www.ligo.caltech.edu/">EXPLORE LIGO ↗</a>
+  </article>
+  <article class="discovery">
+   <div class="n">ESA / SCIENCE</div>
+   <h3>Space Science</h3>
+   <p>Explore astronomy, missions and scientific discoveries.</p>
+   <br><a class="action" target="_blank" rel="noopener" href="https://www.esa.int/Science_Exploration/Space_Science">EXPLORE ESA ↗</a>
+  </article>
+ </div>
 </section>
 
 <footer>
-  <div><strong>SPACECORE X</strong><br>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE</div>
-  <div>OCTANE DEMONS · U23MA102<br>DESIGNED & DEVELOPED BY THE TEAM</div>
+ <div>
+  <div class="footer-brand">SPACECORE<span> X</span></div>
+  <p>MATHEMATICS MEETS THE MYSTERIES OF THE UNIVERSE</p>
+  <p>OCTANE DEMONS · U23MA102</p>
+ </div>
+ <div class="footer-links">
+  <a href="index.html">MAIN HUB</a>
+  <a href="astrophysics.html">ASTROPHYSICS</a>
+  <a href="mathematics.html">MATHEMATICS</a>
+  <a href="cosmology.html">COSMOLOGY</a>
+ </div>
 </footer>
 
+<button id="topButton" aria-label="Back to top">↑ TOP</button>
+
 <script>
-/* SCHWARZSCHILD RADIUS CALCULATOR
-   r_s = 2GM/c²
-   For one solar mass, r_s is approximately 2.953 km.
-*/
-const massInput = document.getElementById("mass");
-const radiusOutput = document.getElementById("radius");
-const metresOutput = document.getElementById("radiusMetres");
+/* ================================================
+   SPACECORE X — BLACK HOLE VISUAL EXPERIENCE
+   Original canvas-based conceptual visualisation.
+================================================ */
+
+/* STARFIELD */
+const starCanvas = document.getElementById("stars");
+const starCtx = starCanvas.getContext("2d");
+let stars = [];
+let starWidth = 0;
+let starHeight = 0;
+
+function resizeStars(){
+ starWidth = starCanvas.width = window.innerWidth * devicePixelRatio;
+ starHeight = starCanvas.height = window.innerHeight * devicePixelRatio;
+ starCanvas.style.width = window.innerWidth + "px";
+ starCanvas.style.height = window.innerHeight + "px";
+
+ starCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ stars = Array.from({length:150},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  size:Math.random()*1.3+.2,
+  alpha:Math.random()*.65+.15,
+  speed:Math.random()*.2+.025,
+  phase:Math.random()*Math.PI*2
+ }));
+}
+
+function drawStars(time){
+ const w=window.innerWidth,h=window.innerHeight;
+ starCtx.clearRect(0,0,w,h);
+
+ for(const s of stars){
+  const flicker=.65+.35*Math.sin(time*.001+s.phase);
+  starCtx.fillStyle=`rgba(190,220,255,${s.alpha*flicker})`;
+  starCtx.beginPath();
+  starCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  starCtx.fill();
+
+  s.y+=s.speed;
+  if(s.y>h){s.y=0;s.x=Math.random()*w}
+ }
+ requestAnimationFrame(drawStars);
+}
+
+resizeStars();
+requestAnimationFrame(drawStars);
+window.addEventListener("resize",resizeStars);
+
+/* BLACK HOLE CANVAS */
+const bhCanvas=document.getElementById("blackholeCanvas");
+const bhCtx=bhCanvas.getContext("2d");
+let bhW=0,bhH=0;
+let particles=[];
+let rotation=0;
+
+function resizeBlackHole(){
+ const rect=bhCanvas.getBoundingClientRect();
+ const dpr=Math.min(devicePixelRatio||1,2);
+ bhW=rect.width;
+ bhH=rect.height;
+ bhCanvas.width=bhW*dpr;
+ bhCanvas.height=bhH*dpr;
+ bhCtx.setTransform(dpr,0,0,dpr,0,0);
+
+ particles=Array.from({length:1200},()=>({
+  angle:Math.random()*Math.PI*2,
+  radius:.24+Math.random()*.29,
+  speed:(.0004+Math.random()*.0015)*(Math.random()>.5?1:-1),
+  size:.25+Math.random()*1.4,
+  alpha:.15+Math.random()*.75,
+  tint:Math.random()
+ }));
+}
+
+function drawBlackHole(){
+ const w=bhW,h=bhH;
+ if(!w||!h)return;
+
+ bhCtx.clearRect(0,0,w,h);
+ const cx=w*.5,cy=h*.5;
+ const scale=Math.min(w,h);
+ const core=scale*.135;
+ const diskX=scale*.34;
+ const diskY=scale*.125;
+
+ rotation+=.0016;
+
+ // Atmospheric glow
+ const glow=bhCtx.createRadialGradient(cx,cy,core*.6,cx,cy,scale*.46);
+ glow.addColorStop(0,"rgba(20,35,95,0)");
+ glow.addColorStop(.45,"rgba(61,96,220,.08)");
+ glow.addColorStop(.7,"rgba(55,170,255,.09)");
+ glow.addColorStop(1,"rgba(0,0,0,0)");
+ bhCtx.fillStyle=glow;
+ bhCtx.fillRect(0,0,w,h);
+
+ // Rear accretion disk
+ bhCtx.save();
+ bhCtx.translate(cx,cy);
+ bhCtx.rotate(-.22);
+
+ for(let i=0;i<18;i++){
+  const t=i/18;
+  bhCtx.beginPath();
+  bhCtx.ellipse(0,0,diskX*(.75+t*.4),diskY*(.72+t*.5),0,Math.PI,Math.PI*2);
+  bhCtx.strokeStyle=`rgba(${255},${130+Math.floor(t*90)},${65+Math.floor(t*100)},${.025+t*.018})`;
+  bhCtx.lineWidth=scale*.004;
+  bhCtx.stroke();
+ }
+ bhCtx.restore();
+
+ // Flowing disk particles
+ bhCtx.save();
+ bhCtx.translate(cx,cy);
+ bhCtx.rotate(-.22);
+
+ for(const p of particles){
+  p.angle+=p.speed;
+  const r=p.radius*scale;
+  const x=Math.cos(p.angle+rotation)*r;
+  const y=Math.sin(p.angle+rotation)*r*.37;
+
+  if(y>0)continue;
+
+  const col=p.tint>.82?"139,234,255":p.tint>.45?"112,139,255":"255,164,102";
+  bhCtx.beginPath();
+  bhCtx.arc(x,y,p.size,0,Math.PI*2);
+  bhCtx.fillStyle=`rgba(${col},${p.alpha})`;
+  bhCtx.shadowBlur=8;
+  bhCtx.shadowColor=`rgba(${col},.7)`;
+  bhCtx.fill();
+ }
+ bhCtx.restore();
+
+ // Luminous central ring
+ bhCtx.save();
+ bhCtx.translate(cx,cy);
+ bhCtx.rotate(-.22);
+
+ for(let i=0;i<3;i++){
+  bhCtx.beginPath();
+  bhCtx.ellipse(0,0,core*1.7+i*scale*.018,core*.55+i*scale*.008,0,0,Math.PI*2);
+  bhCtx.strokeStyle=`rgba(255,${174+i*20},${95+i*35},${.45-i*.1})`;
+  bhCtx.lineWidth=2-i*.4;
+  bhCtx.shadowBlur=20;
+  bhCtx.shadowColor="#ff9b55";
+  bhCtx.stroke();
+ }
+ bhCtx.restore();
+
+ // Black event-horizon silhouette
+ const shadow=bhCtx.createRadialGradient(cx,cy,core*.65,cx,cy,core*1.35);
+ shadow.addColorStop(0,"#000");
+ shadow.addColorStop(.72,"#000");
+ shadow.addColorStop(.9,"rgba(0,0,0,.95)");
+ shadow.addColorStop(1,"rgba(0,0,0,0)");
+ bhCtx.fillStyle=shadow;
+ bhCtx.beginPath();
+ bhCtx.arc(cx,cy,core*1.35,0,Math.PI*2);
+ bhCtx.fill();
+
+ // Central dark region
+ bhCtx.fillStyle="#000";
+ bhCtx.beginPath();
+ bhCtx.arc(cx,cy,core*.96,0,Math.PI*2);
+ bhCtx.fill();
+
+ // Front-side disk arc
+ bhCtx.save();
+ bhCtx.translate(cx,cy);
+ bhCtx.rotate(-.22);
+ for(let i=0;i<8;i++){
+  bhCtx.beginPath();
+  bhCtx.ellipse(0,0,diskX*(.85+i*.025),diskY*(.85+i*.025),0,0,Math.PI);
+  bhCtx.strokeStyle=`rgba(255,${160+i*8},${90+i*10},${.25-i*.02})`;
+  bhCtx.lineWidth=scale*.003;
+  bhCtx.shadowBlur=10;
+  bhCtx.shadowColor="#ff9b55";
+  bhCtx.stroke();
+ }
+ bhCtx.restore();
+
+ requestAnimationFrame(drawBlackHole);
+}
+
+resizeBlackHole();
+requestAnimationFrame(drawBlackHole);
+window.addEventListener("resize",resizeBlackHole);
+
+/* NAVIGATION */
+const menuButton=document.getElementById("menuButton");
+const navlinks=document.getElementById("navlinks");
+
+menuButton.addEventListener("click",()=>{
+ navlinks.classList.toggle("open");
+ menuButton.textContent=navlinks.classList.contains("open")?"✕":"☰";
+});
+
+navlinks.querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  navlinks.classList.remove("open");
+  menuButton.textContent="☰";
+ });
+});
+
+/* REVEAL ANIMATIONS */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* SCHWARZSCHILD CALCULATOR */
+const massInput=document.getElementById("massInput");
+const radiusOutput=document.getElementById("radiusOutput");
+const radiusMetres=document.getElementById("radiusMetres");
+const massOutput=document.getElementById("massOutput");
+
+function formatNumber(value){
+ return new Intl.NumberFormat("en-IN",{
+  maximumFractionDigits:4
+ }).format(value);
+}
 
 function calculateRadius(){
-  const mass = Number(massInput.value);
+ const mass=Number(massInput.value);
 
-  if(!Number.isFinite(mass) || mass <= 0){
-    radiusOutput.textContent = "Invalid input";
-    metresOutput.textContent = "Enter a mass greater than zero.";
-    return;
-  }
+ if(!Number.isFinite(mass)||mass<=0||mass>1e12){
+  radiusOutput.textContent="INVALID INPUT";
+  radiusMetres.textContent="Enter a positive mass up to 1 trillion solar masses.";
+  massOutput.textContent="PLEASE CHECK THE INPUT";
+  return;
+ }
 
-  const radiusKm = 2.953 * mass;
-  const radiusM = radiusKm * 1000;
+ const radiusKm=2.95325008*mass;
+ const radiusM=radiusKm*1000;
 
-  radiusOutput.textContent =
-    radiusKm < 1000000
-      ? radiusKm.toLocaleString("en-IN",{maximumFractionDigits:4}) + " km"
-      : radiusKm.toExponential(4) + " km";
+ let display;
+ if(radiusKm>=1e9){
+  display=radiusKm.toExponential(3)+" km";
+ }else{
+  display=formatNumber(radiusKm)+" km";
+ }
 
-  metresOutput.textContent =
-    radiusM.toLocaleString("en-IN",{maximumFractionDigits:2}) +
-    " metres approximately";
+ radiusOutput.textContent=display;
+ radiusMetres.textContent="Approximately "+formatNumber(radiusM)+" metres.";
+ massOutput.textContent="INPUT MASS: "+formatNumber(mass)+" SOLAR MASSES";
 }
+
 massInput.addEventListener("input",calculateRadius);
+
+document.querySelectorAll("[data-mass]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  massInput.value=button.dataset.mass;
+  calculateRadius();
+ });
+});
 calculateRadius();
 
-/* KNOWLEDGE CHECK */
-const questions = [
-  {
-    q:"What is the event horizon?",
-    options:[
-      "A solid surface made of rock",
-      "The boundary beyond which light cannot escape to the distant outside",
-      "The outer edge of the galaxy",
-      "A region where gravity disappears"
-    ],
-    answer:1,
-    explanation:"Correct! The event horizon is the boundary of no return."
-  },
-  {
-    q:"Which equation gives the Schwarzschild radius?",
-    options:[
-      "r = vt",
-      "E = mc",
-      "rₛ = 2GM / c²",
-      "F = ma"
-    ],
-    answer:2,
-    explanation:"Correct! The equation relates mass, the gravitational constant, and the speed of light."
-  },
-  {
-    q:"Which phenomenon can reveal a black hole through ripples in spacetime?",
-    options:[
-      "Gravitational waves",
-      "Ocean tides",
-      "Solar eclipses",
-      "Sound waves"
-    ],
-    answer:0,
-    explanation:"Correct! Gravitational waves can carry signals from events such as black-hole mergers."
-  }
+/* QUIZ */
+const questions=[
+ {
+  q:"What does the event horizon represent?",
+  options:[
+   "The physical surface of a black hole",
+   "A boundary beyond which signals cannot escape to distant observers",
+   "The outer boundary of the Milky Way",
+   "A region without gravity"
+  ],
+  answer:1,
+  explanation:"Correct. The event horizon is a causal boundary, not a solid surface."
+ },
+ {
+  q:"Which equation gives the Schwarzschild radius?",
+  options:[
+   "F = ma",
+   "E = mc",
+   "rₛ = 2GM / c²",
+   "v = d / t"
+  ],
+  answer:2,
+  explanation:"Correct. The Schwarzschild radius depends on mass, G and the speed of light."
+ },
+ {
+  q:"Which observation can reveal black-hole mergers through spacetime ripples?",
+  options:[
+   "Gravitational waves",
+   "Visible rainbows",
+   "Ocean waves",
+   "Sound waves"
+  ],
+  answer:0,
+  explanation:"Correct. Gravitational-wave observatories can detect signals from compact-object mergers."
+ }
 ];
 
-let currentQuestion = 0;
-let score = 0;
-let answered = false;
-
-const questionElement = document.getElementById("question");
-const optionsElement = document.getElementById("options");
-const feedbackElement = document.getElementById("quizFeedback");
-const nextButton = document.getElementById("nextQuestion");
+let qIndex=0,score=0,answered=false;
+const qTitle=document.getElementById("quizQuestion");
+const qOptions=document.getElementById("quizOptions");
+const qFeedback=document.getElementById("quizFeedback");
+const qProgress=document.getElementById("quizProgress");
+const qNext=document.getElementById("quizNext");
 
 function renderQuestion(){
-  const item = questions[currentQuestion];
-  answered = false;
-  questionElement.textContent = item.q;
-  optionsElement.innerHTML = "";
-  feedbackElement.textContent = "";
-  nextButton.disabled = true;
-  nextButton.textContent =
-    currentQuestion === questions.length - 1
-      ? "VIEW RESULTS →"
-      : "NEXT QUESTION →";
+ const item=questions[qIndex];
+ answered=false;
+ qProgress.textContent=`QUESTION ${String(qIndex+1).padStart(2,"0")} / ${questions.length}`;
+ qTitle.textContent=item.q;
+ qOptions.innerHTML="";
+ qFeedback.textContent="";
+ qNext.disabled=true;
+ qNext.textContent=qIndex===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
 
-  item.options.forEach((option,index)=>{
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = option;
-    button.addEventListener("click",()=>selectAnswer(index));
-    optionsElement.appendChild(button);
-  });
+ item.options.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent=option;
+  btn.addEventListener("click",()=>answerQuestion(index));
+  qOptions.appendChild(btn);
+ });
 }
 
-function selectAnswer(index){
-  if(answered) return;
-  answered = true;
+function answerQuestion(index){
+ if(answered)return;
+ answered=true;
 
-  const item = questions[currentQuestion];
-  const buttons = optionsElement.querySelectorAll("button");
+ const item=questions[qIndex];
+ const buttons=qOptions.querySelectorAll("button");
 
-  buttons.forEach((button,i)=>{
-    button.disabled = true;
-    if(i === item.answer) button.classList.add("correct");
-    if(i === index && i !== item.answer) button.classList.add("wrong");
-  });
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===item.answer)btn.classList.add("correct");
+  if(i===index&&i!==item.answer)btn.classList.add("wrong");
+ });
 
-  if(index === item.answer){
-    score++;
-    feedbackElement.textContent = item.explanation;
-  }else{
-    feedbackElement.textContent =
-      "Not quite. " + item.explanation;
-  }
-
-  nextButton.disabled = false;
+ if(index===item.answer){
+  score++;
+  qFeedback.textContent=item.explanation;
+ }else{
+  qFeedback.textContent="Not quite. "+item.explanation;
+ }
+ qNext.disabled=false;
 }
 
-nextButton.addEventListener("click",()=>{
-  if(!answered) return;
+qNext.addEventListener("click",()=>{
+ if(!answered)return;
 
-  if(currentQuestion < questions.length - 1){
-    currentQuestion++;
-    renderQuestion();
-  }else{
-    questionElement.textContent = "Research complete!";
-    optionsElement.innerHTML = "";
-    feedbackElement.textContent =
-      "Your score: " + score + " / " + questions.length +
-      ". Keep exploring the universe!";
-    nextButton.textContent = "RESTART CHALLENGE ↻";
-    nextButton.disabled = false;
-    nextButton.onclick = ()=>{
-      currentQuestion = 0;
-      score = 0;
-      nextButton.onclick = null;
-      renderQuestion();
-    };
-  }
+ if(qIndex<questions.length-1){
+  qIndex++;
+  renderQuestion();
+ }else{
+  qProgress.textContent="MISSION COMPLETE";
+  qTitle.textContent="YOUR RESEARCH SCORE: "+score+" / "+questions.length;
+  qOptions.innerHTML="";
+  qFeedback.textContent="Keep exploring. Every discovery begins with a question.";
+  qNext.textContent="RESTART CHALLENGE ↻";
+  qNext.onclick=()=>{
+   qIndex=0;
+   score=0;
+   qNext.onclick=null;
+   renderQuestion();
+  };
+ }
 });
 
 renderQuestion();
+
+/* BACK TO TOP */
+const topButton=document.getElementById("topButton");
+window.addEventListener("scroll",()=>{
+ topButton.classList.toggle("show",window.scrollY>600);
+});
+topButton.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
 </script>
 </body>
 </html>
