@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>Research Centre | SPACECORE X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050711;
+  --panel:#0d1528;
+  --blue:#55b8ff;
+  --cyan:#6ce7ed;
+  --violet:#a78bfa;
+  --text:#edf4ff;
+  --muted:#98a8c2;
+  --line:rgba(130,170,220,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;line-height:1.7;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(45,105,200,.16),transparent 40%),
+    radial-gradient(ellipse at 85% 35%,rgba(120,65,190,.13),transparent 40%);
+}
+nav{
+  position:sticky;top:0;z-index:20;padding:16px 7%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(5,7,17,.88);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+.logo{font:800 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:19px;align-items:center}
+.navlinks a{font-size:11px;color:var(--muted);transition:.2s}
+.navlinks a:hover,.navlinks .active{color:var(--cyan)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+.hero{
+  padding:110px 8% 100px;min-height:570px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-content{max-width:790px;position:relative;z-index:2}
+.eyebrow{font:600 11px Orbitron;letter-spacing:4px;color:var(--cyan);margin-bottom:20px}
+h1{font:800 clamp(42px,8vw,84px)/1.08 Orbitron;letter-spacing:-3px;margin-bottom:24px}
+h1 span{
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.hero p{max-width:680px;color:var(--muted);font-size:15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  padding:12px 19px;border:1px solid var(--line);border-radius:9px;
+  font-size:12px;font-weight:700;display:inline-flex;transition:.25s;
+  color:var(--text);background:transparent;
+}
+.btn.primary{background:linear-gradient(100deg,#237acb,#6552c9);border:0}
+.btn:hover{transform:translateY(-3px);border-color:var(--blue)}
+.hero-orbit{
+  position:absolute;width:340px;height:340px;right:10%;top:120px;
+  border:1px solid rgba(85,184,255,.28);border-radius:50%;
+  box-shadow:0 0 80px rgba(85,184,255,.08),inset 0 0 70px rgba(85,184,255,.06);
+}
+.hero-orbit:before,.hero-orbit:after{
+  content:"";position:absolute;inset:35px;border:1px solid rgba(167,139,250,.3);
+  border-radius:50%;transform:rotate(-35deg) scaleX(1.5);
+}
+.hero-orbit:after{inset:95px;transform:rotate(35deg) scaleX(1.4)}
+.hero-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d9f6ff,#4c8dce 30%,#242a65 70%,#080b19);
+  box-shadow:0 0 65px rgba(85,184,255,.35);
+}
+.section{max-width:1500px;margin:auto;padding:82px 8%}
+.section-head{margin-bottom:32px}
+.kicker{font:600 10px Orbitron;letter-spacing:3px;color:var(--cyan);margin-bottom:12px}
+h2{font:700 clamp(25px,4vw,38px) Orbitron;margin-bottom:10px}
+.section-head p{color:var(--muted);font-size:14px;max-width:740px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(17,29,52,.94),rgba(8,13,27,.96));
+  border:1px solid var(--line);border-radius:15px;padding:24px;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(85,184,255,.55)}
+.card-icon{font-size:27px;margin-bottom:14px}
+.card h3{font:600 15px Orbitron;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;margin-top:14px;color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:1px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{
+  padding:26px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(145deg,#101b32,#090e1d);
+}
+.panel h3{font:600 16px Orbitron;margin-bottom:10px}
+.panel p,.panel li{font-size:13px;color:var(--muted)}
+.panel ul{padding-left:18px;margin-top:12px}
+.panel li{margin:7px 0}
+.equation{
+  margin-top:15px;padding:16px;border:1px solid rgba(85,184,255,.22);
+  border-radius:10px;background:#080e1d;color:#a9dfff;
+  text-align:center;font:20px Georgia,serif;overflow-wrap:anywhere;
+}
+.searchbar{
+  width:100%;max-width:520px;padding:13px 15px;border-radius:9px;
+  border:1px solid var(--line);background:#080e1d;color:white;outline:none;
+}
+.searchbar:focus{border-color:var(--blue)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 25px}
+.filter{
+  border:1px solid var(--line);background:#0c1427;color:var(--muted);
+  padding:8px 13px;border-radius:30px;font-size:11px;cursor:pointer;
+}
+.filter.active{background:rgba(85,184,255,.13);color:var(--cyan);border-color:var(--blue)}
+.research-card{display:flex;flex-direction:column;min-height:225px}
+.research-card .category{font-size:10px;color:var(--cyan);letter-spacing:1.4px;font-weight:700;margin-bottom:8px}
+.research-card h3{font-size:14px}
+.research-card .topic{font-size:12px;color:var(--muted);margin-top:9px}
+.empty{display:none;color:var(--muted);padding:20px;font-size:13px}
+.resource-link{color:var(--cyan);font-size:11px;font-weight:700;display:inline-block;margin-top:auto;padding-top:17px}
+.callout{
+  padding:18px 22px;border-left:3px solid var(--violet);
+  background:rgba(167,139,250,.07);border-radius:0 10px 10px 0;
+  font-size:13px;color:var(--muted);margin-top:22px;
+}
+.lab{
+  background:linear-gradient(145deg,#101b32,#090e1d);
+  border:1px solid rgba(85,184,255,.25);border-radius:17px;padding:28px;
+}
+.lab label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.lab textarea{
+  width:100%;min-height:100px;background:#070c19;color:white;
+  border:1px solid var(--line);border-radius:9px;padding:14px;
+  outline:none;resize:vertical;
+}
+.lab textarea:focus{border-color:var(--blue)}
+.lab-button{
+  margin-top:15px;background:linear-gradient(100deg,#237acb,#6552c9);
+  color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:700;
+  cursor:pointer;
+}
+.results{
+  display:none;margin-top:20px;padding:18px;border-radius:10px;
+  background:rgba(85,184,255,.08);border:1px solid rgba(85,184,255,.25);
+}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}
+.result-item{background:rgba(5,9,20,.55);padding:14px;border-radius:8px}
+.result-item span{display:block;color:var(--muted);font-size:10px}
+.result-item strong{color:var(--cyan);font-size:18px}
+.small{font-size:11px;color:var(--muted);margin-top:13px}
+footer{border-top:1px solid var(--line);padding:35px 8%;text-align:center;color:var(--muted);font-size:11px}
+footer strong{font-family:Orbitron;color:white}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .hero-orbit{right:-120px;opacity:.5}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  nav{padding:14px 5%}
+  .menu{display:block}
+  .navlinks{
+    display:none;position:absolute;top:59px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;padding:20px 7%;
+    background:#080d1b;border-bottom:1px solid var(--line)
+  }
+  .navlinks.open{display:flex}
+  .hero{padding:85px 7%;min-height:520px}
+  .hero-orbit{right:-220px}
+  .section{padding:65px 6%}
+  .grid,.split{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">SPACECORE <span>X</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="navlinks" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="mathematics.html">Mathematics</a>
+    <a href="satellites.html">Satellites</a>
+    <a href="astrophysics.html">Astrophysics</a>
+    <a href="missions.html">Missions</a>
+    <a href="research.html" class="active">Research</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">SPACECORE X / SCIENTIFIC RESEARCH DIVISION 06</div>
+    <h1>THE FRONTIER<br>OF <span>DISCOVERY.</span></h1>
+    <p>
+      Investigate the universe through scientific evidence, mathematical
+      modelling and astronomical observation. Explore research fields,
+      open scientific resources and the methods used to understand the cosmos.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#research-library">Explore research ↗</a>
+      <a class="btn" href="#data-lab">Open data lab</a>
+    </div>
+  </div>
+  <div class="hero-orbit"><div class="hero-core"></div></div>
+</header>
+
+<main>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">01 / RESEARCH DOMAINS</div>
+    <h2>Investigate the Unknown</h2>
+    <p>Research connects observation, mathematical reasoning and scientific testing to build reliable explanations of the universe.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">🌌</div>
+      <h3>Cosmology</h3>
+      <p>Study the origin, large-scale structure, expansion and evolution of the universe using observations and physical models.</p>
+      <span class="tag">UNIVERSE EVOLUTION</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">⭐</div>
+      <h3>Stellar Astronomy</h3>
+      <p>Investigate stellar formation, internal structure, temperature, luminosity, composition and evolution.</p>
+      <span class="tag">STELLAR SCIENCE</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🪐</div>
+      <h3>Planetary Science</h3>
+      <p>Explore planetary surfaces, atmospheres, geological processes, moons and the formation of planetary systems.</p>
+      <span class="tag">PLANETARY SYSTEMS</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🌀</div>
+      <h3>Gravitational Physics</h3>
+      <p>Study orbital motion, gravitational fields, spacetime, gravitational waves and compact astronomical objects.</p>
+      <span class="tag">GRAVITY & RELATIVITY</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">📡</div>
+      <h3>Radio Astronomy</h3>
+      <p>Use radio observations to investigate pulsars, galaxies, cosmic gas and other astronomical phenomena.</p>
+      <span class="tag">RADIO OBSERVATION</span>
+    </article>
+    <article class="card">
+      <div class="card-icon">🔭</div>
+      <h3>Exoplanet Research</h3>
+      <p>Study planets beyond our Solar System through transit observations, radial velocity measurements and atmospheric analysis.</p>
+      <span class="tag">EXOPLANET SCIENCE</span>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="research-library">
+  <div class="section-head">
+    <div class="kicker">02 / RESEARCH LIBRARY</div>
+    <h2>Explore Scientific Questions</h2>
+    <p>Browse research topics and the scientific questions that astronomers investigate.</p>
+  </div>
+
+  <input class="searchbar" type="search" id="researchSearch" placeholder="Search research topics..." aria-label="Search research topics">
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">All topics</button>
+    <button class="filter" data-filter="cosmology">Cosmology</button>
+    <button class="filter" data-filter="stars">Stars</button>
+    <button class="filter" data-filter="planet">Planets</button>
+    <button class="filter" data-filter="gravity">Gravity</button>
+    <button class="filter" data-filter="technology">Technology</button>
+  </div>
+
+  <div class="grid" id="researchGrid"></div>
+  <div class="empty" id="emptyState">No matching topics found. Try a different search.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">03 / RESEARCH METHODOLOGY</div>
+    <h2>How Scientific Discovery Works</h2>
+    <p>A structured research process helps scientists investigate questions and evaluate explanations using evidence.</p>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h3>01 — Observe</h3>
+      <p>Collect measurements from telescopes, spacecraft, laboratory instruments and existing scientific archives.</p>
+      <ul>
+        <li>Record observations and measurement units.</li>
+        <li>Identify uncertainties and limitations.</li>
+        <li>Preserve original data and source information.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>02 — Ask a Question</h3>
+      <p>Turn an observation into a clear research question that can be investigated using evidence.</p>
+      <ul>
+        <li>Define the scientific problem.</li>
+        <li>Identify measurable variables.</li>
+        <li>Review existing scientific explanations.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>03 — Build a Model</h3>
+      <p>Use mathematics and physics to describe the system and develop predictions.</p>
+      <ul>
+        <li>Choose suitable equations.</li>
+        <li>State assumptions clearly.</li>
+        <li>Check dimensions and units.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>04 — Analyse and Evaluate</h3>
+      <p>Compare model predictions with observations and assess how well the explanation fits the evidence.</p>
+      <ul>
+        <li>Calculate errors and uncertainties.</li>
+        <li>Compare results with accepted measurements.</li>
+        <li>Report limitations and conclusions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    A scientific model is not automatically a confirmed discovery. Predictions must be compared with observations, and conclusions should reflect the strength and limitations of the evidence.
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">04 / OPEN SCIENCE RESOURCES</div>
+    <h2>Explore Real Scientific Data</h2>
+    <p>These public resources provide access to scientific information, mission records, astronomical observations and educational material.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">🚀</div>
+      <h3>NASA Open Data</h3>
+      <p>Discover public datasets from NASA programmes and scientific activities.</p>
+      <a class="resource-link" href="https://data.nasa.gov/" target="_blank" rel="noopener noreferrer">VISIT NASA DATA ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-icon">🔭</div>
+      <h3>NASA Science</h3>
+      <p>Explore astronomy, planetary science, heliophysics and Earth science research.</p>
+      <a class="resource-link" href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">VISIT NASA SCIENCE ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-icon">🛰️</div>
+      <h3>NASA Exoplanet Archive</h3>
+      <p>Explore catalogues and scientific data about planets beyond our Solar System.</p>
+      <a class="resource-link" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">OPEN EXOPLANET ARCHIVE ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-icon">🌍</div>
+      <h3>ESA Science</h3>
+      <p>Explore European Space Agency science missions, discoveries and research.</p>
+      <a class="resource-link" href="https://www.esa.int/Science_Exploration" target="_blank" rel="noopener noreferrer">VISIT ESA SCIENCE ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-icon">🇮🇳</div>
+      <h3>ISRO</h3>
+      <p>Read about India's launch vehicles, satellites, scientific missions and space programmes.</p>
+      <a class="resource-link" href="https://www.isro.gov.in/" target="_blank" rel="noopener noreferrer">VISIT ISRO ↗</a>
+    </article>
+    <article class="card">
+      <div class="card-icon">📚</div>
+      <h3>NASA ADS</h3>
+      <p>Search an extensive scientific literature database for astronomy and physics publications.</p>
+      <a class="resource-link" href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener noreferrer">OPEN NASA ADS ↗</a>
+    </article>
+  </div>
+
+  <p class="small">External resources are independently maintained. Their availability, data formats and access conditions may change.</p>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">05 / MATHEMATICAL RESEARCH</div>
+    <h2>Mathematics Behind Scientific Discovery</h2>
+    <p>Mathematics provides the language for describing motion, fields, measurements and physical systems.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Linear Algebra</h3>
+      <p>Matrix operations and vector transformations are useful in coordinate systems, simulations and scientific data processing.</p>
+      <div class="equation">AX = B</div>
+    </article>
+    <article class="card">
+      <h3>Differential Calculus</h3>
+      <p>Derivatives describe rates of change, including velocity, acceleration and changing physical quantities.</p>
+      <div class="equation">v = dx/dt</div>
+    </article>
+    <article class="card">
+      <h3>Multivariable Calculus</h3>
+      <p>Partial derivatives and gradients describe quantities that vary across multiple spatial dimensions.</p>
+      <div class="equation">∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)</div>
+    </article>
+    <article class="card">
+      <h3>Integral Calculus</h3>
+      <p>Integration is used to calculate accumulated quantities such as total energy, mass and other physical measures.</p>
+      <div class="equation">Q = ∫ f(x) dx</div>
+    </article>
+    <article class="card">
+      <h3>Differential Equations</h3>
+      <p>Differential equations model how physical systems change over time and space.</p>
+      <div class="equation">dy/dt = f(t,y)</div>
+    </article>
+    <article class="card">
+      <h3>Statistics</h3>
+      <p>Statistical methods help scientists interpret noisy observations, uncertainty and experimental measurements.</p>
+      <div class="equation">x̄ = Σxᵢ / n</div>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="data-lab">
+  <div class="section-head">
+    <div class="kicker">06 / INTERACTIVE RESEARCH LAB</div>
+    <h2>Scientific Data Analyzer</h2>
+    <p>Enter a small set of numerical measurements and calculate basic descriptive statistics.</p>
+  </div>
+
+  <div class="lab">
+    <label for="dataInput">Enter numerical observations separated by commas</label>
+    <textarea id="dataInput" placeholder="Example: 12, 15, 18, 20, 25, 30">12, 15, 18, 20, 25, 30</textarea>
+    <button class="lab-button" id="analyzeBtn">Analyse dataset ↗</button>
+
+    <div class="results" id="results" aria-live="polite">
+      <strong style="font:600 15px Orbitron">ANALYSIS OUTPUT</strong>
+      <div class="result-grid">
+        <div class="result-item">
+          <span>Number of values</span>
+          <strong id="countResult">—</strong>
+        </div>
+        <div class="result-item">
+          <span>Mean</span>
+          <strong id="meanResult">—</strong>
+        </div>
+        <div class="result-item">
+          <span>Median</span>
+          <strong id="medianResult">—</strong>
+        </div>
+        <div class="result-item">
+          <span>Minimum</span>
+          <strong id="minResult">—</strong>
+        </div>
+        <div class="result-item">
+          <span>Maximum</span>
+          <strong id="maxResult">—</strong>
+        </div>
+        <div class="result-item">
+          <span>Population standard deviation</span>
+          <strong id="stdResult">—</strong>
+        </div>
+      </div>
+      <p class="small" id="analysisMessage"></p>
+    </div>
+
+    <p class="small">This lab performs calculations locally in your browser. It does not upload or store your entered values. Standard deviation is calculated using the population formula.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div class="kicker">07 / RESEARCH PATHWAYS</div>
+    <h2>Continue Your Investigation</h2>
+    <p>Connect scientific research with the other SPACECORE X modules and engineering mathematics syllabus.</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="astrophysics.html">
+      <div class="card-icon">🌀</div>
+      <h3>Astrophysics</h3>
+      <p>Investigate stars, black holes, gravity and the evolution of the universe.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+    <a class="card" href="missions.html">
+      <div class="card-icon">🚀</div>
+      <h3>Mission Control</h3>
+      <p>Discover space missions, exploration technologies and scientific achievements.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+    <a class="card" href="mathematics.html">
+      <div class="card-icon">∫</div>
+      <h3>Mathematical Universe</h3>
+      <p>Study mathematical concepts and their applications in space science.</p>
+      <span class="tag">EXPLORE ↗</span>
+    </a>
+    <a class="card" href="units/unit-1-matrices.html">
+      <div class="card-icon">▦</div>
+      <h3>Unit 01 — Matrices</h3>
+      <p>Explore matrix operations and mathematical transformations.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-2-differential-calculus.html">
+      <div class="card-icon">∂</div>
+      <h3>Unit 02 — Differential Calculus</h3>
+      <p>Understand derivatives and rates of change.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-3-multivariable-calculus.html">
+      <div class="card-icon">∇</div>
+      <h3>Unit 03 — Multivariable Calculus</h3>
+      <p>Study functions of several variables and spatial fields.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-4-integral-calculus.html">
+      <div class="card-icon">∫</div>
+      <h3>Unit 04 — Integral Calculus</h3>
+      <p>Explore integration and accumulated physical quantities.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="units/unit-5-differential-equations.html">
+      <div class="card-icon">dy</div>
+      <h3>Unit 05 — Differential Equations</h3>
+      <p>Model changing systems using differential equations.</p>
+      <span class="tag">OPEN UNIT ↗</span>
+    </a>
+    <a class="card" href="index.html">
+      <div class="card-icon">⌂</div>
+      <h3>SPACECORE X Home</h3>
+      <p>Return to the main gateway of space exploration and mathematics.</p>
+      <span class="tag">RETURN HOME ↗</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SPACECORE X</strong>
+  <p>BEYOND THE LIMITS OF THE UNIVERSE.</p>
+  <p style="margin-top:10px">A Mathematical Gateway to Space Exploration</p>
+  <p style="margin-top:16px">Designed & Developed by Sabarish P · OCTANE DEMONS</p>
+  <p>U23MA102 — Calculus for Engineers · Nehru Institute of Technology</p>
+</footer>
+
+<script>
+/* Mobile navigation */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* Research topic database */
+const researchTopics = [
+  {
+    name:"The Expansion of the Universe",
+    category:"COSMOLOGY",
+    type:"cosmology",
+    description:"How do observations of distant galaxies help scientists understand the expansion history of the universe?",
+    question:"Investigate the relationship between galaxy distance and recession velocity."
+  },
+  {
+    name:"Dark Matter",
+    category:"COSMOLOGY",
+    type:"cosmology",
+    description:"What gravitational evidence suggests that galaxies contain more matter than can be observed through light?",
+    question:"Compare visible matter observations with gravitational effects."
+  },
+  {
+    name:"Cosmic Microwave Background",
+    category:"COSMOLOGY",
+    type:"cosmology",
+    description:"How does the oldest observable electromagnetic radiation provide evidence about the early universe?",
+    question:"Study the temperature variations and significance of the cosmic microwave background."
+  },
+  {
+    name:"Stellar Evolution",
+    category:"STELLAR SCIENCE",
+    type:"stars",
+    description:"How do stellar mass and internal physical processes influence the life cycle of a star?",
+    question:"Explore the relationship between mass, luminosity and stellar lifetime."
+  },
+  {
+    name:"Exoplanet Atmospheres",
+    category:"PLANETARY SCIENCE",
+    type:"planet",
+    description:"How can observations of starlight passing through an exoplanet atmosphere reveal its composition?",
+    question:"Investigate the transit spectroscopy method."
+  },
+  {
+    name:"Planetary Orbital Motion",
+    category:"PLANETARY SCIENCE",
+    type:"planet",
+    description:"How do gravitational forces and orbital parameters determine planetary motion?",
+    question:"Use Kepler's laws to study idealised planetary orbits."
+  },
+  {
+    name:"Gravitational Lensing",
+    category:"GRAVITATIONAL PHYSICS",
+    type:"gravity",
+    description:"How does the gravity of massive objects bend the path of light from distant sources?",
+    question:"Explore how lensing observations help study distant galaxies and mass distributions."
+  },
+  {
+    name:"Black-Hole Physics",
+    category:"GRAVITATIONAL PHYSICS",
+    type:"gravity",
+    description:"How do black-hole mass, spin and surrounding matter influence their observable properties?",
+    question:"Study the Schwarzschild radius and the limits of simplified models."
+  },
+  {
+    name:"Gravitational Waves",
+    category:"GRAVITATIONAL PHYSICS",
+    type:"gravity",
+    description:"How do accelerating massive objects create ripples in spacetime that can be detected on Earth?",
+    question:"Understand the basic principles behind gravitational-wave observations."
+  },
+  {
+    name:"Space Telescope Technology",
+    category:"SPACE TECHNOLOGY",
+    type:"technology",
+    description:"How do optical systems, detectors and spacecraft design support astronomical observations?",
+    question:"Compare telescope capabilities across different wavelength bands."
+  },
+  {
+    name:"Satellite Navigation",
+    category:"SPACE TECHNOLOGY",
+    type:"technology",
+    description:"How do satellite constellations, timing and mathematical positioning support navigation systems?",
+    question:"Investigate the role of orbital geometry and precise timing."
+  },
+  {
+    name:"Deep-Space Communication",
+    category:"SPACE TECHNOLOGY",
+    type:"technology",
+    description:"How do antenna systems and electromagnetic signals enable communication with distant spacecraft?",
+    question:"Calculate signal travel time and examine communication constraints."
+  }
+];
+
+const researchGrid = document.getElementById("researchGrid");
+const researchSearch = document.getElementById("researchSearch");
+const emptyState = document.getElementById("emptyState");
+const filterButtons = document.querySelectorAll(".filter");
+let activeFilter = "all";
+
+function renderResearch(){
+  const query = researchSearch.value.trim().toLowerCase();
+
+  const filtered = researchTopics.filter(item => {
+    const matchesFilter = activeFilter === "all" || item.type === activeFilter;
+    const searchable = [
+      item.name,item.category,item.description,item.question
+    ].join(" ").toLowerCase();
+
+    return matchesFilter && searchable.includes(query);
+  });
+
+  researchGrid.innerHTML = filtered.map(item => `
+    <article class="card research-card">
+      <div class="category">${item.category}</div>
+      <h3>${item.name}</h3>
+      <p>${item.description}</p>
+      <p class="topic"><strong>Research question:</strong> ${item.question}</p>
+    </article>
+  `).join("");
+
+  emptyState.style.display = filtered.length ? "none" : "block";
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderResearch();
+  });
+});
+
+researchSearch.addEventListener("input",renderResearch);
+renderResearch();
+
+/* Local scientific data analyzer */
+document.getElementById("analyzeBtn").addEventListener("click",() => {
+  const raw = document.getElementById("dataInput").value.trim();
+  const results = document.getElementById("results");
+  const message = document.getElementById("analysisMessage");
+
+  if(!raw){
+    results.style.display = "block";
+    message.textContent = "Please enter at least one numerical value.";
+    return;
+  }
+
+  const parts = raw.split(",").map(value => value.trim());
+
+  if(parts.some(value => value === "")){
+    results.style.display = "block";
+    message.textContent = "Check your input: separate values using commas without leaving empty entries.";
+    return;
+  }
+
+  const values = parts.map(Number);
+
+  if(values.some(value => !Number.isFinite(value))){
+    results.style.display = "block";
+    message.textContent = "Invalid data. Enter only finite numerical values separated by commas.";
+    return;
+  }
+
+  if(values.length > 10000){
+    results.style.display = "block";
+    message.textContent = "For this educational lab, please enter no more than 10,000 values.";
+    return;
+  }
+
+  const sorted = [...values].sort((a,b) => a-b);
+  const count = values.length;
+  const mean = values.reduce((sum,value) => sum + value,0)/count;
+
+  const middle = Math.floor(count/2);
+  const median = count % 2 === 0
+    ? (sorted[middle-1]+sorted[middle])/2
+    : sorted[middle];
+
+  const variance = values.reduce((sum,value) => sum + (value-mean)**2,0)/count;
+  const standardDeviation = Math.sqrt(variance);
+
+  const format = number => Number(number).toLocaleString("en-US",{
+    maximumFractionDigits:6
+  });
+
+  document.getElementById("countResult").textContent = count;
+  document.getElementById("meanResult").textContent = format(mean);
+  document.getElementById("medianResult").textContent = format(median);
+  document.getElementById("minResult").textContent = format(sorted[0]);
+  document.getElementById("maxResult").textContent = format(sorted[count-1]);
+  document.getElementById("stdResult").textContent = format(standardDeviation);
+
+  message.textContent =
+    "Analysis completed. These are descriptive statistics for the values entered, not a scientific conclusion about an external dataset.";
+
+  results.style.display = "block";
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* Animated starfield */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+let width = 0;
+let height = 0;
+
+function resizeStars(){
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width*dpr;
+  canvas.height = height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const count = Math.min(180,Math.floor(width*height/8500));
+  stars = Array.from({length:count},() => ({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    radius:Math.random()*1.3+.2,
+    alpha:Math.random()*.65+.2,
+    speed:Math.random()*.17+.025
+  }));
+}
+
+function animateStars(){
+  ctx.clearRect(0,0,width,height);
+
+  stars.forEach(star => {
+    star.alpha += (Math.random()-.5)*.03;
+    star.alpha = Math.max(.15,Math.min(.9,star.alpha));
+
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+    ctx.fillStyle = `rgba(190,220,255,${star.alpha})`;
+    ctx.fill();
+
+    star.y += star.speed;
+    if(star.y > height){
+      star.y = 0;
+      star.x = Math.random()*width;
+    }
+  });
+
+  requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("resize",resizeStars);
+resizeStars();
+animateStars();
+</script>
+</body>
+</html>
